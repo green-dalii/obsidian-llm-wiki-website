@@ -55,11 +55,11 @@ A few flags matter more than the rest:
 
 Three things to know before you trust it:
 
-**It writes for real.** Without `--dry-run`, the CLI writes into the wiki folder — `entities/`, `concepts/`, the index — exactly as the plugin does. Use `--dry-run` first; it lists files and exits without calling the model.
+It writes for real: without `--dry-run`, the CLI writes into the wiki folder — `entities/`, `concepts/`, the index — exactly as the plugin does. Use `--dry-run` first; it lists files and exits without calling the model.
 
-**It reuses your settings.** The CLI reads the same `LLMWikiSettings` JSON shape the plugin uses. Drop a `--config settings.json` to mirror your in-Obsidian setup, or pass the override flags per run. The four override flags mirror the settings fields one-to-one; before any LLM traffic the CLI runs a preflight and prints a copy-pasteable guidance block (exact flag forms + a `settings.json` example + the supported-provider list) when the config is incomplete.
+It reuses your settings: the CLI reads the same `LLMWikiSettings` JSON shape the plugin uses. Drop a `--config settings.json` to mirror your in-Obsidian setup, or pass the override flags per run. The four override flags mirror the settings fields one-to-one; before any LLM traffic the CLI runs a preflight and prints a copy-pasteable guidance block (exact flag forms + a `settings.json` example + the supported-provider list) when the config is incomplete.
 
-**Twelve known providers, no manual `baseUrl` needed.** `anthropic`, `openai`, `gemini`, `openrouter`, `deepseek`, `minimax`, `kimi`, `glm`, `ollama`, `lmstudio`, plus two custom-endpoint interfaces that require a `baseUrl`: `openai-compat` (alias: `openai-custom`) and `anthropic-compat` (alias: `anthropic-custom`).
+Twelve known providers, no manual `baseUrl` needed. `anthropic`, `openai`, `gemini`, `openrouter`, `deepseek`, `minimax`, `kimi`, `glm`, `ollama`, `lmstudio`, plus two custom-endpoint interfaces that require a `baseUrl`: `openai-compat` (alias: `openai-custom`) and `anthropic-compat` (alias: `anthropic-custom`).
 
 ## Where the CLI fits
 

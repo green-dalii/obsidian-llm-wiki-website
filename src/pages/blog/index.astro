@@ -9,7 +9,7 @@ const allTags = [...new Set(posts.flatMap(p => p.data.tags || []))].sort();
 
 <BlogLayout
   title="Blog — Karpathy LLM Wiki"
-  description="Updates, guides, and deep dives about Karpathy LLM Wiki."
+  description="Release notes, walkthroughs, and the reasoning behind the design decisions."
   hreflangAlternates={[{ code: 'en', path: '/blog/' }, { code: 'zh', path: '/zh/blog/' }]}
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog/' }]}
 >
@@ -17,8 +17,8 @@ const allTags = [...new Set(posts.flatMap(p => p.data.tags || []))].sort();
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="mb-14 reveal text-center">
         <span class="text-[11px] font-mono text-obsidian-purple tracking-[0.15em] uppercase">Blog</span>
-        <h1 class="text-[clamp(1.6rem,4vw,2.8rem)] font-semibold mt-3 mb-3 text-obsidian-heading reveal" data-delay="1">What's new</h1>
-        <p class="text-obsidian-muted max-w-lg mx-auto text-sm">Updates, guides, and deep dives about the plugin and the Karpathy LLM Wiki concept.</p>
+        <h1 class="text-[clamp(1.6rem,4vw,2.8rem)] font-semibold mt-3 mb-3 text-obsidian-heading reveal" data-delay="1">How it's built, and how to use it.</h1>
+        <p class="text-obsidian-muted max-w-lg mx-auto text-sm">Release notes, walkthroughs, and the reasoning behind each design decision.</p>
       </div>
 
       {allTags.length > 0 && (

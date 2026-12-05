@@ -24,7 +24,7 @@ Now the whole page is scored, title and body together. So the sentence you'd say
 
 Two smaller things ride along with it. The question itself gets widened before the search runs — once with related terms your own wiki supplies, once with terms a model proposes — so a question that names the topic indirectly still reaches it. And the work behind all this is now done once per session instead of once per question, which is why the first question after you open your vault is slightly slower and every question after it is not.
 
-**"Ask however you like" is a real promise, and if it misfires for your vault there is a way back.** Settings → Advanced → **Legacy query scorer** restores the previous ranking exactly as it was. Off by default, because the new one is better on the vaults this was measured against — but your vault is not one of those vaults, so the switch is yours.
+"Ask however you like" is a real promise, and if it misfires for your vault there is a way back. Settings → Advanced → **Legacy query scorer** restores the previous ranking exactly as it was. Off by default, because the new one is better on the vaults this was measured against — but your vault is not one of those vaults, so the switch is yours.
 
 You can also see what happened now. The line above an answer reads something like `🔍 12 pages · ⚡ BM25F+PPR · 📚 4 sources`: how many pages retrieval loaded, which channels actually ran, and how many sources the answer drew on. It used to name the model unconditionally, even when no model had been called — which made it the answer to "what happened" while the graph did all the work. Hover it for the detail: how many words the expansion added, how many rounds of your conversation the retrieval carried.
 

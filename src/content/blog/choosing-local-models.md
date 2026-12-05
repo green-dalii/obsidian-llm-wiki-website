@@ -7,9 +7,9 @@ series: "getting-started"
 related: ["choosing-models", "obsidian-basics", "first-100-pages", "introducing-llm-wiki"]
 ---
 
-## Three reasons, pick the one that's yours
+## What actually sends you to a local model
 
-There are three reasons a serious Karpathy LLM Wiki user eventually switches to local models. Pick the one that's yours:
+Serious users of Karpathy LLM Wiki eventually switch to local models, and there are usually three reasons why. Pick the one that's yours:
 
 - **Privacy** — your vault holds something that genuinely shouldn't leave the machine: a journalist's sources, a lawyer's client files, research under an NDA, or a personal journal you'd rather no API logs. On ingest, every note, every name gets packed into a prompt and shipped to someone else's GPU. For most people that doesn't matter; for those groups it's a hard constraint.
 - **Network** — you're on a plane a lot, behind a corporate firewall that blocks API egress, or on a connection too flaky to trust with a batch ingest job. In those situations the cloud simply isn't there.
@@ -85,7 +85,7 @@ The wiki's prompt templates have been tuned hardest against Qwen's output shape,
 
 Abstract recommendations stay vague, so here are four machines and a sensible config for each.
 
-**The traveling consultant — MacBook Pro, M4 Pro, 48 GB.** A road machine that has to do everything offline, with plenty of headroom. Run a strong 27B for ingest so entity extraction is accurate, a lean 13B for the background lint sweeps, and a 35B-A3B MoE for query because the MoE gives near-27B answers at a fraction of the running cost. LM Studio is the easiest provider to point the plugin at.
+The traveling consultant — MacBook Pro, M4 Pro, 48 GB. A road machine that has to do everything offline, with plenty of headroom. Run a strong 27B for ingest so entity extraction is accurate, a lean 13B for the background lint sweeps, and a 35B-A3B MoE for query because the MoE gives near-27B answers at a fraction of the running cost. LM Studio is the easiest provider to point the plugin at.
 
 ```
 Ingest:  Qwen3.5-27B-Instruct (Q4_K_M, MLX)
@@ -94,7 +94,7 @@ Query:   Qwen3.5-35B-A3B (Q4, MLX)
 Provider: LM Studio (port 1234)
 ```
 
-**The privacy maximalist — Mac Studio, M4 Max, 128 GB.** Notes that will never touch a network, and the hardware to make offline feel like nothing was sacrificed. With this much unified memory you can reach for the big guns: the newest Qwen3.6 for long-context ingest, and a 122B-A10B MoE for query — active-10B cost, near-frontier answers. Use oMLX rather than LM Studio; it's the Apple-Silicon-native server and it squeezes noticeably more throughput out of the chip by skipping cross-platform overhead.
+The privacy maximalist — Mac Studio, M4 Max, 128 GB. Notes that will never touch a network, and the hardware to make offline feel like nothing was sacrificed. With this much unified memory you can reach for the big guns: the newest Qwen3.6 for long-context ingest, and a 122B-A10B MoE for query — active-10B cost, near-frontier answers. Use oMLX rather than LM Studio; it's the Apple-Silicon-native server and it squeezes noticeably more throughput out of the chip by skipping cross-platform overhead.
 
 ```
 Ingest:  Qwen3.6-27B (Q4_K_M, MLX) with 256K context
@@ -103,7 +103,7 @@ Query:   Qwen3.5-122B-A10B (Q4, MLX)
 Provider: oMLX (Apple-Silicon-native, OpenAI-compatible)
 ```
 
-**The tinkerer with a gaming rig — Linux, RTX 4090, 24 GB VRAM.** VRAM is the wall here, and 24 GB won't hold a 27B and a 13B loaded at once. So the trick is to swap: run the 13B for ingest and lint, and load a 27B (with a little CPU offload) only when you query. If juggling models annoys you, just run the 13B for everything — ingest will be a touch slower to reach the same quality, but it's a perfectly good setup. Ollama is the simplest thing to install.
+The tinkerer with a gaming rig — Linux, RTX 4090, 24 GB VRAM. VRAM is the wall here, and 24 GB won't hold a 27B and a 13B loaded at once. So the trick is to swap: run the 13B for ingest and lint, and load a 27B (with a little CPU offload) only when you query. If juggling models annoys you, just run the 13B for everything — ingest will be a touch slower to reach the same quality, but it's a perfectly good setup. Ollama is the simplest thing to install.
 
 ```
 Ingest:  Qwen3.5-13B (Q5_K_M, GGUF)
@@ -112,7 +112,7 @@ Query:   Qwen3.5-27B (Q4_K_M, GGUF) with partial CPU offload
 Provider: Ollama
 ```
 
-**The thin-and-light minimalist — MacBook Air, M2, 16 GB.** One model for all three jobs, because that's what fits. A 7B at Q4 will run, and it'll answer your questions offline on a fanless laptop, which is genuinely impressive. Be realistic about ingest quality though: you'll see more "it grabbed the wrong entity" cases that need a manual fix. It works — it's just the floor of "actually usable."
+The thin-and-light minimalist — MacBook Air, M2, 16 GB. One model for all three jobs, because that's what fits. A 7B at Q4 will run, and it'll answer your questions offline on a fanless laptop, which is genuinely impressive. Be realistic about ingest quality though: you'll see more "it grabbed the wrong entity" cases that need a manual fix. It works — it's just the floor of "actually usable."
 
 ```
 Ingest:  Qwen3.5-7B-Instruct (Q4_K_M)

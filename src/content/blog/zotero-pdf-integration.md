@@ -1,49 +1,46 @@
 ---
-title: "Workflow Guide (6): Zotero to Obsidian to Wiki, an Academic Literature Pipeline"
-description: "From citation manager to queryable research knowledge base. Karpathy LLM Wiki sits at the end of a Zotero-to-Obsidian automation chain for academic literature."
+title: "Workflow Guide (6): Zotero, Obsidian, and a Wiki for the Papers You Read"
+description: "An annotated PDF turns into 20 linked pages, authors and datasets included. The export template, the settings, and the five places the chain breaks."
 date: 2026-05-30
 tags: ["guides"]
 series: "workflow-guides"
 related: ["research-papers-workflow", "web-clipper-workflow", "schema-layer-deep-dive"]
 ---
 
-## The Academic Knowledge Gap
+A PDF you annotated last year has twelve highlights in it, and one of them is the thing you need this week. You can picture the comment. You cannot remember which paper it was in.
 
-If you're in academia, you already know this workflow: find paper, read paper, annotate PDF in Zotero, file it away, forget about it until you need to cite it.
+That is where Zotero stops helping. The annotations are searchable inside the PDF, not next to your notes. They do not cross-reference another paper's concepts, and Obsidian cannot query them.
 
-The annotations are trapped. They sit inside the PDF inside Zotero's database. You can open the PDF and read your highlights, but you can't search them alongside your other notes. You can't cross-reference them with concepts from other papers. You can't query across your entire Zotero library from within Obsidian.
+The chain below adds one step. Annotate in Zotero as usual, export the note into `sources/`, run ingest. Two or three seconds of export buys entity pages, concept pages and links, as if the paper had been a note all along.
 
-LLM Wiki bridges this gap. The pipeline is:
+## The chain, end to end
 
-1. Annotate PDF in Zotero (your normal workflow, unchanged)
-2. Export annotations to Obsidian using Zotero Integration plugin
-3. LLM Wiki ingests the exported note from `sources/`
-4. Entity pages, concept pages, and bidirectional links are created
-5. Your annotated paper is now a connected part of your research Wiki
+1. Annotate the PDF in Zotero. Nothing about this changes.
+2. Click "Zotero Integration" → "Create Literature Note". The note lands in `sources/`.
+3. Add two to four sentences of your own at the bottom. That context is what separates your wiki from a generic paper index.
+4. Run ingest. The plugin processes every exported note in the folder and writes entity pages, concept pages and bidirectional links under `wiki/`.
+5. Read the report. Is the main contribution a concept page? Are the authors entities?
+6. Open Graph View and see what the paper connected to.
+7. Query across the library.
 
-The key: you don't change how you read papers. You add one export step (2-3 seconds), and LLM Wiki handles the rest.
+Step 2 is the only new one, and it sets the ceiling. Everything after it is mechanical, which is why the template is worth ten minutes. That single note carries the abstract, the metadata and every annotation the wiki will ever see.
 
-## Two Export Methods
+## The export path worth using
 
-**Method 1: Zotero Integration plugin (recommended).**
+[Obsidian Zotero Integration](https://github.com/mgmeyers/obsidian-zotero-integration) exports Zotero items to notes. It handles:
 
-The [Obsidian Zotero Integration](https://github.com/mgmeyers/obsidian-zotero-integration) community plugin exports Zotero items to Obsidian notes. It supports:
-- Custom templates for note format
-- Automatic field mapping (title, authors, date, DOI, abstract)
-- Selective export of annotations (highlights, notes, tags)
-- One-click export from within Obsidian
+- Custom templates for the note format.
+- Automatic field mapping: title, authors, date, DOI, abstract.
+- Selective export of annotations, meaning highlights, notes and tags.
+- One-click export from inside Obsidian.
 
-This is the recommended method because it integrates directly with Obsidian's command palette and supports template customization.
+The command palette integration is why it is the route to take: you never leave the editor. The template is why it matters, because everything downstream depends on what the export writes.
 
-**Method 2: Better BibTeX + manual export.**
+If you would rather stay inside Zotero, Better BibTeX generates a formatted citation and you copy the annotations across by hand. Full control of the format, manual steps every time. Worth it only when Zotero Integration conflicts with another plugin.
 
-If you prefer a Zotero-native workflow, use the Better BibTeX plugin to generate formatted citations, then manually copy annotations. This gives you full control over the export format but requires manual steps. Only use this if Zotero Integration conflicts with other plugins.
+## What the template has to carry
 
-## Recommended Zotero Integration Template
-
-The template determines what LLM Wiki receives. A well-structured template produces rich entity extraction. A sparse template produces a sparse Wiki.
-
-Create a new note template in Zotero Integration settings with this format:
+A structured template produces rich extraction. A sparse one produces a sparse wiki.
 
 ```markdown
 ---
@@ -80,114 +77,75 @@ source_type: zotero-export
 {%- endfor %}
 ```
 
-This template does four things:
+Four things in there matter.
 
-1. **Structured metadata in frontmatter** — Title, authors, date, venue, DOI, URL, and cite key are all captured as structured fields. LLM Wiki reads the entire note as content, but structured frontmatter helps the LLM identify entities like author names and publication venues.
+The frontmatter gives the model title, authors, date, venue, DOI, URL and cite key as fields. It reads the whole note as content anyway, but the fields are how author names and venues become entities instead of sentences.
 
-2. **Full abstract** — The `{{abstractNote}}` field injects the paper abstract. This is the single most valuable text for entity extraction. Abstracts contain the paper's key contributions, methods, and results in condensed form.
+`{{abstractNote}}` is the most valuable text in the file for extraction. An abstract carries the contributions, the methods and the results in condensed form.
 
-3. **Hypothesis annotations** — If you use Hypothesis for web annotation, those highlights appear in the Notes section. For Zotero-native annotations, remove this line or replace it with your preferred annotation source.
+The Notes section holds Hypothesis annotations, if that is where you highlight. If you annotate in Zotero, delete the line or point it at the annotation source you do use.
 
-4. **Annotation blocks with context** — Each annotation is rendered as a blockquote with the highlighted text, followed by any notes you added. The context field (annotation comment) is rendered as an italic note beneath the quote. This preserves the distinction between what the author wrote and what you thought about it.
+The annotation loop renders each highlight as a blockquote with your comment underneath in italics. That keeps the difference between what the authors wrote and what you thought about it.
 
-## Note Format Optimization for LLM Extraction
+## Where extraction quality comes from
 
-The template provides a good baseline. These optimizations improve extraction quality further.
+The template gives a baseline. These five choices move the result past it.
 
-**Include full abstracts.** Never truncate the abstract. Even if it's 300 words, include the full text. Key technical terms often appear only in the abstract. If you truncate, the LLM may miss entities that distinguish this paper from others. If a paper has no abstract, add a 2-3 sentence summary yourself.
+Never truncate the abstract. Three hundred words is fine, take all of it; technical terms often appear only there, and a truncated abstract loses the entities that tell one paper apart from the next. If the paper has no abstract, write two or three sentences yourself.
 
-**Preserve annotations with context.** Single-word highlights ("Transformer") produce poor entity extraction. Highlighted phrases with surrounding context ("Transformer architecture achieves state-of-the-art results on machine translation") are much better. When annotating in Zotero, highlight 5-15 word spans rather than 1-2 word snippets. The LLM needs context to understand what each annotation refers to.
+Highlight phrases, not words. A single-word highlight ("Transformer") extracts badly. A five-to-fifteen-word span with its context ("Transformer architecture achieves state-of-the-art results on machine translation") gives the model the surrounding words it needs to know what the annotation refers to.
 
-**Add structured metadata.** The template already includes basic metadata. For better extraction, add these optional fields to your Zotero items:
-- **Tags** — Add conceptual tags in Zotero (e.g., "attention-mechanism," "efficiency," "transformer"). These become tags on the exported note, which LLM Wiki processes.
-- **Extra field** — Zotero's "Extra" field supports custom key-value pairs. Adding `research-area: NLP` or `method-type: attention-optimization` gives the LLM additional category signals.
+Add tags and the Extra field in Zotero. Tags like "attention-mechanism", "efficiency" and "transformer" survive the export and get processed. The Extra field takes key-value pairs, so `research-area: NLP` or `method-type: attention-optimization` hands the model a category.
 
-**Separate highlights from notes.** The template distinguishes annotations (highlighted text) from annotation comments (your notes). This separation matters because the LLM should treat highlighted text as the paper's content and comments as your analysis. If they're mixed, the LLM may attribute your opinions to the paper's authors.
+Keep highlights and comments apart. Highlighted text is the paper's content; your comment is analysis. Mixed together, the model will attribute your opinion to the authors.
 
-**Limit note length.** Extremely long annotations (50+ highlights on a single paper) can exceed context windows or produce diffuse extraction. Focus on the most important highlights. Quality over quantity applies here. 15-20 well-chosen annotations per paper produce better results than 50 scattered highlights.
+Fifty annotations is too many. That many highlights either exceed the context window or produce diffuse pages. Fifteen to twenty chosen ones extract better, and quality over quantity applies here as much as anywhere.
 
-## Extraction Results
+## What one paper produces
 
-When you export a paper annotation and run Ingest Sources, these pages are typically created:
+Ingest produces three kinds of page.
 
-**Entity pages:**
-- Each author gets an entity page with links to all exported papers by that author
-- Datasets mentioned in the abstract or annotations get dataset entity pages
-- Tools, libraries, and frameworks mentioned get tool entity pages
+Entity pages: one per author, linked to the other papers you have by that author, plus pages for the datasets, tools, libraries and frameworks the paper mentions.
 
-**Concept pages:**
-- The paper's core method or architecture becomes a concept page
-- Related theoretical concepts get concept pages
-- Evaluation metrics get concept pages
+Concept pages: the core method or architecture, the related theory, the evaluation metrics.
 
-**Source page:**
-- The paper note itself becomes a source page in `wiki/sources/`
-- This page contains the full note text and links to all extracted entities and concepts
+A source page in `wiki/sources/` holding the full note and linking to everything extracted from it.
 
-**Example: "Attention Is All You Need."**
+Take "Attention Is All You Need", exported with its abstract, twelve annotated highlights and metadata. That single note becomes roughly 20 pages: 8 author entities (Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, Polosukhin), 4 concept entities (Scaled Dot-Product Attention, Multi-Head Attention, Positional Encoding, Transformer Architecture), 2 dataset entities (WMT 2014 English-to-German and WMT 2014 English-to-French), 1 metric entity (BLEU score), and the source page.
 
-You export your annotated PDF of the Transformer paper. The note contains the abstract, 12 annotations with comments, and structured metadata.
+All of them link to each other and to what already exists. If the wiki has a Neural Machine Translation concept page, the Transformer source page links to it without being asked, and the bidirectional links tie the paper into everything already indexed.
 
-After ingestion, your Wiki gains approximately 20 pages:
-- Entity pages for Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, and Polosukhin (8 author entities)
-- Concept pages for Scaled Dot-Product Attention, Multi-Head Attention, Positional Encoding, Transformer Architecture (4 concept entities)
-- Dataset pages for WMT 2014 English-to-German and WMT 2014 English-to-French (2 dataset entities)
-- Metric pages for BLEU score (1 metric entity)
-- The source page for the paper note
+## Questions Zotero cannot answer
 
-These 20 pages are linked to each other and, critically, to any existing Wiki content. If you already have a "Neural Machine Translation" concept page, the Transformer paper's source page links to it automatically. The bidirectional links connect your new paper to everything you've already indexed.
+A research wiki does four things a citation manager cannot, and they all come from the same fact: the pages are queryable together.
 
-## Unique Value of an Academic Wiki
+An author page becomes a network. Open one and you get every indexed paper by that author, with `[[wiki-links]]` to co-authors, the methods they built and the datasets they used. A year in, it is a map of who works with whom.
 
-A research knowledge graph powered by LLM Wiki provides capabilities that Zotero alone cannot.
+Concept genealogy is a query rather than a reading list. "How has the concept of attention evolved in my indexed papers?" traces Bahdanau attention through Luong attention, Transformer self-attention and Flash Attention's memory optimization. That answer exists in no single paper.
 
-**Author networks.** Open an author entity page. See every paper by that author that you've indexed. Follow the `[[wiki-links]]` to see co-authors, methods they've developed, and datasets they've used. Over time, this creates a personal research network that reveals collaboration patterns.
+"Compare the efficiency claims of Flash Attention and Efficient Attention based on my indexed papers." The model reads the relevant concept and source pages and returns the comparison. By hand it is two PDFs and a notebook.
 
-**Concept genealogy.** Query "How has the concept of attention evolved in my indexed papers?" The LLM traces attention from Bahdanau attention through Luong attention, to Transformer self-attention, to Flash Attention's memory optimization. The answer is a genealogy that doesn't exist in any single paper — it emerges from the connections between them.
+Cross-domain links appear because extraction ignores folders. Most citation managers keep NLP, vision and reinforcement learning in separate folders. A method from a vision paper ("non-local neural networks") can end up attached to an NLP concept ("self-attention") when the model sees the similarity, whether or not you ever did.
 
-**Method comparison.** "Compare the efficiency claims of Flash Attention and Efficient Attention based on my indexed papers." The LLM reads the relevant concept and source pages and returns a structured comparison. Without LLM Wiki, you'd need to open both PDFs and manually cross-reference.
+## Settings for a literature vault
 
-**Cross-domain discovery.** Your Zotero library has papers on NLP, computer vision, and reinforcement learning. Most citation managers keep these siloed by folder. LLM Wiki links across domains because it extracts entities regardless of folder. A method from a vision paper ("non-local neural networks") might get linked to an NLP concept ("self-attention") because the LLM recognizes the similarity — even if you never made the connection.
+- Granularity: Fine. Academic text is dense with entities, and every author, method, dataset and metric deserves a page of its own. The extra pages pay for themselves in a literature vault.
+- Source folder: `sources/`. Keep Zotero exports with the other sources so a single ingest covers the whole library.
+- Types list in `schema/`, if you use the Schema Layer: add "research-paper", "author", "dataset" and "method" so the model has the categories to put entities in.
+- Lint: weekly. It catches duplicate author pages, the same name with and without middle initials, and dead links to papers you deleted. Put it on a schedule.
 
-## Integration with Research Papers Workflow
+None of them are required. Together they are the difference between a paper index and a research wiki.
 
-The Zotero workflow integrates directly with the [Research Papers Workflow](/blog/posts/research-papers-workflow). Here's the combined sequence:
+## Five things that break
 
-1. **Read and annotate in Zotero** — Your normal reading workflow. No changes needed.
-2. **Export to Obsidian** — Click "Zotero Integration" → "Create Literature Note." The note lands in `sources/`.
-3. **Enhance with personal notes** — Add your own observations (2-4 sentences) at the bottom of the exported note. This personal context distinguishes your Wiki from a generic paper index.
-4. **Ingest Sources** — Run the ingest command. The plugin processes all exported notes.
-5. **Review the extraction** — Check the ingestion report. Did it capture the main contribution as a concept page? Are all authors extracted as entities?
-6. **Explore connections** — Open the Graph View. See how the new paper connects to existing papers and concepts.
-7. **Query across your library** — Ask questions that span multiple papers.
+Annotations have to be exported. The plugin never reads Zotero's database, only the notes Zotero Integration writes. No export, no annotations, so build the export into your reading routine before you forget which paper it was.
 
-## Configuration for Academic Use
+The PDF itself is not read. Extraction runs on the exported text, which means sparse annotations give a sparse wiki. The quality of the wiki depends on how completely you annotate and how much of the abstract the export carries.
 
-These settings optimize LLM Wiki for research paper processing:
+New annotations need a new export. Add highlights after the first export and the wiki will not see them until you export and ingest again. Ingest is idempotent, so the pages are updated rather than duplicated, but the action is still manual.
 
-- **Granularity: Fine** — Academic text is dense with entities. Fine granularity ensures every author, method, dataset, and metric gets its own page. The additional page count is worth it for research work.
-- **Source folder: `sources/`** — Keep Zotero exports in the same folder as other sources for unified ingestion.
-- **Types list in schema/ (if using Schema Layer):** Add "research-paper," "author," "dataset," "method" as recognized types. This helps the LLM categorize extracted entities more accurately.
-- **Periodic Lint: Weekly** — Run Lint once per week to catch duplicate author pages (same name with and without middle initials) and dead links to papers you may have removed. Set this up as a recurring task.
+Author names disambiguate badly. "Tri Dao", "Tri T. Dao" and "T. Dao" can become three pages for one person. Lint periodically and merge them with Smart Fix All.
 
-## Limitations
+A large library takes weeks. Exporting and ingesting 100 papers is not a one-day job. Three to five a day, checking each extraction as you go, produces better connections than a bulk run.
 
-Five things to be aware of when using Zotero with LLM Wiki.
-
-**Annotations must be exported.** The plugin does not read Zotero's database directly. It reads the notes that Zotero Integration exports. If you don't export, the annotations stay in Zotero. Build the export into your reading routine.
-
-**PDF is not directly read.** The plugin processes the exported note text, not the PDF itself. If your annotations are minimal, the extraction will be sparse. The quality of the Wiki depends on the quality of your annotations and the completeness of the abstract.
-
-**Citation updates require re-export.** If you add annotations to a paper in Zotero after the initial export, the new annotations won't appear in your Wiki until you re-export and re-ingest. The ingestion is idempotent — re-ingesting updates existing pages rather than creating duplicates — but it requires manual action.
-
-**Author name disambiguation.** The LLM does its best, but variations in author names (e.g., "Tri Dao" vs. "Tri T. Dao" vs. "T. Dao") can sometimes create multiple entity pages for the same person. Run Lint periodically and merge duplicates using Smart Fix All.
-
-**Large libraries take time.** Exporting and ingesting 100 papers is not a one-day task. Process 3-5 papers per day and let the Wiki grow naturally. The connections emerge more meaningfully when you review each paper's extraction as you go.
-
-## Next Steps
-
-You now have a complete Zotero-to-Wiki pipeline: annotate in Zotero, export via Zotero Integration, ingest into LLM Wiki, and explore the resulting knowledge graph. Your research papers are no longer isolated PDFs — they're connected nodes in a growing academic knowledge base.
-
-This concludes the **Workflow Guide** series. You now have six complete workflows: Query-to-Wiki feedback, the Daily Knowledge Loop, Web Clipper integration, Research Papers processing, Canvas visualization, and Zotero/PDF export. Combine them in whatever order fits your needs.
-
-[View on GitHub](https://github.com/green-dalii/obsidian-llm-wiki)
+None of this changes how you read papers. It changes where the reading ends up, and [the research papers workflow](/blog/posts/research-papers-workflow) picks up from the first ingest. Source and issue tracker are on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).

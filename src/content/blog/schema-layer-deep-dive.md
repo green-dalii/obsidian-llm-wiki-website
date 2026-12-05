@@ -1,15 +1,13 @@
 ---
-title: "Inside the System (5): Taking Control of Extraction with Custom Schemas"
-description: "The schema/ folder defines how the plugin extracts knowledge — entity types, properties, alias rules, extraction templates. A deep dive into customizing your Obsidian knowledge base."
+title: "Inside the System (5): Five YAML Files That Shape What Gets Extracted"
+description: "Entity types, properties, aliases, page templates, global settings. The schema folder is where a general extractor becomes one that knows your field."
 date: 2026-05-24
 tags: ["internals"]
 series: "inside-the-system"
 related: ["modular-architecture", "research-papers-workflow", "contradiction-detection", "monte-carlo-ppr"]
 ---
 
-## The Third Layer
-
-Every Karpathy LLM Wiki has three directories at its root:
+A vault that has been ingested for a month has three folders at its root.
 
 ```
 your-vault/
@@ -18,15 +16,11 @@ your-vault/
   schema/        ← Control: how extraction works
 ```
 
-Most users spend their time in `sources/` and `wiki/`. They add content, run ingestion, and read the results. The `schema/` folder sits in the background, doing its job with sensible defaults.
+Most of your time goes into the first two. You add material, run ingestion, read the pages that come out. The third folder holds the rules that made those pages, and it works without you while the defaults fit.
 
-But for power users, `schema/` is where the magic happens. It's the control panel for extraction — defining what kinds of entities exist, what properties they have, how names should be normalized, and what templates should generate the final pages.
+They fit until your field uses a vocabulary the defaults do not have. A patent is not a product. A species is not a concept. Introduced in v1.3.0 and expanded in v1.9.0, the schema layer is where you tell the extractor what your field actually contains.
 
-Introduced in v1.3.0 and significantly expanded in v1.9.0, the schema layer transforms the plugin from a general-purpose knowledge extractor into a **domain-specific knowledge system** that understands your field's vocabulary, conventions, and relationships.
-
-## Schema Folder Structure
-
-The `schema/` folder contains five YAML files, each responsible for one aspect of extraction control:
+## Five files decide what gets extracted
 
 ```
 schema/
@@ -37,13 +31,11 @@ schema/
   settings.yaml      ← Global extraction settings
 ```
 
-Every file is optional. If a file is missing, the plugin uses built-in defaults. You can start with just `entities.yaml` and add the others as your needs grow.
+Every file is optional. Leave one out and the defaults apply. Run with `entities.yaml` alone and add the others the first time a default fails you.
 
-## Entity Type Definitions
+## An entity type is a list of properties
 
-`entities.yaml` is the heart of the schema system. It defines what types of entities your Wiki recognizes and what properties each type should have.
-
-Here's a minimal example:
+`entities.yaml` is the centre of the system. It says which kinds of entity your wiki recognizes, and what each kind has to know.
 
 ```yaml
 # schema/entities.yaml
@@ -113,18 +105,17 @@ entity_types:
       - vendor  # Links to organization entities
 ```
 
-Key concepts in entity type definitions:
+`type` is the data type: `string`, `integer`, `float`, `date`, `boolean`, `enum`, `list<string>`, `list<integer>`, `url`.
 
-- **`type`** — The property data type. Supported: `string`, `integer`, `float`, `date`, `boolean`, `enum`, `list<string>`, `list<integer>`, `url`.
-- **`required`** — If true, the LLM is instructed to extract this property and the page won't be created without it. Use sparingly — requiring too many properties increases extraction failures.
-- **`enum`** — Restricts values to a predefined set. The LLM maps extracted text to the closest enum value. This is critical for consistency — if every product has a `license` field with values from `[MIT, Apache-2.0, GPL-3.0, Proprietary, BSD]`, you can filter, sort, and cross-reference by license without worrying about variant spellings.
-- **`entity_references`** — Marks a property as linking to another entity type. When extraction finds a value for `vendor`, it creates a `[[wiki-link]]` to the corresponding organization page (or creates one if it doesn't exist). This is how the graph grows automatically.
+`required` means the model is instructed to extract that property, and the page is not created without it. Use it sparingly. Requiring six properties on every person is a good way to get fewer person pages.
 
-## Concept Type Definitions
+`enum` restricts a value to a fixed set, and the model maps whatever it reads onto the closest member. That is what makes `license` useful: with `[MIT, Apache-2.0, GPL-3.0, Proprietary, BSD]`, every product page is filterable by license, and "Apache 2" never becomes a second value beside "Apache-2.0".
 
-Concepts are the abstract counterpart to entities. While entities represent specific things (a person, a company, a product), concepts represent ideas, methods, theories, and metrics.
+`entity_references` marks a property as pointing at another entity type. When extraction finds a `vendor`, it writes a `[[wiki-link]]` to the organization page, or creates that page if it does not exist. This is how the graph grows while you are not looking.
 
-`concepts.yaml` follows the same structure as `entities.yaml`:
+## Concepts get their own folder
+
+Concepts are the abstract half. A person is an entity. So is a company, and so is a product. Methods, theories and metrics are concepts. The file is the same shape, with `concept_types` where `entity_types` was.
 
 ```yaml
 # schema/concepts.yaml
@@ -180,11 +171,11 @@ concept_types:
         required: false
 ```
 
-The distinction between entities and concepts matters for how the plugin organizes your Wiki. Entities go into `wiki/entities/` and concepts into `wiki/concepts/`. This makes large Wikis navigable — you can browse all people without wading through all methods.
+The split is not decoration. Entities land in `wiki/entities/` and concepts in `wiki/concepts/`, which is the difference between browsing every person in the vault and wading through every method to find one.
 
-## Alias Normalization Rules
+## Two names, one page
 
-One of the most powerful features in v1.9.0 is the alias system. `aliases.yaml` defines how names should be normalized, expanded, and matched across sources.
+v1.9.0 added the alias system, and it does the most work for the least attention. `aliases.yaml` has three jobs: expand an acronym, strip what does not belong in a name, and map translations onto one canonical form.
 
 ```yaml
 # schema/aliases.yaml
@@ -227,15 +218,15 @@ aliases:
         - "Apprentissage profond"
 ```
 
-**Expansions** ensure that "LLM" and "Large Language Model" are treated as the same entity. When the system encounters an acronym, it checks the expansions list and normalizes to the canonical form.
+Expansions mean LLM and Large Language Model are the same entity. When the system meets an acronym it checks the list and normalizes to the canonical form.
 
-**Stripping** removes honorifics, suffixes, and special characters before matching. "Dr. Geoffrey Hinton" and "Geoffrey Hinton" become the same entity. "TensorFlow™" and "TensorFlow" match.
+Stripping runs before matching. Honorifics, suffixes, trademark symbols. Dr. Geoffrey Hinton and Geoffrey Hinton become one page. So do TensorFlow and TensorFlow™.
 
-**Cross-language** matching maps translated names to a canonical form. This is essential for multi-language Wikis (see our [Eight Languages](/blog/eight-languages) post). Without it, a source in Chinese mentioning "Transformer模型" and a source in English mentioning "Transformer" would produce separate entity pages.
+Cross-language matching is what makes a multilingual vault possible (see [Eight Languages](/blog/posts/eight-languages)). Without it, a Chinese source saying Transformer模型 and an English source saying Transformer produce two pages that never link to each other.
 
-## Extraction Templates
+## Templates decide what the page looks like
 
-`templates.yaml` uses Handlebars syntax to control how entity and concept pages are generated.
+`templates.yaml` is Handlebars, and it controls the shape of the generated page: which properties appear, in what order, and what is printed when one is missing.
 
 ```yaml
 # schema/templates.yaml
@@ -309,17 +300,11 @@ templates:
     {{/each}}
 ```
 
-The template system types are:
+There are two defaults, `entity_default` and `concept_default`, plus one named template per type (`person`, `organization`) that overrides the default for that type. Inside a template you get `{{#if}}`, `{{#each}}`, `{{#unless}}` and conditional operators, plus partials and helpers.
 
-- `entity_default` — Used for entity types without a specific template
-- `concept_default` — Used for concept types without a specific template
-- Named templates (e.g., `person`, `organization`) — Override the default for specific types
+## Settings for how much to extract
 
-Within templates, you can use `{{#if}}`, `{{#each}}`, `{{#unless}}`, and conditional operators. The full Handlebars syntax is supported, including partials and helpers.
-
-## Global Extraction Settings
-
-`settings.yaml` controls how the extraction engine behaves:
+`settings.yaml` is the global dial.
 
 ```yaml
 # schema/settings.yaml
@@ -353,20 +338,15 @@ settings:
       - aliases
 ```
 
-Key settings:
+`granularity` sets how much comes out. `low` extracts names and types. `medium` adds properties. `high` adds sub-entities and nested relationships, at more tokens per source.
 
-- **`granularity`** — `low` extracts only entity names and types. `medium` adds properties. `high` extracts sub-entities and nested relationships. Higher granularity means more tokens per source.
-- **`property_confidence`** — The minimum confidence score (0.0-1.0) for a property to be included. At 0.7, the LLM must be reasonably certain. Lower values extract more properties but include more noise.
-- **`relation_types`** — The relationships the system should track between entities. Each type generates bidirectional wiki-links.
-- **`prefer_recent_sources`** — When true, newer source material takes priority over older material for the same entity (relevant to [Contradiction Detection](/blog/contradiction-detection)).
-- **`deduplicate_on_extraction`** — Check for existing entities before creating new pages. When true, new extractions are merged into existing pages.
-- **`cross_reference_on_extraction`** — When true, link newly extracted entities to existing entities immediately. This slows ingestion but produces richer initial graph structures.
+`property_confidence` is the floor for including a property. At 0.7 the model has to be reasonably sure. Lower it and you get more properties and more noise.
 
-## Domain-Specific Example: Academic Research Schema
+`relation_types` lists the relationships tracked between entities, each one producing a bidirectional wiki-link. `prefer_recent_sources` gives newer material priority for the same entity, which matters to [Contradiction Detection](/blog/posts/contradiction-detection/). `deduplicate_on_extraction` merges a new extraction into an existing page instead of creating a second one. `cross_reference_on_extraction` links new entities to existing ones immediately, which slows ingestion and produces a denser graph on the first pass.
 
-Here's how a researcher might configure their schema for AI/ML literature:
+## A research schema, end to end
 
-**entities.yaml** excerpt:
+Cut down for AI/ML literature, the same system looks like this.
 
 ```yaml
 entity_types:
@@ -397,54 +377,28 @@ entity_types:
       status: { type: enum, values: [published, preprint, workshop, under_review] }
 ```
 
-With this schema, a single source about a new paper extracts:
-- The **paper** entity with year, venue, and citation count
-- Each **author** (or links to existing author pages)
-- Each author's **institution** (or links to existing institution pages)
-- Bidirectional links between all three types
+One source about a new paper now produces the paper with its year, venue and citation count, an author page for each author or a link to one that already exists, an institution page for each affiliation, and bidirectional links between all three. Fifty papers later you have a research directory nobody typed.
 
-The result: after ingesting 50 papers, you have an automatically populated research directory with author profiles, institution pages, and a paper index — all linked without manual entry.
+## Validate first, then turn on debug
 
-## Debugging and Validation
+Validate Schema, from the command palette, catches invalid YAML (90% of the errors), references to types that do not exist (`entity_references: [institution]` with no `institution`), circular references between entity types, template syntax errors, and deprecated property types.
 
-The Schema Validator (accessible via `Cmd+P` → "Validate Schema") checks for:
+Schema Debug Mode shows which rules matched each extraction, why a property was skipped (confidence under the threshold, a missing required field), the rendered page before it was written, and the alias decision for every name.
 
-- Invalid YAML syntax (catches 90% of errors)
-- Missing referenced types (e.g., `entity_references: [institution]` when `institution` isn't defined)
-- Circular references between entity types
-- Template syntax errors (invalid Handlebars)
-- Deprecated property types
+Validate first. If it passes, turn on debug and ingest one source.
 
-**Debug mode** (`Cmd+P` → "Toggle Schema Debug Mode") shows:
+## When schema earns its keep
 
-- Which schema rules matched each extraction
-- Why certain properties were skipped (confidence below threshold, missing required field)
-- Template rendering output before page creation
-- Alias resolution decisions for each entity name
+The defaults run out in a few places:
 
-For troubleshooting, start with Validate Schema. If it passes, enable debug mode and run a single source ingestion to watch the extraction decision tree in real time.
+- your domain has entity types the defaults do not cover: patent, clinical_trial, species
+- you need consistent properties, such as a year and a venue on every paper
+- you work across languages and need name normalization
+- you want a different page layout per entity type
+- you are building past 1,000 pages, where sorting and filtering by type stops being a nicety
 
-## When to Use Schema (and When Not To)
+Skip it under 100 pages, when every source is about one topic with a similar structure, when you are still experimenting, or when you would rather organize pages by hand afterwards.
 
-**Use schema when:**
-- Your domain has specific entity types not covered by defaults (e.g., "patent", "clinical_trial", "species")
-- You need consistent property extraction (e.g., every paper must have a year and venue)
-- You work with multiple languages and need name normalization
-- You want custom page layouts per entity type
-- You're building a large Wiki (1,000+ pages) where sorting and filtering by entity type is essential
+None of that is a one-way door. Start with nothing, add `entities.yaml` when the defaults run out, and add `aliases.yaml` and `templates.yaml` as the needs show up. Every file is optional and every file builds on the defaults.
 
-**Skip schema when:**
-- Your Wiki is under 100 pages — defaults work fine
-- Your sources are all about one topic with similar structure
-- You're still experimenting and don't know what properties you need yet
-- You prefer to organize pages manually after extraction
-
-The beauty of the schema system: you can start without it, add an `entities.yaml` when you outgrow the defaults, and incrementally add `aliases.yaml` and `templates.yaml` as your needs evolve. Each file is optional, and each builds on the defaults.
-
-## Next: First 100 Pages
-
-With a tuned schema, your extraction is precise and your entities are well-typed. Now it's time to put it all together.
-
-[Getting Started (Four): Your First 100 Wiki Pages](/blog/first-100-pages) walks through the complete workflow — from an empty vault to a living, growing knowledge base with proper schema, aliases, and extraction templates.
-
-[View on GitHub](https://github.com/green-dalii/obsidian-llm-wiki)
+The workflow from an empty vault to a working wiki, schema and all, is [Getting Started (Four): Your First 100 Wiki Pages](/blog/posts/first-100-pages). Source on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).

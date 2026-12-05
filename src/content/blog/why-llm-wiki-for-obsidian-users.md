@@ -1,93 +1,72 @@
 ---
-title: "Getting Started (2): Why Your Vault Needs a Wiki"
-description: "The accumulation paradox: more notes mean harder access. Manual wiki maintenance scales worse than the value it adds — Karpathy LLM Wiki automates page creation, link writing, and updates in your Obsidian vault."
+title: "Getting Started (2): At Five Hundred Notes, the Links Stop"
+description: "Page decisions, links to things you forgot, notes that quietly went stale. What the plugin takes off your hands, and what it still needs from you."
 date: 2026-04-26
 tags: ["getting-started"]
 series: "getting-started"
 related: ["obsidian-basics", "introducing-llm-wiki", "first-100-pages"]
 ---
 
-## The Accumulation Paradox
+## At fifty notes you know every file
 
-More notes should mean more knowledge. In practice, more notes means more mess.
+Fifty notes is not a system. It is a pile you can see the bottom of. You know which file holds the quote. You know what you called the project page, and the `[[links]]` you type land on pages that exist.
 
-When your Vault has 50 notes, you can maintain everything manually. You know what each note contains. You write `[[links]]` as you go. The structure is tidy because you built it recently.
+At five hundred you do not. Notes from six months ago contain ideas you have since rediscovered and written down again under another name. A link points at a page renamed in March. Some notes carry no links and no tags: they are in the vault and not in your head, and for practical purposes that is the same as not being there.
 
-When your Vault hits 500 notes, you stop remembering what you have. Notes you wrote six months ago contain ideas you've since re-discovered and re-written. Links point to notes that have been renamed or restructured. Some notes have zero links and zero tags — they exist in the Vault but not in your mental model. They might as well not exist.
+The cost of the connections grows faster than the value of the notes. That is arithmetic. Every note adds more possible links than you have time to draw, and the ones you skip are the ones you would have wanted. At some point keeping the vault costs more than the notes are worth.
 
-This is the accumulation paradox: **the knowledge you've collected becomes harder to access as it grows.** The effort required to maintain connections scales faster than the value of the notes themselves. At some point, the friction of maintenance outweighs the benefit of taking notes in the first place.
+Most people open a new vault and start clean. The cycle runs every six to twelve months, and everything from the last round stays behind.
 
-Most people solve this by abandoning old notes and starting fresh. The cycle repeats every 6–12 months. You lose everything you wrote.
+## Deciding what deserves a page is work
 
-## Three Burdens of Manual Wiki Maintenance
+"Transformer Architecture" gets its own note. Does "Attention Mechanism" share it? Each call is small, and there are hundreds, and the energy runs out before the vault does. So the call is skipped and the connection goes unmade.
 
-**Burden 1: Page creation.** Every concept, person, or project you mention deserves its own page. But deciding what deserves a page is work. Should "Transformer Architecture" get its own note? What about "Attention Mechanism" — same page or separate? Every decision takes mental energy. Over hundreds of notes, that energy adds up. Most people skip the decision and let connections rot.
+Linking is the same job with a worse edge. You cannot link to a concept you have forgotten exists. The mechanical part is easy: type the brackets, check the page exists, keep the text descriptive. Easy is not the same as free, and none of it makes the thinking better. The cost is in the deciding, not the typing.
 
-**Burden 2: Link writing.** Writing `[[wiki-links]]` is easy when you're linking to something you already know. It's impossible when you don't know the concept exists. You can't link to what you've forgotten. And even when you do know, you have to manually type the link, check that the target page exists, and ensure the link text is descriptive. This is mechanical work. It doesn't make your thinking better.
+Staleness arrives a year late. A note from last spring says GPT-4 is the frontier. Nothing in it is wrong, it is just dated, and finding out means re-reading it. Nobody re-reads five hundred notes, so the stale pages sit there looking exactly like the current ones.
 
-**Burden 3: Keeping updated.** A note you wrote last year mentions "GPT-4" as the cutting edge. Today it's GPT-5.5. Is the note wrong? Outdated? Still useful with context? You don't know unless you re-read it. And re-reading 500 notes to check for accuracy is not something anyone does. Outdated information accumulates silently.
+## What the plugin does with a note
 
-## How LLM Wiki Automates All Three
+Notes stay wherever you keep them. Put the cursor in one, run `Cmd+P` → "Ingest single source", and the plugin sends that file to the model. It comes back with the people, projects, theories and terms it found and writes a page for each one under `wiki/entities/` and `wiki/concepts/`. The model decides what deserves a page, not you, and it is good at that because it reads the text for meaning.
 
-LLM Wiki solves these three burdens by offloading the architecture work to an LLM while keeping you in control of the content.
+The pages arrive linked. Each one gets `[[bidirectional links]]` to the related pages, made on meaning rather than keyword overlap, and each new page's backlinks section lists every source that mentions it. That accuracy sounds like marketing until you watch it run on your own note. Links that would take an afternoon to draw by hand arrive in seconds.
 
-**Automated page creation.** You write notes normally — anywhere in your vault. When you run `Cmd+P` → "Ingest single source" on a note, LLM Wiki reads it, identifies the entities and concepts inside it, and creates dedicated pages for each one under `wiki/entities/` and `wiki/concepts/`. The LLM decides what deserves a page — not you. It extracts people, theories, projects, and technical terms with high accuracy because it understands the text.
+Run ingest on a new source and the model updates what is already there. It adds the connections it missed, flags contradictions between sources, and keeps the index current. A new source says GPT-5.5, your page on large language models still says GPT-4, and the re-ingest adds an update note or reconciles the two. You do not re-read old notes to keep them accurate.
 
-**Automated link writing.** Every page it creates gets `[[bidirectional links]]` to every related page. The links are semantically accurate — they connect notes based on meaning, not keyword matching. When you open a new wiki page, the backlinks section shows you every source that references it. Connections that would take you hours to build manually are established in seconds.
+## Fifteen seconds, three pages
 
-**Automated updates.** Re-run ingestion on new sources, and the LLM updates existing wiki pages as needed. It adds new connections, flags contradictions between sources, and keeps the index current. If a new source mentions "GPT-5.5" and your existing wiki page on "Large Language Models" still references "GPT-4," the LLM adds an update note or reconciles the discrepancy. The re-ingestion process handles it — you don't need to re-read old notes to maintain accuracy.
+You find an article on retrieval-augmented generation and copy the useful parts into a new note, wherever your reading notes live. Two or three minutes.
 
-## One-Minute Demo
+Then `Cmd+P`, "Ingest single source", pick the note, Enter. The plugin sends it to the configured model, which extracts entities, writes pages and builds links.
 
-A typical day with LLM Wiki looks like this:
+Fifteen seconds.
 
-1. You find an interesting article about retrieval-augmented generation. You save the key points to a new note in your vault (wherever you keep reading notes). Takes 2–3 minutes.
-2. Press `Cmd+P`, run "Ingest single source", pick the note, press Enter.
-3. Wait 15 seconds. The plugin sends your note to the configured LLM, which extracts entities, creates pages, and builds links.
-4. Open the `wiki/` folder. You now have pages for "Retrieval-Augmented Generation," "Dense Passage Retrieval," and "Hybrid Search" — all linked to each other and to any existing wiki pages that reference similar concepts.
-5. Open the Graph View. Three new nodes appear in your existing knowledge graph, already connected.
+Pages for Retrieval-Augmented Generation, Dense Passage Retrieval and Hybrid Search exist, linked to each other and to whatever older pages touch the same ground. Open Graph View and three new nodes are already connected to the rest.
 
-**Source to structured wiki in 15 seconds.** Write, ingest, explore.
+## It writes files Obsidian already reads
 
-## How LLM Wiki Fits Obsidian
+The output is plain Markdown in a `wiki/` folder. Open the pages, rename them, edit them by hand, delete the ones the model got wrong. Nothing is locked in a database.
 
-LLM Wiki doesn't replace Obsidian. It extends it.
+They use the same `[[wikilinks]]` as your own notes, so they appear in Graph View next to the notes you wrote. It is a community plugin, and it runs alongside Dataview, Templater and Kanban. A wrong link you fix. An unwanted page you delete.
 
-- **Same file format.** Wiki pages are plain Markdown files in a `wiki/` folder. You can edit them by hand, rename them, or delete them. They're not locked in a database.
-- **Same linking.** Wiki pages use the same `[[wikilinks]]` system. They appear in the Graph View alongside your manually written notes.
-- **Same plugin marketplace.** LLM Wiki is a community plugin. It coexists with Dataview, Templater, Kanban, and every other plugin you use.
-- **You stay in control.** If the LLM creates a page you don't want, delete it. If a link is wrong, fix it. The AI assists. You decide.
+## You need a provider, and it costs money
 
-## What LLM Wiki Requires
+Ingestion and query both send text to a model provider with API access. You can use different providers for each.
 
-To use LLM Wiki, you need an LLM provider with API access. The plugin sends source text to the provider, which processes it and returns structured wiki content.
+- DeepSeek. Best price to performance, V4-Flash at $0.14 per million tokens, and the recommended choice for daily ingestion.
+- OpenAI, GPT-5 series. Good quality at a higher cost, worth it when query accuracy matters most.
+- Anthropic, Claude. Strong on query and on complex reasoning. Sonnet 4.6 holds a workable balance of quality and cost for that job.
+- Gemini. Fast output. Gemini-3.5-Flash writes about four times faster than GPT-5.5, which matters for batch ingestion.
+- Ollama. Models on your own machine, so no data leaves it. Context windows of 8K to 128K are enough for query and tight for ingestion.
 
-Supported providers:
+A common split: DeepSeek or Gemini to ingest, Claude to answer.
 
-- **DeepSeek** — Best price-to-performance. Recommended for daily ingestion. DeepSeek V4-Flash costs $0.14 per million tokens.
-- **OpenAI** — GPT-5 series. Good quality, higher cost. Useful when you want maximum accuracy during query operations.
-- **Anthropic (Claude)** — Excellent for query and complex reasoning. Claude Sonnet 4.6 hits a strong quality/cost balance for query workloads.
-- **Gemini** — Fast output. Gemini-3.5-Flash produces output roughly 4x faster than GPT-5.5, useful for batch ingestion.
-- **Ollama** — Run models locally on your machine. No data leaves your computer. Context windows are smaller (8K–128K), so Ollama works best for query rather than ingestion.
+## You write, it files, you ask
 
-You can configure different providers for ingestion and query. Typical setup: DeepSeek or Gemini for cost-effective ingestion, Claude for high-quality query responses.
+What changes is one job. Before: "I write. I link. I organise. The structure is my responsibility." After: "I write. The AI organises. I query."
 
-## The Mental Shift
+Your half does not get smaller. The model still needs good source material, and garbage in, garbage out still applies. What moves off your shoulders is the filing: page creation, link maintenance, index updates.
 
-Using LLM Wiki requires a small shift in how you think about note-taking.
+The effect on output is the part that compounds. You write more than you would have, because the friction of filing is gone, and notes that would have stayed fragments become pages. The distance from a raw thought to a wiki page is one command and fifteen seconds.
 
-**Before LLM Wiki:** "I write. I link. I organize. The structure is my responsibility."
-
-**After LLM Wiki:** "I write. The AI organizes. I query."
-
-Your job is still to write good source material. The AI still needs high-quality input — garbage in, garbage out applies. But the mechanical work of page creation, link maintenance, and index updating moves from your shoulders to the LLM's.
-
-You end up writing more because the friction of organization disappears. Notes that would have stayed as fragments in your head become structured knowledge because the path from raw thought to wiki page is one command and fifteen seconds.
-
-## Next Steps
-
-You understand why manual maintenance breaks at scale, how LLM Wiki automates the three burdens, and what providers you can use.
-
-Next up: [**Getting Started (Three): Meet Karpathy LLM Wiki**](/blog/posts/introducing-llm-wiki) — the full walkthrough of installation, configuration, and your first ingestion.
-
-[View on GitHub](https://github.com/green-dalii/obsidian-llm-wiki)
+The full walkthrough from installation to first ingestion is in [Getting Started (3): Introducing Karpathy LLM Wiki](/blog/posts/introducing-llm-wiki). Source is on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).

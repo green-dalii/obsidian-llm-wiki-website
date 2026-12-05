@@ -1,39 +1,32 @@
 ---
-title: "Maintenance (1): Write in English, Read in Japanese (and 7 More Languages)"
-description: "Wiki Output Language decouples your writing language from your reading language. Karpathy LLM Wiki generates the same content in 8 languages, independent of your Obsidian UI."
+title: "Maintenance (1): The Wiki Does Not Have to Match Your Interface"
+description: "One setting decides what language the wiki is written in, independent of Obsidian's UI. Why every prompt stays in English, and what that buys."
 date: 2026-05-09
 tags: ["getting-started"]
 related: ["eight-languages", "introducing-llm-wiki"]
 series: "maintenance"
 ---
 
-## The Problem: Your Language, Your Choice
+A Japanese developer, Obsidian in English, notes in Japanese. The wiki comes out in English, because the output language was the interface language, and the interface was in English.
 
-You're a Japanese developer using Obsidian with an English UI. You keep Japanese notes in your vault. Should your Wiki come out in English or Japanese?
+Before v1.6.5 there was no alternative. The only lever was to switch Obsidian itself to Japanese.
 
-Before v1.6.5, the answer was: it had to match your UI language.
+## One setting, fourteen languages
 
-## The Solution: Independent Wiki Output Language
+v1.6.5 added Wiki Output Language. It decides what language the model writes pages in, and it is independent of the plugin's UI language.
 
-v1.6.5 introduced the **Wiki Output Language** setting — choose what language the LLM writes Wiki pages in, independent from the plugin's UI language.
+English interface with a Japanese wiki. Chinese interface with an English wiki. Any pairing across the fourteen: English, 简体中文, 繁體中文, 日本語, 한국어, Deutsch, Français, Español, Português, Italiano, Русский, Nederlands, Polski, ไทย. Custom input is accepted too.
 
-**You can now have:**
-- English UI + Japanese Wiki
-- Chinese UI + English Wiki
-- Any combination of the 8 supported languages
+The setting is a dropdown. Nothing else changes.
 
-**Supported languages:** EN, ZH, JA, KO, DE, FR, ES, PT — plus custom input.
+## Prompts stay in English
 
-## How It Works
+Every prompt the plugin sends is written in English. The output language goes in as one configuration parameter.
 
-All LLM-facing prompts are written in English. The Wiki Output Language setting is injected as a configuration parameter. This means:
+That keeps prompt quality consistent, since English prompts are the most reliable. It leaves one prompt to maintain instead of fourteen. And it puts the translation at generation time, which is work the model already does.
 
-1. **Consistent prompt quality** — English prompts are most reliable
-2. **No prompt translation overhead** — no 8 versions of every prompt
-3. **Flexible output** — the LLM handles translation at generation time
+## The interface caught up later
 
-## What's Next
+Output language came first. The interface itself followed in v1.8.0 at eight languages, and it is fourteen now.
 
-The multi-language Wiki was step one. The next step was bringing the same 8-language support to the plugin's own UI — which happened in v1.8.0.
-
-[View on GitHub](https://github.com/green-dalii/obsidian-llm-wiki)
+The code is on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).

@@ -1,120 +1,84 @@
 ---
-title: "Workflow Guide (1): Saving Your Best Queries as New Wiki Pages"
-description: "Conversational queries create new knowledge. Karpathy LLM Wiki lets you save query results as wiki pages — the second path for your knowledge base to grow beyond source ingestion."
+title: "Workflow Guide (1): Saving a Good Answer Before It Disappears"
+description: "A query can produce a page your vault does not have. Save to Wiki writes it into wiki/ with its links, and a similarity check stops duplicates."
 date: 2026-05-25
 tags: ["guides"]
 series: "workflow-guides"
 related: ["daily-knowledge-loop", "chat-history-knowledge-base", "introducing-llm-wiki"]
 ---
 
-## Two Outputs from One Query
+Ask the query panel how your notes on attention mechanisms connect to what you wrote about transformer architectures. Four paragraphs come back, drawn from three source articles, with two ideas you never linked sitting in the same sentence.
 
-Every time you open the Query interface and ask a question, you get two things.
+You read it, close the panel, and it is gone.
 
-The first is obvious: an answer. The LLM reads your Wiki, finds relevant pages, and returns a response. You get the information you needed, you close the panel, and you move on.
+That answer was a page, briefly. Nothing in the vault contained the synthesis before the query, and nothing contains it now.
 
-The second is easy to overlook: the answer itself is a synthesis worth keeping.
+Save to Wiki writes it into `wiki/` as a page like any other: linked to the entities and concepts it mentions, indexed, and in the context of every query that comes after. Ingestion grows the wiki from what you read. A saved query grows it from what you worked out.
 
-When the LLM answers "What do my notes say about retrieval-augmented generation across my different source articles?" it doesn't just copy-paste. It cross-references entities from multiple sources, identifies connections between concepts you wrote about at different times, and produces a structured response that may not exist as a single page anywhere in your Wiki.
+## What earns a permanent page
 
-That synthesis is new knowledge. And with one click, you can save it as a permanent Wiki page.
+Most answers do not need one. Four kinds do.
 
-## When to Save Query Results
+The first is a synthesis you could not have written in one sitting. Ask "What do my notes say about retrieval-augmented generation across my different source articles?" and the answer cross-references entities from several articles, joins concepts you wrote months apart, and produces something no single page states. Save it.
 
-Not every query answer deserves its own page. Here's when to save.
+A comparison earns a page too. "Compare DeepSeek V4-Flash with Claude Sonnet 4.6 for my use case." The model weighs your own notes against each other, and the result is a document later queries can cite. Save it.
 
-**Cross-domain synthesis.** You asked "How do transformer architectures relate to the attention mechanisms I've written about?" The answer draws from three different source articles, connects concepts you hadn't explicitly linked, and produces a unified explanation. This synthesis doesn't exist anywhere else in your Wiki. Save it.
+A decision, especially one you will want to re-read. "Based on what I've written, should I use RAG or fine-tuning for my project?" The answer traces your reasoning across several sources and lands on a conclusion. In six months you will want the reasoning, not just the conclusion.
 
-**Comparisons.** "Compare DeepSeek V4-Flash with Claude Sonnet 4.6 for my use case." The LLM weighs pros and cons based on your own notes. The result is a comparison document that future queries can reference. Save it.
+The fourth has no immediate use at all. The model notices that your notes on X and Y imply a pattern where Z appears under specific conditions. That came out of the combination, and no single source holds it.
 
-**Decisions.** "Based on what I've written, should I use RAG or fine-tuning for my project?" The answer traces your reasoning across multiple sources and produces a conclusion. Six months from now, you'll want to revisit that reasoning. Save it.
+The rule under all four: save when the answer contains a synthesis future-you would read. Useful today and worthless next week means leave it in the panel.
 
-**Insights.** Sometimes the value isn't practical — it's conceptual. A query produces an unexpected connection you hadn't considered. The LLM says "Your notes on X and Y suggest a pattern where Z emerges under specific conditions." That insight came from the combination of your sources, not from any single one. Save it.
+## Most answers should stay in the panel
 
-## When NOT to Save
+A single fact from a single source does not need a page. "When was the Attention Is All You Need paper published?" is one line and one source, and a page built around it is noise.
 
-Most queries don't need saving.
+Neither does anything the wiki already holds. Ask "What is a transformer architecture?" and the model rephrases an existing entry. No new knowledge came out of the exchange.
 
-**Simple fact lookups.** "When was the Attention Is All You Need paper published?" One fact. One source. Instant answer. A full page would add noise.
+Time-bound answers expire on their own. "What did I write last week about project deadlines?" is worth nothing by next week, and a permanent page would be stale on arrival.
 
-**Already-captured info.** You ask "What is a transformer architecture?" and the answer matches an existing Wiki page. The LLM is just rephrasing what you already have. No new knowledge was created.
+Speculation is the worst case. "What do you think the next breakthrough in AI will be?" produces a confident answer built from general knowledge rather than your sources. Such a page sits in the vault and gives every future Lint run more to carry.
 
-**Transient answers.** "What did I write last week about project deadlines?" The answer is time-bound. Next week it'll be irrelevant. A permanent page would become stale immediately.
+Saving has a maintenance cost even when it is justified. Every page in the wiki goes through Lint: duplicates, orphans, dead links, alias completeness. Under 200 pages that is negligible. In a large wiki, be selective.
 
-**Speculation.** "What do you think the next breakthrough in AI will be?" The LLM doesn't know. It will generate a plausible-sounding answer based on general knowledge, not your sources. Saving speculation pollutes your Wiki with low-quality content.
+## Ask, read, save, then look
 
-Use a simple rule: **save when the answer contains a synthesis that future-you would want to read.** If the answer is useful today and useless tomorrow, don't save.
+1. Open Query and ask something that spans sources. "How do the papers I've saved about attention mechanisms connect to each other?" is a query. "What year was the Transformer paper published?" is a lookup.
+2. Let the answer stream to the end, then read it. A connection that was not in the vault before the query is the thing you are looking for.
+3. Press Save to Wiki in the query toolbar. The conversation becomes a page in `wiki/`, and the plugin extracts the key entities and concepts from it into the index.
+4. Open the page. It arrives with `[[wiki-links]]` to everything the answer referenced. Check the links, add a note of your own if it needs one. It is a Markdown file, not a locked record.
+5. Open Graph View. An answer that drew on three sources leaves the new page with three edges running to pages that already existed.
 
-## How to Save: Five-Step Process
+What you saved is a synthesis, not a transcript, and a synthesis has its own ways of being wrong: misreading a source, over-summarising, drifting into something you would not have said. The plugin flags auto-generated pages in their metadata, so a query page is distinguishable from an ingested one. The flag does not check the content.
 
-Step-by-step from query to Wiki page.
+## The duplicate check runs first
 
-**Step 1: Ask your question.** Open the Query interface. Ask something worth exploring. Good queries reference multiple sources or concepts: "How do the papers I've saved about attention mechanisms connect to each other?" Bad queries are single-fact lookups: "What year was the Transformer paper published?"
+Save an answer that covers the ground an existing page already holds and no second page gets written.
 
-**Step 2: Read the answer.** Let the LLM stream the full response. Don't interrupt. Read the synthesis carefully. Does it contain new connections? Would a standalone page be useful?
+The plugin compares the answer against your existing pages by semantic similarity before it creates anything. Above a configurable threshold, it offers to append the answer as a note on the existing page instead. That threshold defaults to 0.85. Lower it and the check catches more duplicates, plus a few false positives.
 
-**Step 3: Click "Save to Wiki."** The Save to Wiki button appears in the Query interface toolbar. One click saves the conversation as a new page in your Wiki. The plugin extracts the key entities and concepts from the answer and adds them to your Wiki's index automatically.
+The check catches the most common wiki-quality problem, which is two pages saying one thing in slightly different words. Lint's duplicate detection picks up whatever gets through, but the check at save time is cheaper because the duplicate never exists.
 
-**Step 4: Review the saved page.** Open the newly created page in your `wiki/` folder. The LLM generated a page with `[[wiki-links]]` to all the source entities and concepts it referenced. Check the links. Add your own notes if needed. You can edit it like any other Markdown file — it's not locked.
+Three settings shape the rest. Auto-save on close writes every conversation when you close the panel, transient ones included, so it only makes sense if you review and clean regularly. Save format chooses the full conversation or the answer alone; answer-only is quieter. Naming takes your question and truncates it by default, with date prefixes, topic prefixes, and manual naming as the alternatives.
 
-**Step 5: Verify connections.** Open the Graph View. The new page appears as a node connected to everything it references. If the page synthesized three sources, you'll see three edges connecting it to those existing pages.
+## The loop gets denser
 
-## Semantic Deduplication
+Save a synthesis on inference costs, ask about inference costs three months later, and the saved page is already in the query context. The answer starts from the earlier conclusion instead of rebuilding it.
 
-What happens if you save a query answer that covers the same ground as an existing Wiki page?
+That is the whole cycle: ingest a source, ask a question across entities, save the synthesis, and watch it surface in the next query that touches the topic. Over months, the pages born as query answers tend to become the most-linked ones in the wiki, because they started as connections rather than as raw notes.
 
-The plugin checks. Before creating a new page, it compares the content against existing pages using semantic similarity. If the new answer overlaps significantly with an existing page — above a configurable threshold — the plugin offers to append the answer as a note on the existing page rather than creating a duplicate.
+The failure mode is age. Delete or rewrite the sources a saved page came from and it can cite information that no longer exists, or contradict what you now believe. Re-ingestion fixes it. Lint flags the dead links in the meantime.
 
-This prevents the most common Wiki-quality problem: pages that say the same thing in slightly different words. The Lint system's duplicate detection also catches any that slip through, but semantic deduplication at save time is the first line of defense.
+## Three sources, one page
 
-## The Query Feedback Loop
+Suppose the wiki holds a page on Mixture of Experts, a page on quantization, and a page on inference optimization. Separate pages with separate links, and nothing that puts them together.
 
-Here's how the feedback loop works over time:
-
-1. **Ingest** — You write a source note and run Ingest Sources. The Wiki gets entity pages, concept pages, and cross-links.
-2. **Query** — You ask a question that cross-references multiple entities. The LLM synthesizes new knowledge.
-3. **Save** — You save the synthesis as a new Wiki page. It enters the existing network with proper links.
-4. **Future queries reference it** — When someone (including you) asks a question later that touches the same topic, the saved synthesis appears as a source page in the query context.
-
-The loop compounds. Every saved query makes future queries richer because the LLM has more material to work with. Over months, the pages that started as query answers become some of the most-linked pages in your Wiki — because they were born as syntheses, not raw notes.
-
-## Practical Example
-
-You have three sources in your Wiki: one about Mixture of Experts (MoE) architectures, one about model quantization techniques, and one about inference optimization strategies. They're separate pages with separate links.
-
-You open Query and ask: **"Based on my notes, what are the practical trade-offs between MoE and quantization for reducing model inference costs?"**
-
-The LLM reads all three sources and returns:
+Ask: "Based on my notes, what are the practical trade-offs between MoE and quantization for reducing model inference costs?"
 
 > Your notes on MoE suggest routing overhead increases latency by 10-20% compared to a single dense model of equivalent total parameters. Your quantization notes show INT8 reduces memory by 75% with minimal accuracy loss. For latency-sensitive applications, quantization may be more practical than MoE. For memory-constrained deployments where some latency is acceptable, MoE offers more flexibility since you can adjust the number of active experts at runtime.
 
-This synthesis doesn't exist in any single source. It's new knowledge created from the combination. You click **Save to Wiki**. The plugin creates a new page titled "MoE vs Quantization — Practical Trade-offs" with `[[wiki-links]]` to your existing MoE, quantization, and inference optimization pages.
+No single source says that. Press Save to Wiki and the plugin creates "MoE vs Quantization — Practical Trade-offs", linked to the three pages it drew on.
 
-Three months later, you're working on a deployment project. You open Query and ask "What trade-offs should I consider for reducing inference costs?" The LLM's context now includes the saved synthesis page. Its answer will be richer because you took 15 seconds to save the original conversation.
+Three months later you are on a deployment project and ask which trade-offs matter for reducing inference costs. The answer is better because that page is now in front of the model. 15 seconds, three months ago.
 
-## Configuration Options
-
-The Save to Wiki feature has configurable behavior in Settings:
-
-- **Auto-save on close** — When enabled, closing the Query panel automatically saves the conversation as a Wiki page. Use with caution: you'll get pages for every query, including transient ones. Recommended only if you review and clean regularly.
-- **Deduplication threshold** — How semantically similar a new answer must be to an existing page before the plugin triggers deduplication. Default is 0.85 (85% similarity). Lower values catch more duplicates but may produce false positives.
-- **Save format** — Choose between full conversation (questions and answers) or answer only. Answer-only reduces noise.
-- **Naming convention** — Customize how saved pages are named. Default uses a truncated version of your question. Options include date-prefixed, topic-prefixed, or manual naming.
-
-## Limitations
-
-Three things to keep in mind.
-
-**LLM-generated content can contain errors.** The LLM is synthesizing from your sources, not copying verbatim. It can misinterpret, over-summarize, or introduce subtle inaccuracies. Review saved pages before relying on them for important work. The plugin marks auto-generated pages with a metadata flag, so you can always identify which pages came from queries vs. ingestion.
-
-**Saved query pages can go stale.** If you later delete or significantly change the source pages that informed a saved query, the saved page may reference information that no longer exists or contradicts your current understanding. Periodic re-ingestion or manual review helps. The Lint system flags dead links automatically.
-
-**Saved pages add to the Lint burden.** Every page in your Wiki is subject to Lint checks — duplicate detection, orphan detection, dead link detection, alias completeness. Saved query pages increase the total page count, which increases the maintenance surface. For small Wikis (under 200 pages), this is negligible. For large Wikis, be selective about what you save.
-
-## Next Steps
-
-You now understand the query-to-wiki feedback loop: how every good query can generate permanent knowledge, when to save (and when not to), and how the plugin prevents duplicates through semantic deduplication.
-
-Next up: [**Workflow Guide (Two): The Daily Knowledge Loop**](/blog/posts/daily-knowledge-loop) — a complete daily workflow from morning reading to evening review.
-
-[View on GitHub](https://github.com/green-dalii/obsidian-llm-wiki)
+Next is [the daily knowledge loop](/blog/posts/daily-knowledge-loop), a full day from morning reading to evening review. The plugin is on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).

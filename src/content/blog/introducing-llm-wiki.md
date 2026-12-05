@@ -1,44 +1,54 @@
 ---
 title: "Getting Started (3): Introducing Karpathy LLM Wiki"
-description: "The open-source Obsidian plugin that turns your notes into a self-organizing wiki. Karpathy LLM Wiki extracts entities, builds bidirectional links, and answers natural-language questions about your own knowledge."
+description: "It reads a note, writes the pages that note implies, and answers questions with the sentence it came from. The whole loop, plus the things the plugin deliberately does not do."
 date: 2026-04-27
 tags: ["getting-started"]
 related: ["obsidian-basics", "first-100-pages", "why-llm-wiki-for-obsidian-users", "modular-architecture"]
 series: "getting-started"
 ---
 
-## The Problem: Notes That Don't Talk to Each Other
+## What it is
 
-Your Obsidian vault holds people, concepts, ideas, and connections. Today they sit as files in folders. Finding what relates to what means searching, tagging, and hoping you remember the thread.
+You already write the notes. This plugin reads them, finds the people, projects and ideas inside, and writes a wiki on top: one page per thing, linked to the pages it belongs with.
 
-## Karpathy's Insight
+Then you ask questions. The answer arrives with the sentence it came from, so you can go and read that sentence.
 
-In 2024, Andrej Karpathy [wrote about an idea](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f): treat your notes as raw material, and let an LLM do the architecture work. It reads what you write, pulls out entities and concepts, and weaves them into a structured Wiki — complete with `[[bidirectional links]]`, an auto-generated index, and a chat interface that answers questions from *your* knowledge.
+That is the whole product. The rest of this post is detail, and the detail is where most note plugins stop.
 
-The plugin takes over the librarian role. No deciding what deserves a page. No maintaining cross-links. No wondering if something is out of date. Pick a note from anywhere in your vault, run `Cmd+P` → "Ingest single source", and the LLM reads, extracts, writes, links, and flags contradictions.
+## Where the idea came from
 
-## The Three-Layer Architecture
+Andrej Karpathy published [the idea](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) on 4 April 2026: treat notes as raw material and let a model do the architecture work — read what you wrote, decide what deserves a page, write it, link it.
 
-Karpathy LLM Wiki is built on three layers:
+The reason this is a plugin rather than a habit is that the habit does not survive. At fifty notes you can hold the structure in your head. At five hundred you cannot, so you stop linking, and the vault turns into a folder of files you occasionally search.
 
-1. **Your vault notes (read-only input).** Markdown notes and PDFs already living in your vault. The plugin never modifies them by default.
-2. **`wiki/` (LLM-generated output).** After ingestion, the plugin writes `wiki/sources/<slug>.md` (per-source summaries), `wiki/entities/<name>.md` (people, projects, tools), and `wiki/concepts/<topic>.md` (abstract ideas), plus `wiki/index.md` and `wiki/log.md`. These are the new pages you read and link to.
-3. **`schema/` (co-evolved configuration).** Field definitions and rules the LLM uses to keep pages consistent across re-ingest. You rarely touch this layer directly.
+## Three folders, and what each one is for
 
-Input lives where it always lived. Output lands in `wiki/`. Schema evolves behind the scenes.
+Your notes stay where they are. The plugin writes in one place.
 
-## What This Plugin Does
+- **`wiki/sources/`** — one summary page per ingested note, with a link back to the original.
+- **`wiki/entities/` and `wiki/concepts/`** — one page per person, project, tool or idea, and the links between them.
+- **`wiki/index.md` and `wiki/log.md`** — the table of contents, and a record of what each run touched.
 
-**One command transforms a single note:**
+There is a fourth folder, `schema/`, holding the field definitions the model uses to keep pages consistent between runs. You will look at it about once.
 
-1. **Ingest** — Pick a note from anywhere in your vault. `Cmd+P` → "Ingest single source". The LLM extracts people, concepts, and theories, then writes `wiki/sources/`, `wiki/entities/`, and `wiki/concepts/` pages with bidirectional links.
-2. **Query** — `Cmd+P` → "Query wiki". Ask "what did I write about X?" The answer comes from your own notes, not the internet.
-3. **Maintain** — `Cmd+P` → "Lint wiki" detects duplicates, dead links, empty pages, and orphans. Smart Fix All resolves them with one click.
+## What you actually do
 
-Every new note finds its place in the existing network. Every contradiction is flagged. Every connection is made.
+Ingest: pick a note anywhere in the vault. `Cmd+P` → Ingest single source. The model reads it, extracts what is in it, writes the pages and links them.
 
-## Built in the Open
+Query: `Cmd+P` → Query wiki. Ask in your own words. The answer is assembled from your pages, and it cites them.
 
-This plugin is MIT-licensed and open source. Your data never leaves your Obsidian vault — only sent to your chosen LLM provider during ingest or query. Local models via Ollama or LM Studio keep everything offline.
+Lint: `Cmd+P` → Lint wiki finds duplicates, dead links, empty pages and orphans. Smart Fix All proposes the repairs. You approve them.
 
-[View on GitHub](https://github.com/green-dalii/obsidian-llm-wiki)
+## What it does not do
+
+It does not edit your notes. It does not replace Obsidian's search, and it will not think for you — it organises what you already thought.
+
+It also does not rescue a small model. A 7B model running locally produces thin pages with obvious gaps, and you will see it by the tenth one. The tool is not the bottleneck; the model is.
+
+And it costs money on the provider side. The first pass over a large vault is the expensive one, and the cost depends on how much you have written. The [FAQ](/#faq) has the range.
+
+## Licence, source, and where your notes go
+
+Apache-2.0, source on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki). Your notes stay in the vault. During an ingest or a query, the text goes to the model provider you configured, and nowhere else.
+
+> **Update (July 2026).** The licence moved from MIT to Apache-2.0 + DCO. The plugin in your vault did not change. [What actually changed, and why](/blog/posts/license-apache-2/).

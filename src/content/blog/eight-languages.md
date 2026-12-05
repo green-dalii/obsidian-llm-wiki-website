@@ -1,34 +1,34 @@
 ---
-title: "Maintenance (2): The Plugin's Localization Pipeline"
-description: "v1.8.0 extended the UI from 2 languages to 8, with 269+ fields translated per locale. Inside the i18n process that keeps every release consistent — and what shipping to non-English users taught the team."
+title: "Maintenance (2): Eight Languages and the Strings That Stayed English"
+description: "v1.8.0 took the interface from two languages to eight, 269 fields each. What got translated, what deliberately did not, and the pipeline that carries fourteen."
 date: 2026-05-10
 tags: ["getting-started"]
 related: ["multilingual-wiki", "introducing-llm-wiki"]
 series: "maintenance"
 ---
 
-## From 2 to 8 Languages
+The plugin shipped in English and Chinese. By v1.8.0 it shipped in eight: EN, ZH, JA, KO, DE, FR, ES, PT.
 
-When we first released the plugin, it supported English and Chinese. By v1.8.0, that grew to **8 languages**: EN, ZH, JA, KO, DE, FR, ES, PT.
+That is 269 fields per language, more than two thousand translations in total. None of them came out of a translation tool.
 
-Every button, every label, every notification — all translated. Not with automated tools, but with careful attention to how software feels in each language.
+> **Update (v1.32.0).** The list did not stop at eight. Dutch, Polish and Thai joined in v1.32.0, alongside Traditional Chinese, Italian and Russian, for fourteen in the interface and fourteen in the wiki output. The pipeline described below is unchanged — which is the point of describing a pipeline rather than a count.
 
-## The Translation Challenge
+## Two rules, two thousand translations
 
-269+ UI fields across 8 languages means over 2,000 translations to maintain.
+Natural phrasing first. "Add to Obsidian" is not a literal phrase in most languages. It has to describe the action the way a user of that language would describe it.
 
-**Natural expressions, not literal translations.** "Add to Obsidian" isn't a direct translation in every language — it's adapted to how users in that locale actually describe the action.
+Then the exception. Commands stay in English: Ingest, Query, Lint, Smart Fix All. Those are the strings that appear in Obsidian's command palette.
 
-**Technical terms stay in English.** Commands like "Ingest", "Query", "Lint", and "Smart Fix All" are kept in English because they appear in the Obsidian command palette.
+## What shipped with the strings
 
-## What Changed in v1.8.0
+- Six new language files, 269+ fields each.
+- Dynamic download badges, reading live download counts from Obsidian.
+- A language switcher that offers every language in every interface.
 
-- **6 new language files** — each with 269+ fields
-- **Dynamic download badges** — real-time download counts from Obsidian
-- **Language switcher** — 8 options in all language interfaces
+## The pipeline outlived the count
 
-## What's Next
+Eight turned into fourteen. What dates is the number. The work per locale is the same as it was in v1.8.0.
 
-The full UI internationalization was the last major piece. Focus shifted to performance and reliability — culminating in the extraction prompt rearchitecture of v1.12.0.
+After v1.8.0 the attention moved to performance and reliability. The largest item there was the extraction prompt rearchitecture in v1.12.0.
 
-[View on GitHub](https://github.com/green-dalii/obsidian-llm-wiki)
+The code is on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).

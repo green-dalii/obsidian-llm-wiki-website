@@ -1,124 +1,96 @@
 ---
-title: "Workflow Guide (2): A Daily Routine for Continuous Wiki Growth"
-description: 'Morning reading, mid-day capture, evening review. Karpathy LLM Wiki fits into an Obsidian routine so your knowledge base grows on its own, without dedicated "wiki time".'
+title: "Workflow Guide (2): An Hour a Day, and the Wiki Grows Itself"
+description: "Four short passes, one weekly repair, and a vault that reaches 800 pages in six months. What each pass costs and what it actually produces."
 date: 2026-05-26
 tags: ["guides"]
 series: "workflow-guides"
 related: ["web-clipper-workflow", "auto-maintenance", "query-to-wiki-feedback", "introducing-llm-wiki"]
 ---
 
-## The Gap Between Reading and Understanding
+An hour of reading on Monday leaves nothing in the vault by Friday. The only record of it is browser history.
 
-You read a lot every day. Articles, documentation, newsletters, social media threads, research paper abstracts. Some of it sticks. Most of it doesn't.
+Your memory is fine. The article had nowhere to go: no note sat next to it, no page would have linked it, nothing would have asked about it later. So it faded in a few hours.
 
-A single article enters your brain, stays for a few hours or days, then fades because it has nothing to anchor to — no existing framework to attach to, no cross-reference with what you already know.
+The loop below gives reading somewhere to land. Four passes: five to ten minutes in the morning, ten to fifteen at midday, ten to fifteen again in the afternoon and evening. The day totals under an hour.
 
-The four-phase daily loop — Morning, Midday, Afternoon, Evening — turns passive reading into permanent knowledge. Each phase takes 5–15 minutes. The total daily time is under an hour.
+## Morning: collect, do not process
 
-## Phase 1: Morning Capture (5–10 minutes)
+The rule is harder to keep than it sounds. Do not organise. Do not summarise. Do not decide what matters yet. Capture and judgement compete for the same attention, and doing both at once is how a morning read becomes an hour of filing.
 
-**Goal:** Collect raw material into your vault without processing anything.
+Three capture routes, depending on how much time you have.
 
-Your morning read-through produces a stream of interesting content. Capture it fast. Don't organize. Don't summarize. Don't decide what's important. Just collect.
+The official Obsidian Web Clipper extension saves a full page in one click, into whatever folder you pointed it at. `Clippings/` and `Inbox/` are the usual choices, and five seconds is the whole cost.
 
-Three capture methods:
+If you do not have time to clip, write a quick note instead: a title, the URL, two or three sentences on why it was interesting. The model can work with that. A partial note beats a missing one.
 
-**Obsidian Web Clipper.** The official Obsidian Web Clipper browser extension saves any web page directly into your vault. Set the target folder to anything you like — many users use `Clippings/` or `Inbox/`. One click clips the full article. Takes 5 seconds.
+If you already use Raindrop or Instapaper, batch-export the week's highlights into Obsidian. Some people run Readwise into the vault so highlights arrive on their own and get ingested on the same schedule.
 
-**Quick notes.** You read something worth saving but don't have time to clip the full article. Create a new note in your vault (wherever you keep reading notes) with a title, the URL, and 2–3 sentences summarizing why it's interesting. The LLM can work with that. A partial note is better than no note.
+Two to five sources a morning. Consistency is the point, not volume: collect twenty and you will skip ingest, collect three and you will actually process them.
 
-**Read-it-later integration.** If you use Raindrop, Instapaper, or similar tools, batch-export highlights to Obsidian weekly. Some users combine Obsidian's Readwise plugin with LLM Wiki — highlights land in your vault automatically, then get ingested on the same schedule.
+## Midday: turn the folder into pages
 
-**How many to collect:** 2–5 sources per morning. The goal is consistency, not volume. Collecting 20 articles means you'll skip ingestion. Collecting 3 means you'll actually process them.
+`Cmd+P` → "Ingest from folder", pointed at the morning's folder. The plugin reads every new file, sends it to your configured provider, and writes entity pages, concept pages and bidirectional links under `wiki/`.
 
-## Phase 2: Midday Ingest (10–15 minutes)
+Before you run it, look at Settings → Granularity. Fine makes many small entity pages for people, methods and technologies, which suits research-heavy reading. Standard balances page count against depth and handles most articles: one article, five to ten pages. Coarse produces fewer, broader pages for overview articles or a subject you are new to.
 
-**Goal:** Transform morning captures into Wiki pages.
+Then read the report. It lists entities extracted, pages created, links established, and any errors or warnings. Thirty seconds, and it is the only account of what the wiki just learned. If a key concept is missing, add detail to the source note and ingest it again.
 
-Around lunch or mid-afternoon, open Obsidian and run `Cmd+P` → "Ingest from folder". Point it at the folder you used for morning capture. The plugin reads every new file in that folder, sends them to your configured LLM, and writes entity pages, concept pages, and bidirectional links under `wiki/`.
+Missed a few days? Ingest the whole accumulated folder at once. Sources are processed in sequence and deduplicated against existing pages. Standard granularity on DeepSeek V4-Flash, at $0.14 per million tokens, runs about $0.01–0.02 an article, so ten articles is pocket change.
 
-**Choose your granularity.** Before running ingest, check your Settings → Granularity:
-- **Fine** — Creates many small entity pages (people, methods, technologies). Use for research-heavy content.
-- **Standard** — Balances page count with depth. Good for most articles. A single article produces 5–10 pages.
-- **Coarse** — Creates fewer, broader pages. Use when processing overview articles or content you're less familiar with.
+Ingest and query do not need the same provider. DeepSeek V4-Flash handles ingest, where low cost and a large context matter; Claude Sonnet 4.6 produces better synthesis for query. Configure them separately under Settings → Provider Selection. Total daily cost lands around $0.10–0.20.
 
-**Review the report.** After ingest completes, a report shows:
-- Entities extracted
-- Pages created
-- Links established
-- Any errors or warnings
+## Afternoon: ten minutes in the graph
 
-Read the report. It takes 30 seconds and tells you what your Wiki just learned. If a key concept was missed, you can adjust the source note with more detail and re-ingest.
+Ingest creates structure. Nothing reads it yet. Without an afternoon pass the wiki fills with pages you never open.
 
-**Batch processing.** If you missed a few days (it happens), you can batch-ingest all accumulated sources. The plugin processes them in sequence, deduplicating against existing Wiki content. Standard granularity with DeepSeek V4-Flash ($0.14/M tokens) costs about $0.01–0.02 per article. Batch-ingesting 10 articles costs pocket change.
+Open the global Graph View with `Cmd+G` and look for the bright dots, which are the pages from the midday ingest. Click one, read it, follow a `[[wiki-link]]`, and repeat. Five to ten minutes of that takes you through pages you did not know existed.
 
-## Phase 3: Afternoon Explore (10–15 minutes)
+The backlinks panel is faster. Open a recently ingested source page, scroll to its backlinks, and you get every wiki page that references it: the shortest read on how well the model connected the new material. Sparse backlinks usually mean the source did not connect deeply enough, and a Fine re-ingest is worth trying.
 
-**Goal:** Navigate your growing Wiki to reinforce connections and discover gaps.
+Clicking four links from Transfer Learning can land you on Fine-tuning, Pre-trained Models and Domain Adaptation, all from one article you clipped that morning.
 
-Ingest creates structure. Exploration internalizes it. Without this phase, the Wiki builds pages you never visit.
+Then search. `Cmd+Shift+F` for a term from your morning reading will surface older notes on the same concept, and linking those by hand is the one place your context enters the graph.
 
-Four exploration methods:
+Once a week, drop the week's new pages onto a canvas and draw a few connections yourself. It catches relationships the extraction missed, and it is the only view where you decide the geometry.
 
-**Graph View.** Open the global Graph View (`Cmd+G`) and look for new nodes. The freshly created pages appear as bright dots. Click one. Read it. Notice the `[[wiki-links]]` it connects to. Follow one. You'll naturally traverse the graph in 5–10 minutes, visiting pages you didn't know existed.
+## Evening: ask, and keep the answer
 
-**Backlinks panel.** Open any recently ingested source page. Scroll to the backlinks section. You'll see every Wiki page that references it. This is the fastest way to see how the LLM connected your new content to existing knowledge. If the backlinks look sparse, the source may not have connected deeply enough — consider a Fine granularity re-ingest.
+By evening the day's sources are processed, so a query is a test of whether the wiki holds anything.
 
-**Follow the links.** Entity and concept pages contain `[[wiki-links]]` to related concepts. Clicking through 3–4 links reveals clusters you hadn't noticed. A page about "Transfer Learning" might link to "Fine-tuning," "Pre-trained Models," and "Domain Adaptation" — all from a single source article you clipped this morning.
+Three questions that work:
 
-**Tags and search.** Use Obsidian's built-in search (`Cmd+Shift+F`) with terms from your morning reading. You'll find existing notes that reference the same concepts, giving you a chance to link them manually. LLM Wiki creates automated links, but manual linking adds your personal context.
+- "What did I learn today about [topic]?" turns the day's ingestion into an overview.
+- "How does today's reading connect to what I already know?" forces a cross-reference against the whole wiki.
+- "What does my current knowledge leave unanswered?" writes tomorrow's reading list.
 
-## Phase 4: Evening Query and Review (10–15 minutes)
+When an answer is worth keeping, Save to Wiki turns it into a page that later queries can cite. That is the feedback loop: the synthesis becomes source material.
 
-**Goal:** Solidify the day's knowledge through active recall and selective saving.
+A quick lint closes the day. `Cmd+P` → "Lint wiki" lists duplicates, dead links, orphans and empty pages. At daily volumes there is rarely anything to fix. When there is, Smart Fix All resolves it in causality order.
 
-Evening is for querying, not ingesting. By this point, your Wiki has processed the day's sources. Now ask questions that test your understanding and create lasting syntheses.
+A daily note with a "Today's Wiki additions" line and one or two sentences about what you learned leaves a readable journal next to the machine-built wiki.
 
-**Good evening queries:**
-- "What did I learn today about [topic]?" — Summarizes the day's ingestion into a coherent overview.
-- "How does today's reading on [topic] connect to what I already know?" — Forces cross-referencing against your entire Wiki.
-- "What questions does my current knowledge leave unanswered?" — Identifies gaps for tomorrow's reading.
+## Once a week, thirty minutes
 
-**Save valuable conversations.** When a query produces a synthesis worth keeping, click **Save to Wiki**. The saved page becomes part of your permanent knowledge and will be referenced in future queries. This is the feedback loop in action.
+Daily lint keeps the count down. Issues still accumulate, and one weekly pass clears them.
 
-**Quick lint.** The Lint system detects quality issues automatically. Run `Cmd+P` → "Lint wiki" to check for duplicates, dead links, orphans, and empty pages. For small daily volumes, you'll rarely find issues. For cleanup, run **Smart Fix All** which resolves all issues in causality order.
+Run Smart Fix All once. It processes duplicates, dead links, orphans, empty pages and missing aliases in causality order, and a wiki of 100–300 pages takes under 30 seconds.
 
-## Weekly Maintenance (30 minutes, once per week)
+Then review the empty pages. They usually come from an entity the model extracted with too little source material behind it to write a page. Add content or delete the page. Neither harms the system, but empty pages clutter search results and the graph.
 
-The daily loop handles the flow. Weekly maintenance keeps the system healthy.
+Next, look for islands. A healthy wiki is connected. Unconnected clusters mean two areas of interest have no bridging source, and the fix is to write the article that connects them.
 
-**Run Smart Fix All.** Even with daily lint checks, issues accumulate. Run Smart Fix All once per week. It processes duplicates, dead links, orphans, empty pages, and missing aliases in causality order. For a Wiki with 100–300 pages, this takes under 30 seconds.
+At fifty pages, turn on Auto-Maintenance in Settings and let the plugin watch for new files, lint on a configurable interval, and check wiki health at startup. Manual maintenance stops being reliable somewhere around there.
 
-**Review empty pages.** Lint flags pages with no content. These are usually created when the LLM extracted an entity name but had insufficient source material to write a full page. Review each one. Either add content or delete the page. Empty pages don't harm the system, but they're clutter in search results and Graph View.
+## By month six you have 800 pages
 
-**Check graph growth.** Open the Graph View and look for isolated clusters. A healthy Wiki shows a connected graph, not separate islands. If you see unconnected clusters, you may need to create bridging sources — articles that connect two areas of interest.
+Week one: 15 to 30 pages, one small cluster around whatever you read most.
 
-**Enable auto-maintenance at 50+ pages.** Once your Wiki passes 50 pages, enable Auto-Maintenance in Settings. This runs file watching and periodic lint automatically. The plugin watches your vault for new files (or the folder you configured), triggers lint after configurable intervals, and checks Wiki health on startup. At this scale, manual maintenance becomes unreliable.
+Month one: 100 to 200 pages. Several clusters, and the first links between topics, because the model keeps seeing the same concepts in different sources.
 
-## The Compounding Effect
+Month three: 400 to 600. The clusters merge. Query answers get longer and better sourced, and saved answers start feeding later queries.
 
-The daily loop's power is in the compound effect over months.
+Month six: 800+ pages. The wiki covers the subjects you actually follow, and query answers start to rival a domain expert. Total time spent is about 90 hours, still under an hour a day.
 
-**Week 1:** Your Wiki has 15–30 pages from the first week's reading. Graph View shows a small cluster around your main interest area.
+Two weeks in, the page count passes most people's entire note collection. What matters is smaller than that: on Friday, you can still find Monday's argument.
 
-**Month 1:** 100–200 pages. Multiple clusters appear as different topics get ingested. Cross-topic connections start forming as the LLM links related concepts from different sources.
-
-**Month 3:** 400–600 pages. The clusters merge into a connected graph. Querying produces rich syntheses because the LLM has substantial material to work with. The query feedback loop accelerates — saved query answers become source material for future queries.
-
-**Month 6:** 800+ pages. Your Wiki is a comprehensive knowledge base on your topics of interest. Query answers rival what you'd get from a domain expert. The daily maintenance effort is still under an hour. You've spent about 90 hours total. The result is a personalized knowledge graph that grows forever.
-
-## Practical Tips
-
-**Use Canvas for visual mapping.** Once per week, create an Obsidian Canvas that maps the week's new Wiki pages. Drag entity pages onto the canvas. Draw connections manually. This spatial visualization complements the Graph View and helps you identify relationships the LLM might have missed.
-
-**Track in daily notes.** Create a daily note template that includes a section for "Today's Wiki additions." List new pages created. Write 1–2 sentences about what you learned. This creates a human-readable journal alongside the machine-structured Wiki.
-
-**Separate providers for ingest vs. query.** Use DeepSeek V4-Flash for ingestion (low cost, large context) and Claude Sonnet 4.6 for query (higher quality synthesis). Configure different providers in Settings → Provider Selection. Total daily cost: roughly $0.10–0.20.
-
-## Next Steps
-
-You now have a complete daily workflow: capture in the morning, ingest at midday, explore in the afternoon, query and review in the evening. Consistency matters more than volume. Stick with the loop for two weeks and your Wiki will have more pages than most people's entire note collection.
-
-Next up: [**Workflow Guide (Three): Web Clipper + LLM Wiki**](/blog/posts/web-clipper-workflow) — transform clipped articles into a connected knowledge graph.
-
-[View on GitHub](https://github.com/green-dalii/obsidian-llm-wiki)
+The capture half of this loop has its own guide: [Web Clipper to wiki](/blog/posts/web-clipper-workflow). Source and issue tracker are on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).

@@ -79,7 +79,7 @@ v1.27.0 organized the conversion options into five on-ramps, and v1.28.0 added a
 
 The native backend (MinerU off) is still PDF-only by design — multi-format routing under the native path is not in scope. Switch backend to MinerU when you need images or Office files.
 
-**A caveat for Office formats.** Obsidian does not natively render `.docx` / `.xlsx` / `.pptx`, so the practical workflow for Office files is: MinerU converts to `.md`, the plugin ingests that `.md` into wiki pages, and the original Office file is kept around for reference.
+A caveat for Office formats. Obsidian does not natively render `.docx` / `.xlsx` / `.pptx`, so the practical workflow for Office files is: MinerU converts to `.md`, the plugin ingests that `.md` into wiki pages, and the original Office file is kept around for reference.
 
 ## Where your document goes
 
@@ -92,9 +92,9 @@ The plugin runs no server of its own. That much is simple. What is less simple i
 | **Local OCR** (oMLX + Markitdown on Apple Silicon) | Nothing leaves your machine. This is the only path where the document never crosses a network boundary. |
 | **Markdown from elsewhere** | The plugin sees only the text you hand it. Whatever produced that Markdown is outside its scope. |
 
-**MinerU publishes no retention terms.** `mineru.net` documents its API but publishes no privacy policy, retention statement, or data-processing agreement we were able to find. Until a self-hosted endpoint exists, treat an upload there as leaving your control.
+MinerU publishes no retention terms. `mineru.net` documents its API but publishes no privacy policy, retention statement, or data-processing agreement we were able to find. Until a self-hosted endpoint exists, treat an upload there as leaving your control.
 
-**The provider path is yours to choose, and that is the point.** The plugin never picks a provider on its own — it sends the file to whichever one you configured, under your account and their terms. So the choice with real consequences is this one: pick MinerU when the document is a published paper you could have downloaded anywhere, and pick local OCR when it is a contract, a medical record, or anything else whose jurisdiction matters.
+The provider path is yours to choose, and that is the point. The plugin never picks a provider on its own — it sends the file to whichever one you configured, under your account and their terms. So the choice with real consequences is this one: pick MinerU when the document is a published paper you could have downloaded anywhere, and pick local OCR when it is a contract, a medical record, or anything else whose jurisdiction matters.
 
 ## The source page now keeps the quotes
 

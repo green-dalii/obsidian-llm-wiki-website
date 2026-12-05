@@ -55,11 +55,11 @@ npx karpathywiki-cli ingest \
 
 在信任它之前，有三件事要知道：
 
-**它真的会写入。** 没有 `--dry-run` 时，CLI 会写进 wiki 目录——`entities/`、`concepts/`、索引——和插件一模一样。先用 `--dry-run` 列出文件并退出，不调用模型。
+它真的会写入：没有 `--dry-run` 时，CLI 会写进 wiki 目录——`entities/`、`concepts/`、索引——和插件一模一样。先用 `--dry-run` 列出文件并退出，不调用模型。
 
-**它复用你的设置。** CLI 读取和插件一样的 `LLMWikiSettings` JSON 结构。传一份 `--config settings.json` 就能复用 Obsidian 里的设置，或用覆盖参数逐次指定。四个覆盖参数与设置字段一一对应；在任何 LLM 流量之前，CLI 会做一次预检，当配置不完整时打印一份可直接复制的指引（具体参数形式 + `settings.json` 示例 + 已支持的提供商列表）。
+它复用你的设置：CLI 读取和插件一样的 `LLMWikiSettings` JSON 结构。传一份 `--config settings.json` 就能复用 Obsidian 里的设置，或用覆盖参数逐次指定。四个覆盖参数与设置字段一一对应；在任何 LLM 流量之前，CLI 会做一次预检，当配置不完整时打印一份可直接复制的指引（具体参数形式 + `settings.json` 示例 + 已支持的提供商列表）。
 
-**十二种已知提供商，无需手填 `baseUrl`。** `anthropic`、`openai`、`gemini`、`openrouter`、`deepseek`、`minimax`、`kimi`、`glm`、`ollama`、`lmstudio`，外加两种需要 `baseUrl` 的自定义端点接口：`openai-compat`（别名 `openai-custom`）和 `anthropic-compat`（别名 `anthropic-custom`）。
+十二种已知提供商，无需手填 `baseUrl`：`anthropic`、`openai`、`gemini`、`openrouter`、`deepseek`、`minimax`、`kimi`、`glm`、`ollama`、`lmstudio`，外加两种需要 `baseUrl` 的自定义端点接口：`openai-compat`（别名 `openai-custom`）和 `anthropic-compat`（别名 `anthropic-custom`）。
 
 ## CLI 适合哪里
 

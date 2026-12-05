@@ -7,19 +7,17 @@ series: "workflow-guides"
 related: ["zotero-pdf-integration", "schema-layer-deep-dive", "contradiction-detection"]
 ---
 
-## 问题：知识被困在单篇论文里
+论文读到第二十篇，你已经想不起来这周要用的那组注意力数字在哪一篇里了。
 
-读一篇论文的时候，你会在脑子里把 PDF 的内容提炼出来。理解了它的贡献，在脑海里归档。然后读下一篇，再下一篇。读了 20 篇论文之后，每篇的贡献就混在一起了。你知道自己在哪里读过关于注意力机制的内容，但想不起是哪篇论文、跟其他论文有什么联系。
+每读完一篇，你在脑子里留一个印象，然后翻下一篇。脑子记不住这么多，到第二十篇的时候，那些印象已经糊成一团：你知道自己读过关于注意力的东西，大概还读过两遍，但说不清在哪。
 
-这是学术阅读的根本困境：**每篇论文都是一个自包含的知识单元，但研究的价值恰恰在于论文之间的联系。**
+真正丢掉的不是论文，是论文之间的那条线。Flash Attention 单独看没什么意思，它的意思在于：Transformer 那篇提出了注意力，缩放定律说成本是平方增长的，稀疏注意力先补了一刀，而 Flash Attention 解决了这条链上的某个具体瓶颈。
 
-一篇关于 Flash Attention 的论文，单独看没什么用。它之所以有用，是因为你知道 Transformer 论文提出了注意力机制，知道缩放定律显示注意力成本是二次方增长的，知道稀疏注意力是更早的优化手段，而 Flash Attention 解决了那个链条上的特定瓶颈。
+这些都不在任何一篇 PDF 里。它们在论文之间。
 
-这些联系不存在于任何一篇 PDF 里。它们存在于论文之间的"空档"里。而这正是 LLM Wiki 的价值所在。
+## 一个东西一页，互相连起来
 
-## 愿景：研究知识图谱
-
-想象一个研究 Wiki，里面每个元素都有自己的独立页面：
+一部研究 Wiki 会给每个元素单独一页：
 
 - **作者** —— 每位研究者的专属页面，列出他们的论文、方法和数据集
 - **方法** —— 每个技术或算法的页面，链接到使用和引用它们的论文
@@ -31,7 +29,7 @@ related: ["zotero-pdf-integration", "schema-layer-deep-dive", "contradiction-det
 
 这在今天的 LLM Wiki 上就能做到。方法如下。
 
-## 第一步：准备论文笔记
+## 笔记得先把论文装进去
 
 知识图谱的质量取决于输入的质量。PDF 原文直接扔进去，没有结构的话，产出的图谱会很稀疏。而准备良好的笔记能产出稠密、互联的图谱。
 
@@ -101,7 +99,7 @@ indexed. Flash Attention addresses the quadratic memory bottleneck of vanilla at
 The tiling approach is similar to how matrix multiplication is optimized in cuBLAS.
 ```
 
-## 第二步：选择粒度
+## 粒度决定你能拿到多少页
 
 针对不同类型的论文，推荐不同的粒度设置：
 
@@ -109,32 +107,30 @@ The tiling approach is similar to how matrix multiplication is optimized in cuBL
 - **Standard（标准）** —— 用于综述性文章或教程类内容。覆盖面较广的内容需要的实体页面较少，因为概念不够具体。一篇综述可能产出 8-12 个页面。
 - **Coarse（粗略）** —— 用于背景阅读或非主要研究方向的论文。你会得到 3-5 个较宽泛的页面，捕获论文的主要贡献，不做深入的技术提取。
 
-**推荐做法：** 对于你会引用或在之上做研究的论文，用 Fine。对于你只需要了解的论文，用 Standard。对于你只是读来了解大背景的论文，用 Coarse。
+你会引用、要在上面做研究的论文用 Fine；只需要知道的用 Standard；只是读来了解背景的用 Coarse。
 
-## 第三步：摄入与检查
+## 摄入之后看什么
 
 运行 **Ingest Sources** 摄入论文笔记。每篇论文根据长度和粒度不同，耗时 15-30 秒。
 
-**检查提取报告。** 摄入后查看报告：
+检查提取报告：
 - 是否正确提取了作者？作者页面会作为实体页面创建。
 - 是否把主要方法作为概念捕获了？核心方法（比如"Flash Attention"）应该是一个概念页面。
 - 是否识别了数据集和基准测试？它们应该是单独的实体页面。
 - 是否创建了指向先前论文相关 Wiki 页面的链接？
 
-**浏览实体页面。** 打开 `wiki/entities/`，查看作者页面。Tri Dao 的页面应该列出 Flash Attention 以及你索引过的他的其他论文。这就是你的作者网络的开端。
+浏览实体页面：打开 `wiki/entities/`，查看作者页面。Tri Dao 的页面应该列出 Flash Attention 以及你索引过的他的其他论文。这就是你的作者网络的开端。
 
-**浏览概念页面。** 打开 `wiki/concepts/`，查看"Attention Mechanism"。它应该有来自你索引过的每篇讨论注意力机制论文的反向链接。每多一篇论文，概念页面就变得更丰富。
+浏览概念页面：打开 `wiki/concepts/`，查看"Attention Mechanism"。它应该有来自你索引过的每篇讨论注意力机制论文的反向链接。每多一篇论文，概念页面就变得更丰富。
 
-**运行 Lint。** 摄入后立即运行 **Lint Wiki**，检查提取问题。常见的研究论文问题包括：
+运行 Lint：摄入后立即运行 **Lint Wiki**，检查提取问题。常见的研究论文问题包括：
 - 重复的作者页面（同名但中间名缩写不一致）
 - 空实体页面（罕见但可能，尤其对于生僻术语）
 - 断链（如果引用的论文尚未被索引，指向它的链接会显示为死链，直到你索引了那篇论文为止）
 
-## 第四步：编织网络
+## 第二篇论文才开始长链接
 
 真正的价值在于当你索引了多篇相关领域的论文之后才会显现。每篇新论文都会强化这个网络。
-
-**示例：添加第二篇论文。**
 
 你索引了《Attention Is All You Need》（原始的 Transformer 论文）。LLM 创建的页面包括：
 - Transformer 架构
@@ -152,11 +148,10 @@ The tiling approach is similar to how matrix multiplication is optimized in cuBL
 
 网络在无人干预的情况下不断变稠密。每篇新论文创建的交叉链接都比前一篇更多，因为已经有更多现有内容可以连接了。
 
-## 第五步：查询你的研究
+## 需要跨论文的提问
 
 一旦你索引了 5 篇以上的论文，Query 界面就变成了一个研究工具。
 
-**研究型查询示例：**
 - "有哪些方法被提出来优化注意力机制的效率？"
 - "我 Wiki 里的哪些论文在 GLUE 数据集上做了基准测试？"
 - "根据我索引的论文，当前注意力优化方法有哪些局限性？"
@@ -165,15 +160,15 @@ The tiling approach is similar to how matrix multiplication is optimized in cuBL
 
 这些查询之所以有效，是因为 LLM 拥有一个统一的知识体——你所有索引过的论文以互联页面的形式存在——而不是文件夹里一堆孤立的 PDF 文件。
 
-## 实战示例：三篇注意力机制相关论文
+## 三篇论文放在一起是什么样
 
 你索引了三篇关于注意力机制的论文，笔记如下：
 
-**论文 1：《Attention Is All You Need》**——介绍了 Transformer 架构。Fine 粒度。
+论文 1：《Attention Is All You Need》——介绍了 Transformer 架构。Fine 粒度。
 
-**论文 2：《Flash Attention》**——内存高效的精确保注意力。Fine 粒度。
+论文 2：《Flash Attention》——内存高效的精确注意力。Fine 粒度。
 
-**论文 3：《Efficient Transformers: A Survey》**——高效注意力方法综述。Standard 粒度。
+论文 3：《Efficient Transformers: A Survey》——高效注意力方法综述。Standard 粒度。
 
 三篇全部摄入后，你的 Wiki 大约有 50 个页面：每篇论文 15-20 个。实体页面包括：
 - 6 个作者页面（Vaswani、Tri Dao 等）
@@ -185,10 +180,8 @@ Graph View 显示的是一个连通的聚类，而不是三个孤立的。Flash 
 
 查询"我的论文里提到了哪些高效注意力的不同方法？"会返回一份整合回答，涵盖稀疏注意力（来自综述）、Flash Attention 的分块优化（来自 Flash 论文），以及作为基线的原始 Transformer 注意力（来自 Transformer 论文）。这个回答引用了所有三个来源，因为它们在你的 Wiki 中都是互联的。
 
-## 下一步
+## 走完整条流程之后
 
-现在你掌握了研究论文的工作流程：准备结构化笔记、选择合适的粒度、摄入和检查、跨论文构建网络、以及在整个研究库中查询。
+整条流程就是这样：一条笔记一篇论文，摄入一次，看一眼它提取了什么，等第五篇进来再开始提问。
 
-下一篇：[**动手实践（五）：在 Canvas 上绘制知识地图**](/zh/blog/posts/canvas-llm-wiki) —— 把 Wiki 页面映射到 Obsidian Canvas 上，创建空间化的知识布局。
-
-[在 GitHub 上查看](https://github.com/green-dalii/obsidian-llm-wiki)
+文章里搭起来的这些页面，下一篇会教你怎么摊到 Obsidian Canvas 上：[实践指南（5）：在 Canvas 上画一张知识地图](/zh/blog/posts/canvas-llm-wiki)。源码在 [GitHub](https://github.com/green-dalii/obsidian-llm-wiki)。

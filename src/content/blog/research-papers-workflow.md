@@ -1,41 +1,37 @@
 ---
 title: "Workflow Guide (4): From Papers to a Queryable Research Wiki"
-description: "How to turn academic PDFs into a structured research knowledge base in Obsidian. Cross-referenced entities, concepts, and theories that Karpathy LLM Wiki makes searchable."
+description: "One note per paper, one page per author and method, and queries that reach across everything you read. The template, the granularity, and where the chain breaks."
 date: 2026-05-28
 tags: ["guides"]
 series: "workflow-guides"
 related: ["zotero-pdf-integration", "schema-layer-deep-dive", "contradiction-detection"]
 ---
 
-## The Problem: Knowledge Trapped Inside Individual Papers
+Twenty papers in, and you still cannot remember which one held the attention numbers you need this week.
 
-When you read a research paper, you extract it from the PDF in your mind. You understand its contribution. You file it away mentally. Then you read the next paper, and the next. After 20 papers, the individual contributions blur together. You know you read something about attention mechanisms somewhere, but you can't remember which paper or how it connects to the others.
+You read them one at a time. Each PDF gave you one idea, and you filed it in your head. Heads do not scale that well. By paper twenty the ideas have blurred into a general feeling that you read something useful about attention, maybe twice, with no idea where.
 
-This is the fundamental failure mode of academic reading: **each paper is a self-contained unit of knowledge, but the value of research comes from the connections between papers.**
+The connections are the part no single file holds. Flash Attention is not interesting on its own. It is interesting because you remember that the Transformer paper introduced attention, that scaling laws showed the cost grows quadratically, that sparse attention was an earlier patch, and that Flash Attention fixes one specific bottleneck in that chain.
 
-A paper about Flash Attention isn't useful in isolation. It's useful because you know the Transformer paper introduced attention, that scaling laws showed attention costs grow quadratically, that sparse attention was an earlier optimization, and that Flash Attention solves a specific bottleneck in that chain.
+None of that is in any PDF. It lives between the papers.
 
-Those connections don't exist in any single PDF. They exist in the space between papers. And that's where LLM Wiki adds value.
+## One page per thing, linked to the rest
 
-## The Vision: A Research Knowledge Graph
+A research wiki gives every element its own page:
 
-Imagine a research Wiki where every element has its own page:
+- **Authors** — one page per researcher, listing their papers, methods, and datasets
+- **Methods** — one page per technique or algorithm, linked to the papers that use and cite them
+- **Datasets** — one page per benchmark or dataset, linked to evaluation results
+- **Theories** — pages for theoretical contributions, linked to supporting and contradicting papers
+- **Concepts** — pages for key ideas, with backlinks showing which papers reference them
 
-- **Authors** — Pages for each researcher, listing their papers, methods, and datasets
-- **Methods** — Pages for each technique or algorithm, linked to papers that use and cite them
-- **Datasets** — Pages for each benchmark or dataset, linked to evaluation results
-- **Theories** — Pages for theoretical contributions, linked to supporting and contradicting papers
-- **Concepts** — Pages for key ideas, with backlinks showing which papers reference them
+Every page uses `[[wiki-links]]` to connect to the pages it belongs with. Graph View shows the clusters. Query lets you ask "What do my papers say about attention mechanism efficiency?" and get an answer synthesized from every paper you've processed.
 
-Every page uses `[[wiki-links]]` to connect to every related page. Graph View shows clusters of related research. Query lets you ask "What do my papers say about attention mechanism efficiency?" and get an answer synthesized from every paper you've ever processed.
+## The note has to carry the paper
 
-This is possible today with LLM Wiki. Here's how.
+The graph is only as good as the notes going into it. A PDF dump with no structure produces a sparse graph. A prepared note produces a connected one.
 
-## Step 1: Prepare Your Paper Notes
-
-The quality of the knowledge graph depends on the quality of your input. A PDF dump with no structure produces a sparse graph. A well-prepared note produces a dense, connected graph.
-
-Create a note in `sources/` for each paper. Include these sections:
+Create a note in `sources/` for each paper, with these sections:
 
 **Basic information:**
 - Title and authors
@@ -101,62 +97,55 @@ indexed. Flash Attention addresses the quadratic memory bottleneck of vanilla at
 The tiling approach is similar to how matrix multiplication is optimized in cuBLAS.
 ```
 
-## Step 2: Choose Granularity
+## Granularity decides how many pages you get
 
 Research papers benefit from different granularity levels depending on the paper type:
 
-- **Fine** — Use for research papers. Every method, dataset, author, metric, and concept gets its own page. A single paper with Fine granularity can produce 15-25 pages.
-- **Standard** — Use for survey papers or tutorial-style content. Broad overviews need fewer entity pages because the concepts are less specific. A survey may produce 8-12 pages.
-- **Coarse** — Use for background reading or papers outside your main research area. You get 3-5 broader pages that capture the paper's main contribution without deep technical extraction.
+- **Fine** — for research papers. Every method, dataset, author, metric, and concept gets its own page; one paper can produce 15-25 pages.
+- **Standard** — for survey papers or tutorial-style content. Broad overviews need fewer entity pages because the concepts are less specific; a survey may produce 8-12 pages.
+- **Coarse** — for background reading or papers outside your main research area. You get 3-5 broader pages that capture the paper's main contribution without deep technical extraction.
 
-**Recommended approach:** Fine for papers you'll cite or build on. Standard for papers you want to be aware of. Coarse for papers you read for general context.
+Fine for the papers you will cite, Standard for the ones you only need to know about, Coarse for background reading.
 
-## Step 3: Ingest and Review
+## What to check after each ingest
 
 Ingest the paper note by running **Ingest Sources**. The process takes 15-30 seconds per paper depending on length and granularity.
 
-**Check the extraction report.** After ingest, review the report:
-- Did it extract the correct authors? Author pages are created as entity pages.
-- Did it capture the main method as a concept? The core method (e.g., "Flash Attention") should be a concept page.
-- Did it identify datasets and benchmarks? These should be separate entity pages.
-- Did it create links to related Wiki pages from previous papers?
+After ingest, read the extraction report. The authors should be there as entity pages, the main method — "Flash Attention" — should have become a concept page, datasets and benchmarks should be separate entity pages, and the report should show links to the Wiki pages you indexed earlier.
 
-**Browse the entity pages.** Open `wiki/entities/` and look for author pages. Tri Dao's page should list Flash Attention and any other paper you've indexed by him. This is the beginning of your author network.
+Open `wiki/entities/` and look for author pages: Tri Dao's should list Flash Attention and any other paper you've indexed by him. Open `wiki/concepts/` and check "Attention Mechanism" — it should carry backlinks from every paper that discusses attention, and it grows richer with each one.
 
-**Browse the concept pages.** Open `wiki/concepts/` and check "Attention Mechanism." It should have backlinks from every paper you've indexed that discusses attention. The concept page grows richer with each paper.
+Run **Lint Wiki** straight after ingest to check for extraction issues. Common research-paper issues include:
 
-**Run Lint.** Immediately after ingest, run **Lint Wiki** to check for any extraction issues. Common research-paper issues include:
 - Duplicate author pages (same name with and without middle initial)
 - Empty entity pages (rare but possible for obscure terms)
 - Broken links (if a referenced paper hasn't been indexed yet, links to it appear dead until you index it)
 
-## Step 4: Weave the Network
+## The second paper is where links appear
 
-The real value emerges when you've indexed multiple papers on related topics. Each new paper strengthens the network.
+The real value shows up once you have indexed several papers on the same topic. Each new paper strengthens the network.
 
-**Example: Adding a second paper.**
+Index "Attention Is All You Need" (the original Transformer paper) and the LLM creates pages for:
 
-You index "Attention Is All You Need" (the original Transformer paper). The LLM creates pages for:
 - Transformer architecture
 - Scaled dot-product attention
 - Multi-head attention
 - Encoder-decoder architecture
 - Vaswani et al. (author entity)
 
-You then index Flash Attention. The LLM creates new pages for the Flash-specific methods and concepts. But it also:
+Then index Flash Attention. The LLM creates new pages for the Flash-specific methods and concepts. But it also:
 
 1. Links "Flash Attention" to "Attention Mechanism" (existing concept)
 2. Links "Tri Dao" to "Transformer" (because Flash Attention builds on the Transformer's attention)
 3. Adds "O(N²) memory bottleneck" as a new concept, linked to both papers
 4. Updates the "Scaled dot-product attention" page with a mention of Flash Attention's optimization
 
-The network grows denser without manual intervention. Each new paper creates more cross-links than the previous one, because there's more existing content to connect to.
+The network grows denser without manual intervention. Each new paper creates more cross-links than the previous one, because there is more existing content to connect to.
 
-## Step 5: Query Your Research
+## Queries that need more than one paper
 
 Once you have 5+ papers indexed, the Query interface becomes a research tool.
 
-**Examples of research-specific queries:**
 - "What methods have been proposed to optimize attention mechanism efficiency?"
 - "Which papers in my Wiki benchmark on the GLUE dataset?"
 - "What are the limitations of current attention optimization approaches, according to my indexed papers?"
@@ -165,30 +154,23 @@ Once you have 5+ papers indexed, the Query interface becomes a research tool.
 
 These queries work because the LLM has a unified body of knowledge — all your indexed papers as interconnected pages — rather than separate PDF files in a folder.
 
-## Practical Example: 3 Papers About Attention Mechanisms
+## What three papers look like together
 
-You index three papers about attention mechanisms with the following notes:
+You index three papers about attention mechanisms, with these notes:
 
-**Paper 1: "Attention Is All You Need"** — Introduces the Transformer architecture. Fine granularity.
-
-**Paper 2: "Flash Attention"** — Memory-efficient exact attention. Fine granularity.
-
-**Paper 3: "Efficient Transformers: A Survey"** — Overview of efficient attention methods. Standard granularity.
+- "Attention Is All You Need" — introduces the Transformer architecture. Fine granularity.
+- "Flash Attention" — memory-efficient exact attention. Fine granularity.
+- "Efficient Transformers: A Survey" — an overview of efficient attention methods. Standard granularity.
 
 After all three are ingested, your Wiki contains approximately 50 pages: 15-20 from each paper. The entity pages include:
+
 - 6 author pages (Vaswani, Tri Dao, etc.)
 - 10 method pages (Scaled dot-product attention, Multi-head attention, Tiling, Recomputation, etc.)
 - 5 dataset pages (WMT 2014, GLUE, etc.)
 - 15 concept pages (Attention Mechanism, Sequence-to-Sequence, IO-aware, etc.)
 
-The Graph View shows one connected cluster, not three separate ones. The Flash Attention page links to the Transformer page. The Survey page links to both. The "Efficient Attention" concept page has backlinks from all three papers.
+The Graph View shows one connected cluster, not three separate ones: the Flash Attention page links to the Transformer page, the Survey page links to both, and "Efficient Attention" has backlinks from all three.
 
-Querying "What are the different approaches to efficient attention mentioned in my papers?" returns a synthesis covering sparse attention (from the survey), Flash Attention's tiling (from the Flash paper), and the original Transformer attention as the baseline (from the Transformer paper). The answer draws from all three sources because they're all linked in your Wiki.
+Querying "What are the different approaches to efficient attention mentioned in my papers?" returns a synthesis covering sparse attention (from the survey), Flash Attention's tiling (from the Flash paper), and the original Transformer attention as the baseline (from the Transformer paper). The answer draws from all three sources because they are all linked in your Wiki.
 
-## Next Steps
-
-You now have a research paper workflow: prepare structured notes, choose appropriate granularity, ingest and review, build the network across papers, and query across your entire research collection.
-
-Next up: [**Workflow Guide (Five): Canvas + LLM Wiki**](/blog/posts/canvas-llm-wiki) — map your Wiki pages onto Obsidian Canvas for spatial knowledge layouts.
-
-[View on GitHub](https://github.com/green-dalii/obsidian-llm-wiki)
+That is the whole workflow: one note per paper, one ingest, a look at what it extracted, and a query once the fifth paper is in. [Workflow Guide (Five): Canvas + LLM Wiki](/blog/posts/canvas-llm-wiki) lays the pages you have built out on an Obsidian Canvas. Source is on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).

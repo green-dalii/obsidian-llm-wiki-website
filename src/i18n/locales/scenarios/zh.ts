@@ -7,7 +7,7 @@ export const zh: ScenariosTranslation = {
       label: '日常生活',
       icon: 'heart',
       filename: '养生笔记.md',
-      sourceNoteContext: '一篇健康科学参考笔记——汇总了睡眠结构、睡眠负债及实用卫生习惯的核心研究。正是你会为了改善自己的健康而收藏的那类文章。',
+      sourceNoteContext: '一月的健康文章，扫过一遍就再没打开。睡眠阶段、睡眠负债，以及到底哪些习惯有用。',
       sourceNote: `# 中医体质学说与现代健康管理
 
 体质是你身体的"操作系统"——理解自己的体质类型，是健康管理的第一步。
@@ -62,7 +62,7 @@ export const zh: ScenariosTranslation = {
       label: '深度阅读',
       icon: 'book-open',
       filename: '思考快与慢.md',
-      sourceNoteContext: '卡尼曼经典著作的个人阅读笔记——不是摘要，而是真正改变了我对决策的理解的那些洞见。那种读完一本书后，觉得自己的思维模型被刷新了而写下的笔记。',
+      sourceNoteContext: '《思考，快与慢》的读书笔记，写了一个星期。留下的都是改变了你判断方式的那几页。',
       sourceNote: `# 《思考，快与慢》阅读笔记
 
 卡尼曼用"系统1/系统2"的框架，解释了我们为什么明明不傻，却总是做出错误的判断。
@@ -130,7 +130,7 @@ export const zh: ScenariosTranslation = {
       label: '灵感捕捉',
       icon: 'scissors',
       filename: '思考碎片剪藏.md',
-      sourceNoteContext: '一段时间内陆续保存的网页剪藏——文章、随笔、访谈，它们共享一条暗线：如何更好地思考。那种你希望它们最终会彼此连接的碎片。',
+      sourceNoteContext: '攒了半年的剪藏：随笔、访谈、凌晨两点写的博客。看起来都在讲同一件事，你一直没想清楚是哪件事。',
       sourceNote: `# 思考碎片 · 剪藏文集
 
 写在一个杂乱笔记里的各种想法和观察。遇到第三个"跟这个有关"的瞬间就会更新进来。
@@ -197,7 +197,7 @@ export const zh: ScenariosTranslation = {
       label: '内容创作',
       icon: 'mic',
       filename: '播客节目策划.md',
-      sourceNoteContext: '一期播客节目的制作策划文档——嘉宾研究、结构化问题链、叙事弧线设计。那种能区分精心准备的深度访谈和随性闲聊的策划稿。',
+      sourceNoteContext: '一期播客的准备稿。嘉宾是谁，哪三个问题不能忘，这一期想走成什么形状。',
       sourceNote: `# 「纸上谈兵」第 24 期节目策划
 
 嘉宾：梁文锋（DeepSeek 创始人）
@@ -251,7 +251,7 @@ export const zh: ScenariosTranslation = {
       label: '学术研究',
       icon: 'microscope',
       filename: 'Transformer论文笔记.md',
-      sourceNoteContext: '一篇里程碑式AI论文的研究笔记——那种需要真正理解基础原理而非只读标题时才会做的深度研读。Vaswani 等，2017。',
+      sourceNoteContext: '为论文小组写的《Attention Is All You Need》笔记，读了两遍才懂的地方都标了出来。',
       sourceNote: `# Transformer 论文核心要点
 
 "Attention Is All You Need" — 这篇论文终结了 RNN 时代。
@@ -318,7 +318,7 @@ Transformer 没有循环结构，天然不知道词的顺序。方案：在输�
       label: '商业决策',
       icon: 'trending-up',
       filename: 'Temu出海策略.md',
-      sourceNoteContext: '一份竞争策略分析——拆解商业模式、增长杠杆和市场定位。那种产品经理、咨询顾问或创业者在重要战略决策前会写的研究笔记。',
+      sourceNoteContext: '董事会前一晚写的策略笔记：钱从哪来，增长靠什么，什么会让它垮。',
       sourceNote: `# Temu 出海策略分析
 
 Temu 上线不到两年，下载量超过 2 亿。靠的不是低价——中国跨境电商从来不缺低价。

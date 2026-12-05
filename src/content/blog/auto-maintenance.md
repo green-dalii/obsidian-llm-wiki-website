@@ -1,40 +1,25 @@
 ---
-title: "Maintenance (3): File Watcher, Periodic Lint, and Startup Health Check"
-description: "Three automation layers keep your wiki current without manual upkeep. Karpathy LLM Wiki watches your Obsidian vault, runs lint on a schedule, and checks wiki health every time Obsidian starts."
+title: "Maintenance (3): The Vault Checks Itself Every Four Hours"
+description: "What runs while you are not looking: a watcher on every save, a full lint every four hours, a triage at startup. What each costs, and when to turn it down."
 date: 2026-05-11
 tags: ["guides"]
 series: "maintenance"
 related: ["smart-fix-all", "contradiction-detection", "v123-graph-engine-ai-sdk"]
 ---
 
-## The Maintenance Gap
+The morning I opened Obsidian to 47 lint warnings, nothing had broken overnight.
 
-You spent an afternoon curating sources. You ran ingestion. You admired your shiny new Wiki with clean pages, proper links, and a beautiful graph view.
+They had been arriving for two weeks. A duplicate page from two overlapping sources. A dead link to a note I had renamed. An orphan that nothing pointed at. An empty stub where an extraction stopped halfway.
 
-Then two weeks passed.
+None of that is a failure of discipline. Two weeks is all it takes. It is what a living vault does between the afternoons you spend on it: sources change, names shift, new material arrives in batches.
 
-You open Obsidian one morning to find 47 lint warnings. Duplicate pages have crept in from overlapping sources. Dead links point to pages you renamed last week. Orphan pages sit disconnected from the rest of your knowledge graph. An empty page stub from a failed extraction stares at you.
+Doing this by hand on a 500-page wiki is about a ten-minute chore, which is why you skip it until the warnings become unignorable.
 
-This is the **Maintenance Gap** — the silent decay every knowledge base experiences between active curation sessions. It isn't anyone's fault. It's the natural consequence of a living system where sources change, names shift, and new content arrives in batches rather than a steady stream.
+Auto-maintenance (v1.4.0) is the part that watches for all of it continuously. Three layers on three time scales: one reacts to a save, one sweeps on a schedule, one runs at startup. They are not redundant. They differ in how much they know and how often they look.
 
-Before auto-maintenance, plugging this gap meant remembering to run Lint manually, parsing the report, and fixing each issue one at a time. For a 500-page Wiki, that's a 10-minute chore you'd skip until the warnings became unignorable.
+## The watcher fires three seconds after a save
 
-With auto-maintenance (introduced in v1.4.0), the plugin handles detection continuously. You don't have to remember. You don't have to schedule. The system watches, scans, and alerts — all on its own.
-
-## Three Automation Layers
-
-The auto-maintenance system is built from three independent layers, each designed for a specific time horizon and scope.
-
-### Layer 1: File Watcher
-
-The File Watcher monitors `sources/` and `wiki/` for real-time changes. When you modify, add, or delete a file in either directory, the watcher triggers an appropriate action within seconds.
-
-**What it watches:**
-- `sources/` file changes → re-ingest the modified source
-- `wiki/` file changes → re-scan for broken links and orphan detection
-- New file creation → trigger ingestion or link validation depending on directory
-
-**Configuration:**
+The File Watcher listens to `sources/` and `wiki/`. A modified source gets re-ingested, a change under `wiki/` triggers a rescan for broken links and orphans, and a new file gets ingestion or link validation depending on which folder it landed in.
 
 ```yaml
 auto_maintenance:
@@ -50,17 +35,15 @@ auto_maintenance:
       - "_draft_*"
 ```
 
-The `delay_ms` of 3000 means the watcher waits 3 seconds after the last file change before acting. This prevents a flurry of operations when you're batch-editing multiple files. The `debounce` option groups rapid changes into a single trigger.
+`delay_ms: 3000` waits three seconds after the last change, so a batch edit produces one operation instead of a dozen. `debounce` folds a flurry of changes into a single trigger.
 
-**When to use it:** Always, unless you're on battery with a very large vault. The CPU cost is negligible — the watcher uses OS-level file system events (fsevents on macOS, inotify on Linux, ReadDirectoryChanges on Windows), not polling.
+Leave it on. It listens to OS file system events (fsevents on macOS, inotify on Linux, ReadDirectoryChanges on Windows) rather than polling, so the idle cost is close to nothing. The exception is a very large vault on battery, where the re-ingestion spike is worth avoiding.
 
-### Layer 2: Periodic Lint
+## The sweep that runs every four hours
 
-Periodic Lint runs a full scan on a configurable schedule. Unlike the File Watcher's targeted reactions, this is a comprehensive sweep: duplicates, dead links, orphans, empty pages, missing aliases, and polluted pages.
+Periodic Lint is the thorough one: duplicates, dead links, orphans, empty pages, missing aliases, polluted page names, in one pass. Unlike the watcher, it is not reacting to anything. It is looking.
 
-**Default schedule:** Every 4 hours. Configurable from 30 minutes to 24 hours, or completely manual.
-
-**What each scan checks:**
+It runs on a schedule, default every 4 hours, configurable from 30 minutes to 24 hours, or manual only.
 
 | Check | What it finds | Avg. scan time (1K pages) |
 |-------|---------------|--------------------------|
@@ -70,8 +53,6 @@ Periodic Lint runs a full scan on a configurable schedule. Unlike the File Watch
 | Empty pages | Pages with no extracted content | <1s |
 | Missing aliases | Entities without required alias fields | <1s |
 | Polluted pages | Folder-prefix contamination in page names | <1s |
-
-**Configuration:**
 
 ```yaml
 auto_maintenance:
@@ -89,23 +70,15 @@ auto_maintenance:
       - polluted_pages
 ```
 
-**When to run more frequently:** If you ingest sources multiple times per day or collaborate with others on a shared vault, set `interval_hours` to 1 or 2. The scan is fast enough that you won't notice it.
+Five of those checks finish in under a second. Duplicates is the one that makes a scan take two to four.
 
-**When to run less frequently:** If your Wiki is stable (you haven't added sources in weeks), once daily is plenty.
+Two settings matter. If you ingest several times a day, or share the vault with someone, `interval_hours: 1` or `2` costs nothing you would notice. If you have not added a source in weeks, once a day is plenty.
 
-### Layer 3: Startup Health Check
+## The triage that runs at startup
 
-The Startup Health Check runs when Obsidian opens. It's a targeted, near-instantaneous diagnosis that answers one question: "Is my Wiki healthy right now?"
+Startup Health Check is not a scan, and it is not a cleanup. It answers one question: is anything broken right now. It looks at four things. Dead links from the top-level `wiki/index.md`. Entity pages that recently modified pages reference and that do not exist. Schema validation errors. An ingestion a previous session left unfinished, recorded in `wiki/log.md`.
 
-Unlike Periodic Lint's thorough scan, Startup Health Check runs a quick subset of checks:
-- Critical dead links (links from top-level `wiki/index.md`)
-- Missing entity pages referenced by recently modified pages
-- Schema validation errors
-- Incomplete ingestion from a previous session (checks `wiki/log.md` for interrupted operations)
-
-If it finds issues, it shows a **toast notification** with a summary and a "Run Full Lint" action button.
-
-**Configuration:**
+If something is wrong you get a toast with a summary and a Run Full Lint button.
 
 ```yaml
 auto_maintenance:
@@ -116,39 +89,31 @@ auto_maintenance:
     max_reported_issues: 5
 ```
 
-The health check completes in under 500ms for even the largest Wikis. It doesn't scan every page — it samples the most critical paths and reports only the most impactful issues.
+Under 500ms on the largest vaults, because it samples the critical paths instead of every page.
 
-**When to use it:** Always. There's no reason to disable it. The performance cost is imperceptible, and catching a broken schema or interrupted ingestion immediately saves you from wondering why your Wiki feels off throughout the day.
+Leave it on.
 
-## How the Layers Interact
+The cost is imperceptible, and a broken schema caught at startup saves you a day of wondering why the wiki feels off.
 
-These three layers don't just run in parallel — they form a **detection pipeline** that catches issues at every stage of their lifecycle.
+## How a duplicate gets caught
 
-Here's a realistic scenario:
+1. You edit a source note. The watcher sees it, waits three seconds, re-ingests.
+2. Ingestion finishes. The new extraction overlaps an existing entity page, and a duplicate exists. The watcher does not care. Duplicates are not its job.
+3. Four hours later, Periodic Lint finds the duplicate and puts it in the report. A badge appears.
+4. You close Obsidian for the night. In the morning the startup check sees the unresolved duplicate and shows "1 duplicate page found. Run Full Lint to review."
+5. You open Smart Fix All (v1.7.11) and click once. The duplicate merges, the links broken by the merge are repaired, and the orphan check runs.
 
-1. **You edit a source note** in Obsidian. The File Watcher detects the change, waits 3 seconds, then triggers re-ingestion.
-2. **Ingestion completes.** The new extraction overlaps with an existing entity page, creating a duplicate. The File Watcher doesn't detect this — duplicates aren't its job.
-3. **4 hours later**, Periodic Lint runs. It finds the duplicate and adds it to the lint report. You get a notification badge.
-4. **You close Obsidian for the night.** The next morning, Startup Health Check runs. It sees the unresolved duplicate from yesterday's report and shows a toast: "1 duplicate page found. Run Full Lint to review."
-5. **You open Smart Fix All** (introduced in v1.7.11) and click one button. The duplicate is merged, any dead links caused by the merge are repaired, and the orphan check runs automatically.
+The watcher is fast and shallow. Periodic Lint is thorough but scheduled. The startup check is neither, and that is the point: it reminds you.
 
-Each layer handles what it's best suited for. File Watcher catches changes immediately but doesn't analyze deeply. Periodic Lint analyzes deeply but runs on a schedule. Startup Health Check reminds you of lingering issues without overwhelming you with data.
+Nothing in that sequence required you to remember anything.
 
-## Performance Considerations
+## What it costs your machine
 
-A common concern with auto-maintenance is: "Will this slow down my Obsidian?"
+Idle, the watcher sits at 0.1% CPU. A change that triggers re-ingestion spikes it to 1-2% for two to five seconds. A full Periodic Lint over 1,000 pages takes three to eight seconds at around 5% CPU, on a background thread, so Obsidian stays responsive. The startup check finishes in 100 to 500ms under 1% CPU, usually before Obsidian has finished starting itself.
 
-Here are the real numbers:
+A full day of use adds up to less than thirty seconds of cumulative CPU time. The defaults are tuned for the 95% case, and the numbers are small enough that the honest recommendation is to leave every layer running.
 
-- **File Watcher:** 0.1% CPU when idle. Brief spike (1-2% CPU for 2-5 seconds) when a file change triggers re-ingestion.
-- **Periodic Lint:** Full scan of a 1,000-page Wiki takes 3-8 seconds at ~5% CPU. Runs in a background thread — Obsidian remains responsive.
-- **Startup Health Check:** 100-500ms at <1% CPU. Completes before Obsidian's own startup finishes.
-
-The total resource impact across a full day of use: less than 30 seconds of cumulative CPU time. The default settings are tuned for a balance of responsiveness and efficiency that works for 95% of users.
-
-## Relation to Smart Fix All
-
-Auto-maintenance and Smart Fix All (Maintenance Four) are complementary systems with a clear division of labor:
+## Finding is not fixing
 
 | System | Role | When |
 |--------|------|------|
@@ -157,20 +122,11 @@ Auto-maintenance and Smart Fix All (Maintenance Four) are complementary systems 
 | Startup Health Check | Quick triage on open | Obsidian startup |
 | Smart Fix All | Fix everything at once | On demand |
 
-Auto-maintenance **detects and reports**. Smart Fix All **fixes**. You can think of auto-maintenance as your monitoring dashboard and Smart Fix All as the "resolve all" button.
+Auto-maintenance detects and reports. Smart Fix All repairs. The first is the dashboard, the second is the button. One looks, the other writes, and neither guesses at the other's job. If you run both (v1.4.0+ and v1.7.11+), the loop is: an issue is detected, you get a count and a severity, and then you either run Smart Fix All or open the Lint report and work through it entry by entry.
 
-If you're running auto-maintenance (v1.4.0+) and Smart Fix All (v1.7.11+), the combined workflow is:
+## Settings by vault size
 
-1. Issues are detected automatically (Periodic Lint or Startup Health Check)
-2. You get a notification with a count and severity
-3. Option A: Run Smart Fix All for one-click resolution of all fixable issues
-4. Option B: Open Lint Report for manual review of each issue
-
-## Configuration Template by Wiki Size
-
-Here are recommended configurations for different Wiki sizes:
-
-**Small Wiki (<100 pages):**
+### Under 100 pages
 
 ```yaml
 auto_maintenance:
@@ -184,7 +140,7 @@ auto_maintenance:
     enabled: true
 ```
 
-**Medium Wiki (100-1,000 pages):**
+### 100 to 1,000 pages
 
 ```yaml
 auto_maintenance:
@@ -201,7 +157,7 @@ auto_maintenance:
     max_reported_issues: 5
 ```
 
-**Large Wiki (1,000+ pages):**
+### Over 1,000 pages
 
 ```yaml
 auto_maintenance:
@@ -228,12 +184,6 @@ auto_maintenance:
     max_reported_issues: 10
 ```
 
-For large Wikis, increase the File Watcher delay to avoid triggering re-ingestion during batch operations. You can also reduce Periodic Lint's checks to the highest-impact items and disable `run_on_startup` to avoid the initial scan competing with Obsidian's own startup load.
+A large vault needs the watcher delay raised so a batch operation does not re-ingest mid-batch. Trim Periodic Lint to the four checks that matter, and leave `run_on_startup` off so the first scan is not competing with Obsidian's own startup load.
 
-## Next: Smart Fix All
-
-Auto-maintenance keeps your Wiki healthy between your active curation sessions. But when issues do accumulate, you need a way to resolve them without clicking through each one individually.
-
-That's exactly what [Smart Fix All](/blog/smart-fix-all) does — one click, causality-ordered repairs, detailed report. It's the natural complement to the detection systems described here.
-
-[View on GitHub](https://github.com/green-dalii/obsidian-llm-wiki)
+When issues do pile up anyway, [Smart Fix All](/blog/posts/smart-fix-all) resolves them in one click, in causal order, with a report of what it touched. Source on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).

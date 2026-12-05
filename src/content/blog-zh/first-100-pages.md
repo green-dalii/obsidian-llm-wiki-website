@@ -1,49 +1,43 @@
 ---
-title: "入门必读（4）：你的前 100 个 Wiki 页面，从零开始"
-description: "从空 Obsidian 库到 100 页活的知识图谱。配置、首批笔记、首次摄入——Karpathy LLM Wiki 新手完整 walkthrough。"
+title: "入门必读（4）：先摄入三篇，别喂整个库"
+description: "从空 vault 到一百个页面：装好插件、挑两三篇熟悉的笔记、跑一次摄入、读报告、提一个问题。"
 date: 2026-04-28
 tags: ["入门必读"]
 related: ["introducing-llm-wiki", "obsidian-basics", "schema-layer-deep-dive", "daily-knowledge-loop"]
 series: "getting-started"
 ---
 
-## 循序渐进
+## 别把整个库喂进去
 
-第一天不要急着摄入整个 Vault。从 2–3 篇你熟悉的文档开始。观察 10 个页面的生长过程，比盯着 200 个页面发呆收获更多。
+第一天全量摄入是几乎所有人都会犯的错。这一趟最贵，回来的两百个页面你也没有理由打开。
 
-## 第一步：安装和配置
+挑两三篇已经很熟的文档。十个你看得懂的页面胜过两百个你看不懂的。看它们长出来，比盯着两百页发呆有用。
 
-1. 从 Obsidian 社区插件市场安装本插件
-2. 打开设置 → Karpathy LLM Wiki
-3. 选择服务商（DeepSeek V4-Flash 是最佳起步选择）
-4. 填入 API 密钥，点击 **获取模型** → 选择一个模型
-5. 点击 **测试连接** → 绿色"LLM 就绪"指示灯亮起即表示准备就绪
-6. 点击 **保存设置**
+## 先把它接到一个模型上
 
-## 第二步：挑出第一份笔记
+1. 从 Obsidian 社区插件市场装本插件。
+2. 打开设置 → Karpathy LLM Wiki。
+3. 选一家服务商。DeepSeek V4-Flash 是最好的起点。
+4. 填入 API 密钥，点「获取模型」，选一个模型。
+5. 点「测试连接」。绿色「LLM 就绪」指示灯亮起，这一步就通了。
+6. 点「保存设置」。
 
-从 Vault 里挑一条笔记——位置不限，可以是博客文章、论文摘要或研究笔记。
+## 一条笔记，一条命令
 
-## 第三步：运行提取
+哪一条都行，位置不限：博客文章、论文摘要、研究笔记。笔记留在原地，插件就地读。
 
-按 `Cmd+P`，输入 **"Ingest single source"**（或"Ingest from folder"指向多个文件）。一篇普通文章大约需要 5–15 秒。
+打开它，按 `Cmd+P`，运行「Ingest single source」（多个文件用「Ingest from folder」）。一篇普通文章 5–15 秒。
 
-完成后，你会看到一份**提取报告**，展示提取了哪些实体、创建了哪些页面、建立了哪些链接。
+跑完会有一份摄入报告：提取了哪些实体、建了哪些页面、连了哪些链接。
 
-## 第四步：探索你的 Wiki
+## 先看文件夹，再提问
 
-打开 `wiki/` 文件夹。你会看到 `entities/`、`concepts/`、`sources/`、`index.md` 和 `log.md`。打开几个页面，注意那些 `[[双向链接]]`。打开图谱视图。
+`wiki/` 里有 `entities/`、`concepts/`、`sources/`、`index.md`、`log.md`。打开两三页，看看里面的 `[[双向链接]]`。Graph View 里，新页面和你的手写笔记在同一张图上。
 
-## 第五步：提问
+`Cmd+P` →「Query Wiki」。用你自己的话问刚摄入的那篇。答案是从你的笔记里拼出来的，不来自互联网。
 
-`Cmd+P` → **"Query Wiki"**。问一个关于你刚刚提取的内容的问题。答案来自*你的*笔记，而非互联网。
+## 放大之前
 
-## 常见误区
+先用便宜的模型起步，页面太薄再往上换。Lint 报出缺少别名时，跑一次 Complete Aliases。`wiki/log.md` 记着每一次操作，某一页写歪了，先从那里查。
 
-**不要用旗舰模型做提取。** 先用便宜的模型起步，需要时再升级。
-
-**不要跳过别名。** 当 Lint 提示缺少别名时，运行 Complete Aliases。
-
-**不要忽略日志。** `wiki/log.md` 记录了每一次操作。
-
-[在 GitHub 上查看](https://github.com/green-dalii/obsidian-llm-wiki)
+源码在 [GitHub](https://github.com/green-dalii/obsidian-llm-wiki)。

@@ -1,15 +1,13 @@
 ---
-title: "深入解析（5）：用自定义 Schema 掌控知识提取"
-description: "schema/ 文件夹定义 Karpathy LLM Wiki 如何提取知识——实体类型、属性、别名规则、提取模板。自定义你的 Obsidian 知识库的深度解读。"
+title: "深入解析（5）：五个 YAML 文件决定提取什么"
+description: "实体类型、属性、别名、页面模板、全局设置。schema 文件夹是一台通用提取器变成一个懂你领域的提取器的地方。"
 date: 2026-05-24
 tags: ["深入解析"]
 series: "inside-the-system"
 related: ["modular-architecture", "research-papers-workflow", "contradiction-detection", "monte-carlo-ppr"]
 ---
 
-## 第三层
-
-每个 Karpathy LLM Wiki 的根目录下都有三个文件夹：
+跑了一个月摄入之后，你的库根目录下有三个文件夹。
 
 ```
 your-vault/
@@ -18,15 +16,11 @@ your-vault/
   schema/        ← 控制：提取方式的定义
 ```
 
-大多数用户的活动范围在 `sources/` 和 `wiki/` 之间。加内容、跑摄入、看结果。`schema/` 文件夹在后台默默工作，用合理的默认值完成它的任务。
+你的时间大部分花在前两个里。加材料，跑摄入，读它产出的页面。第三个文件夹放着产出这些页面的规则，只要默认值还合用，它可以一直不需要你。
 
-但对于进阶用户来说，`schema/` 才是真正神奇的地方。它是提取的控制面板——定义存在哪些类型的实体、它们有什么属性、名字怎么规范化、最终页面用什么模板生成。
+默认值一直合用，直到你的领域里出现它不认识的词。专利不是产品，物种不是概念。Schema 层从 v1.3.0 引入、v1.9.0 大幅扩展，你在这里告诉提取器你的领域到底有什么。
 
-从 v1.3.0 引入、v1.9.0 大幅扩展之后，Schema 层把插件从一个通用知识提取器变成了**领域专属的知识系统**——它能理解你所在领域的词汇、惯例和关系。
-
-## Schema 文件夹结构
-
-`schema/` 文件夹包含五个 YAML 文件，各负责提取控制的一个方面：
+## 五个文件决定提取什么
 
 ```
 schema/
@@ -37,13 +31,11 @@ schema/
   settings.yaml      ← 全局提取设置
 ```
 
-每个文件都是可选的。如果缺少某个文件，插件会使用内置的默认值。你可以从只有 `entities.yaml` 开始，随着需求增长逐步添加其他文件。
+每个文件都是可选的。少一个就用内置默认值。可以只放 `entities.yaml`，等某个默认值第一次不够用时再加别的。
 
-## 实体类型定义
+## 一个实体类型就是一串属性
 
-`entities.yaml` 是 Schema 系统的核心。它定义你的 Wiki 识别哪些类型的实体，以及每种类型应该有哪些属性。
-
-这是一个最小示例：
+`entities.yaml` 是这套系统的中心。它说明你的 Wiki 认得哪几类实体，每一类该有哪些属性。
 
 ```yaml
 # schema/entities.yaml
@@ -113,18 +105,17 @@ entity_types:
       - vendor  # 链接到组织实体
 ```
 
-实体类型定义中的几个关键概念：
+`type` 是数据类型：`string`、`integer`、`float`、`date`、`boolean`、`enum`、`list<string>`、`list<integer>`、`url`。
 
-- **`type`** ——属性的数据类型。支持：`string`、`integer`、`float`、`date`、`boolean`、`enum`、`list<string>`、`list<integer>`、`url`。
-- **`required`** ——如果为 true，LLM 会被指示提取这个属性，没有它就不会创建页面。谨慎使用——要求太多属性会增加提取失败的概率。
-- **`enum`** ——将值限制为预定义集合。LLM 会把提取到的文本映射到最接近的枚举值。这对一致性至关重要——如果每个产品都有 `license` 字段，值来自 `[MIT, Apache-2.0, GPL-3.0, Proprietary, BSD]`，你就可以按许可证筛选、排序和交叉引用，不用担心拼写不一致。
-- **`entity_references`** ——标记某个属性为链接到另一个实体类型。当提取发现 `vendor` 的值时，它会创建指向对应组织页面的 `[[wiki-link]]`（如果不存在则创建）。这就是图谱自动增长的方式。
+`required` 表示模型被要求提取这个属性，没有它就不建这一页。谨慎用。要求每个人物身上都有六个属性，是一个让人物页变少的好办法。
 
-## 概念类型定义
+`enum` 把一个值限制在固定集合里，模型把读到的内容映射到最接近的那一项。`license` 因此变得有用：有了 `[MIT, Apache-2.0, GPL-3.0, Proprietary, BSD]` 之后，每个产品页都能按许可证筛，而「Apache 2」永远不会变成「Apache-2.0」旁边的第二个值。
 
-概念是实体的抽象对应物。实体代表具体的事物（一个人、一家公司、一个产品），而概念代表思想、方法、理论和指标。
+`entity_references` 标记某个属性指向另一类实体。提取到 `vendor` 时，它写出一个指向组织页的 `[[wiki-link]]`，组织页不存在就顺手建一个。图谱就是在你不看的时候这样长起来的。
 
-`concepts.yaml` 和 `entities.yaml` 结构相同：
+## 概念有自己的文件夹
+
+概念是抽象的那一半。人是实体。公司是实体，产品也是。方法、理论、指标是概念。文件结构一样，只是 `concept_types` 顶替了 `entity_types`。
 
 ```yaml
 # schema/concepts.yaml
@@ -180,11 +171,11 @@ concept_types:
         required: false
 ```
 
-实体和概念的区分很重要，它影响了插件如何组织你的 Wiki。实体放在 `wiki/entities/`，概念放在 `wiki/concepts/`。这让大型 Wiki 变得好浏览——你可以浏览所有人物，而不必在方法列表里翻找。
+这个区分不是装饰。实体落在 `wiki/entities/`，概念落在 `wiki/concepts/`，这就是「浏览库里所有人」和「在一堆方法里翻找」的差别。
 
-## 别名规范化规则
+## 两个名字，一个页面
 
-v1.9.0 中最强大的功能之一就是别名系统。`aliases.yaml` 定义了名称应该如何规范化、扩展以及跨来源匹配。
+v1.9.0 加了别名系统，它是花最少注意力、干最多活的那一部分。`aliases.yaml` 干三件事：展开缩写，剥掉不属于名字的东西，把不同语言的写法映射到同一个规范形式。
 
 ```yaml
 # schema/aliases.yaml
@@ -227,15 +218,15 @@ aliases:
         - "Apprentissage profond"
 ```
 
-**扩展（Expansions）**确保"LLM"和"Large Language Model"被视为同一个实体。当系统遇到首字母缩写时，它会检查扩展列表，并规范化到标准形式。
+展开让 LLM 和 Large Language Model 成为同一个实体。系统遇到缩写会查这份列表，规范化到标准形式。
 
-**剥离（Stripping）**在匹配前去掉头衔、后缀和特殊字符。"Dr. Geoffrey Hinton"和"Geoffrey Hinton"成为同一个实体。"TensorFlow™"和"TensorFlow"也能匹配。
+剥离在匹配之前跑。头衔、后缀、商标符号。「Dr. Geoffrey Hinton」和「Geoffrey Hinton」是同一个页面。「TensorFlow™」和「TensorFlow」也是。
 
-**跨语言（Cross-language）**匹配把翻译后的名称映射到标准形式。这对于多语言 Wiki 至关重要（参见我们的[八种语言](/zh/blog/eight-languages)文章）。如果没有这个功能，中文来源中提到"Transformer模型"和英文来源中提到"Transformer"会生成两个独立的实体页面。
+跨语言匹配才让多语言库成立（见[《八种语言》](/zh/blog/posts/eight-languages)）。没有它，一份中文来源里的「Transformer模型」和一份英文来源里的「Transformer」会变成两个永不相连的页面。
 
-## 提取模板
+## 模板决定页面长什么样
 
-`templates.yaml` 使用 Handlebars 语法来控制实体和概念页面如何生成。
+`templates.yaml` 是 Handlebars，它控制生成页面的形状：哪些属性出现、按什么顺序、缺一个的时候打印什么。
 
 ```yaml
 # schema/templates.yaml
@@ -309,17 +300,11 @@ templates:
     {{/each}}
 ```
 
-模板系统有以下几种类型：
+两类默认模板，`entity_default` 和 `concept_default`，加上每个类型一个命名模板（`person`、`organization`），覆盖该类型的默认值。模板里能用 `{{#if}}`、`{{#each}}`、`{{#unless}}` 和条件运算符，Handlebars 剩下的东西也在：partials 和 helpers。
 
-- `entity_default` —— 用于没有特定模板的实体类型
-- `concept_default` —— 用于没有特定模板的概念类型
-- 命名模板（如 `person`、`organization`）—— 覆盖特定类型的默认模板
+## 提取多少，由设置决定
 
-在模板中，你可以使用 `{{#if}}`、`{{#each}}`、`{{#unless}}` 和条件运算符。支持完整的 Handlebars 语法，包括 partials 和 helpers。
-
-## 全局提取设置
-
-`settings.yaml` 控制提取引擎的行为：
+`settings.yaml` 是全局的那个旋钮。
 
 ```yaml
 # schema/settings.yaml
@@ -353,20 +338,15 @@ settings:
       - aliases
 ```
 
-关键设置项：
+`granularity` 决定出来多少。`low` 只提名称和类型。`medium` 加上属性。`high` 加上子实体和嵌套关系，每个来源花的 token 更多。
 
-- **`granularity`** —— `low` 只提取实体名称和类型。`medium` 添加属性。`high` 提取子实体和嵌套关系。粒度越高，每个来源消耗的 token 越多。
-- **`property_confidence`** —— 属性被包含的最低置信度（0.0-1.0）。设为 0.7 时，LLM 必须相当确定才会提取。更低的数值会提取更多属性，但也包含更多噪音。
-- **`relation_types`** —— 系统应该跟踪的实体间关系类型。每种类型都会生成双向 wiki-link。
-- **`prefer_recent_sources`** —— 为 true 时，较新的源材料对同一实体具有更高优先级（与[矛盾检测](/zh/blog/contradiction-detection)相关）。
-- **`deduplicate_on_extraction`** —— 创建新页面前检查已有实体。为 true 时，新的提取内容会合并到已有页面中。
-- **`cross_reference_on_extraction`** —— 为 true 时，立即将新提取的实体与已有实体建立链接。这会减慢摄入速度，但能产生更丰富的初始图谱结构。
+`property_confidence` 是某个属性被收进来的下限。0.7 意味着模型得有相当把握。调低会提更多属性，也带进更多噪音。
 
-## 领域专属示例：学术研究 Schema
+`relation_types` 列出实体之间要跟踪的关系，每一种都生成双向 wiki 链接。`prefer_recent_sources` 让同一实体的新材料优先，这一点和[矛盾检测](/zh/blog/posts/contradiction-detection/)有关。`deduplicate_on_extraction` 建新页之前先看有没有已存在的实体，有就合并进去。`cross_reference_on_extraction` 立刻把新实体连到已有实体上，摄入会变慢，第一版图谱会更密。
 
-下面展示一位研究者如何为 AI/ML 文献配置 Schema：
+## 一套做研究的 Schema
 
-**entities.yaml 节选：**
+同一套系统，为 AI/ML 文献裁一遍，就是这样。
 
 ```yaml
 entity_types:
@@ -397,54 +377,28 @@ entity_types:
       status: { type: enum, values: [published, preprint, workshop, under_review] }
 ```
 
-使用这个 Schema，一份关于新论文的源材料会提取：
-- **论文**实体，包含年份、发表平台和引用数
-- 每位**作者**（或链接到已有的作者页面）
-- 每位作者的**机构**（或链接到已有的机构页面）
-- 三者之间的双向链接
+一份关于新论文的来源，现在会产出：论文页，带年份、发表平台、引用数；每位作者，或链接到已存在的作者页；每位作者的机构，或链接到已存在的机构页；以及三者之间的双向链接。五十篇之后，你有了一个没人手打过的研究者目录。
 
-结果：摄入 50 篇论文后，你自动拥有了一个研究者目录，包含作者资料、机构页面和论文索引——全都不需要手动录入。
+## 先校验，再开调试
 
-## 调试与验证
+Validate Schema 在命令面板里，检查无效的 YAML（90% 的错误在这一步）、引用了不存在的类型（比如 `entity_references: [institution]` 但 `institution` 没定义）、实体类型之间的循环引用、模板语法错误、已弃用的属性类型。
 
-Schema 验证器（通过 `Cmd+P` → "Validate Schema" 访问）会检查：
+Schema 调试模式显示每条提取命中了哪些规则、某个属性为什么被跳过（置信度低于阈值、缺必填字段）、页面写入之前的渲染结果，以及每个名字的别名解析决定。
 
-- 无效的 YAML 语法（捕获 90% 的错误）
-- 引用的类型是否缺失（例如 `entity_references: [institution]` 但 `institution` 未定义）
-- 实体类型之间的循环引用
-- 模板语法错误（无效的 Handlebars）
-- 已弃用的属性类型
+先跑 Validate Schema。过了，再开调试，摄入一条来源。
 
-**调试模式**（`Cmd+P` → "Toggle Schema Debug Mode"）会显示：
+## 什么时候值得上 Schema
 
-- 每条提取匹配了哪些 Schema 规则
-- 某些属性为什么被跳过（置信度低于阈值、缺少必填字段）
-- 页面创建前的模板渲染输出
-- 每个实体名称的别名解析决策
+默认值不够用，通常在这几处：
 
-排查问题时，先从 Validate Schema 开始。如果通过了，开启调试模式，跑一次单条源材料的摄入，实时观察提取的决策树。
+- 你的领域有默认类型覆盖不了的实体：专利、临床试验、物种
+- 你需要一致的属性，比如每篇论文都得有年份和发表平台
+- 你跨语言工作，需要名称规范化
+- 你想按实体类型定制页面布局
+- 你要建到 1,000 页以上，按类型排序和筛选不再是讲究，是刚需
 
-## 什么时候用 Schema（以及什么时候不用）
+不到 100 页、来源全是同一主题且结构相似、还在摸索不知道自己要什么属性、或者更愿意提取完手动整理页面，这些情况下可以先不上。
 
-**用 Schema 的时候：**
-- 你的领域有默认类型覆盖不了的实体类型（比如"专利"、"临床试验"、"物种"）
-- 你需要一致的属性提取（比如每篇论文必须有年份和发表平台）
-- 你处理多语言内容，需要名称规范化
-- 你希望按实体类型定制页面布局
-- 你在构建大型 Wiki（1000+ 页面），按实体类型排序和过滤是刚需
+这不是单向门。可以从什么都不写开始，默认值不够了加一个 `entities.yaml`，需要冒出来了再加 `aliases.yaml` 和 `templates.yaml`。每个文件都是可选的，每个都建在默认值之上。
 
-**跳过 Schema 的时候：**
-- 你的 Wiki 不到 100 页——默认值完全够用
-- 你的来源都是同一主题、结构相似
-- 你还在摸索阶段，不确定自己需要什么属性
-- 你更倾向于在提取后手动组织页面
-
-Schema 系统的美妙之处在于：你可以从不用它开始，等默认值不够用了再加一个 `entities.yaml`，然后随着需求演变逐步添加 `aliases.yaml` 和 `templates.yaml`。每个文件都是可选的，而且每个都在默认值的基础上构建。
-
-## 下一篇：第一个 100 页
-
-有了调优后的 Schema，你的提取更精准，实体类型也定义清晰。现在是时候把一切整合起来了。
-
-[入门指南（四）：创建你的前 100 个 Wiki 页面](/zh/blog/first-100-pages) 会带你走完完整流程——从一个空的 Vault 到一个有生命力的、持续增长的知识库，配有完善的 Schema、别名和提取模板。
-
-[在 GitHub 上查看](https://github.com/green-dalii/obsidian-llm-wiki)
+从一个空 vault 到一个能用的 Wiki，含 Schema 在内的完整流程，在[入门指南（四）：创建你的前 100 个 Wiki 页面](/zh/blog/posts/first-100-pages)。源码在 [GitHub](https://github.com/green-dalii/obsidian-llm-wiki)。

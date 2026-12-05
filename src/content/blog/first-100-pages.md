@@ -1,49 +1,41 @@
 ---
-title: "Getting Started (4): Your First 100 Wiki Pages, Step by Step"
-description: "From an empty Obsidian vault to a living 100-page knowledge graph. Setup, your first sources, your first ingest — a beginner's walkthrough of Karpathy LLM Wiki."
+title: "Getting Started (4): Start With Three Articles, Not a Vault"
+description: "From an empty vault to a hundred pages: install, pick two or three notes you know well, ingest, read the report, then ask a question."
 date: 2026-04-28
 tags: ["getting-started"]
 related: ["introducing-llm-wiki", "obsidian-basics", "schema-layer-deep-dive", "daily-knowledge-loop"]
 series: "getting-started"
 ---
 
-## Start Small
+## Do not ingest the vault
 
-Don't ingest your entire vault on day one. Start with 2–3 articles you know well. You'll learn more from watching 10 pages grow than from staring at 200.
+Ingesting the whole vault on day one is the expensive pass, and it hands you two hundred pages you have no reason to open.
 
-## Step 1: Install and Configure
+Pick two or three articles you know well. Ten pages you understand beat two hundred you do not, and you learn more from watching them grow.
 
-1. Install the plugin from Obsidian's Community Plugins market
-2. Open Settings → Karpathy LLM Wiki
-3. Pick a provider (DeepSeek V4-Flash is the best starting point)
-4. Enter your API key, click **Fetch Models** → select a model
-5. Click **Test Connection** → green "LLM Ready" indicator means you're good
-6. Click **Save Settings**
+## Point it at a model first
 
-## Step 2: Pick Your First Source
+1. Install it from Community Plugins.
+2. Open Settings → Karpathy LLM Wiki.
+3. Pick a provider. DeepSeek V4-Flash is the best start.
+4. Enter your API key, click Fetch Models, select a model.
+5. Click Test Connection. Green "LLM Ready" means it worked.
+6. Click Save Settings.
 
-Pick an existing note from anywhere in your vault — a blog post, article summary, or research notes. The note stays where it is. The plugin will read it from its current location.
+## One note, one command
 
-## Step 3: Run Ingestion
+Any note, anywhere: a blog post, article summary, research notes. The plugin reads it where it lies.
 
-Open the note, then press `Cmd+P` and run **"Ingest current file"** (or click the sticker icon in the left ribbon). For a typical article, this takes 5–15 seconds.
+Open it, press `Cmd+P`, run "Ingest current file", or click the sticker icon in the left ribbon. A typical article takes 5 to 15 seconds.
 
-When done, you'll get an **Ingestion Report** showing entities extracted, pages created, and links established.
+The Ingestion Report lists entities extracted, pages created, links established.
 
-## Step 4: Explore Your Wiki
+## Read the folder, then ask
 
-Open the `wiki/` folder. You'll see `entities/`, `concepts/`, `sources/`, `index.md`, and `log.md`. These are the LLM-generated output pages. Open a few and notice the `[[wiki-links]]`. Open the Graph View.
+`wiki/` holds `entities/`, `concepts/`, `sources/`, `index.md`, `log.md`. Open a few pages and look at the `[[wiki-links]]`. Graph View shows them beside your own notes.
 
-## Step 5: Ask Questions
+`Cmd+P` → "Query wiki". Ask about it in your own words; the answer comes from your notes, not the internet.
 
-`Cmd+P` → **"Query wiki"**. Ask something about the content you just ingested. The answer comes from *your* notes, not the internet.
+## Before you scale up
 
-## Common Mistakes
-
-**Don't use flagship models for ingestion.** Start cheap, scale up if needed.
-
-**Don't skip aliases.** Run Complete Aliases when Lint shows missing ones.
-
-**Don't ignore the log.** `wiki/log.md` records every operation.
-
-[View on GitHub](https://github.com/green-dalii/obsidian-llm-wiki)
+Start cheap and move up only if pages come out thin. When Lint reports missing aliases, run Complete Aliases. `wiki/log.md` records every operation; that is where to look when a page came out wrong. Source is on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).

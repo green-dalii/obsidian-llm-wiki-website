@@ -1,37 +1,37 @@
 ---
-title: "Maintenance (4): Five-Phase Wiki Repair in One Click"
-description: "Aliases, duplicates, dead links, orphans, empty pages — Karpathy LLM Wiki's Smart Fix All runs them in causal order so each repair doesn't undo the previous one."
+title: "Maintenance (4): The Repair Order That Stops Undoing Itself"
+description: "Duplicates, dead links, orphans, empty pages and missing aliases get one pass, in an order where no fix recreates the problem the previous one solved."
 date: 2026-05-12
 tags: ["guides"]
 related: ["auto-maintenance", "contradiction-detection", "faster-ingestion"]
 series: "maintenance"
 ---
 
-## The Knowledge Quality Problem
+A wiki at a thousand pages does not have a thousand problems. It has five, repeated a few hundred times: pages that exist twice, links that point at nothing, pages nothing links to, pages with no content, aliases nobody filled in.
 
-As your Wiki grows, things break. Pages get duplicated. Links point to pages that don't exist. Orphaned pages have no incoming links. Empty pages have no content. Missing aliases prevent cross-language deduplication.
+Before v1.7.11, fixing them meant running Lint, reading the list, and clicking each fix. One at a time. On a large wiki that is an afternoon of clicking, and the list does not get shorter as you go. Merge two pages and a third becomes an orphan. Repair a link and the page behind it is about to be deleted.
 
-Before v1.7.11, fixing these meant running Lint and clicking each fix individually. For large Wikis, this was tedious.
+Smart Fix All runs the repairs in one pass. The pass is short. The order is the work.
 
-## Enter Smart Fix All
+## Six passes, one dependent on the next
 
-Smart Fix All runs fixes in **causality order** to minimize creating new problems:
+1. Phase -1, polluted pages: folder prefixes that leaked into page names are stripped out.
+2. Phase 0, aliases: missing aliases get filled in, because duplicate detection needs something to match against.
+3. Phase 1, duplicates: pages get merged. Duplicates cause a large share of the dead links, which is why this runs before link repair.
+4. Phase 2, dead links: the `[[wiki-links]]` that no longer resolve get repaired.
+5. Phase 3, orphans: a page with no incoming links gets at least one.
+6. Phase 4, empty pages: stubs get filled with generated content.
 
-1. **Phase -1: Fix Polluted Pages** — Clean up folder-prefix pollution
-2. **Phase 0: Complete Aliases** — Fill missing aliases so duplicate detection works
-3. **Phase 1: Merge Duplicates** — Fuse duplicates (root cause of many dead links)
-4. **Phase 2: Fix Dead Links** — Repair broken `[[wiki-links]]`
-5. **Phase 3: Link Orphans** — Add incoming links to pages that have none
-6. **Phase 4: Expand Empty Pages** — Fill stub pages with LLM-generated content
+## Dead links wait for the merge
 
-**Why order matters:** If you fix dead links before merging duplicates, you'll repair links to pages that will soon be deleted. Smart Fix All avoids this.
+Repair a dead link before merging duplicates and you have repaired a link to a page that is about to disappear. The link resolves, the page goes, and the next Lint run reports the same finding.
 
-## Technical Details
+The same reasoning holds further up the list. Aliases come before duplicates because duplicate detection matches on them. Folder prefixes come first because a polluted name will not match any alias at all.
 
-- **Parallel batch processing** — Duplicates verified in batches of 100
-- **Error isolation** — One batch failure doesn't block others
-- **Rate limit detection** — HTTP 429 errors trigger actionable suggestions
+## A hundred duplicates per batch
 
-The result: a Wiki with 1,000+ pages cleaned up in a single click, with a detailed report.
+Duplicate verification runs in batches of 100, in parallel. A batch that fails does not block the others. The rest of the pass continues. HTTP 429 is detected and turned into a suggestion you can act on, rather than a wall of failed calls.
 
-[View on GitHub](https://github.com/green-dalii/obsidian-llm-wiki)
+A wiki of more than a thousand pages comes back clean in one click, with a report of what changed.
+
+The code is on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).

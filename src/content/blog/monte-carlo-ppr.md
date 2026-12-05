@@ -19,7 +19,7 @@ The decision we made during the v1.23.0 design cycle was to collapse three retri
 2. **Hub identification.** “Which pages do many other pages link to? Those are the central nodes.” (Closes Issue #117.)
 3. **Link distinctiveness scoring.** “Are these `[[link]]`s in the `## Related` section actually saying different things, or are they pointing at the same neighborhood through different paths?” (Closes Issue #157 / #175.)
 
-The discussion thread that decided this is [Discussion #235](https://github.com/green-dalii/obsidian-llm-wiki/discussions/235) — four days of public reasoning between three engineers, with @DocTpoint introducing Monte Carlo PPR as the proposal that unlocked top-k retrieval at constant cost per query.
+The discussion thread that decided this is [Discussion #235](https://github.com/green-dalii/obsidian-llm-wiki/discussions/235) — four days of public reasoning between three engineers, with @DocTpoint introducing Monte Carlo PPR as the proposal that made top-k retrieval possible at a constant cost per query.
 
 The collapse turned out to be clean. One `personalizedPageRank(graph, seed, options)` function. ~80 lines of core code. ~50 lines for hub detection. ~30 lines for the section extractor that replaced an LLM call per query. Every consumer above reads off the same primitive.
 
@@ -80,7 +80,7 @@ For our final tuned parameters — `K = 3,000` walks, `L = 20` steps, `damping =
 There are three properties that come with the algorithm that are not true of power iteration. These matter:
 
 1. **It’s a ranker, not a judge.** The output is a relative ordering of pages by visit frequency. If two pages have scores `0.21` and `0.18`, you should not interpret those as probabilities of being correct — you should interpret them as “page A is more visited than page B by the walker.”
-2. **It’s stochastic.** Two runs of the same query on the same graph will produce slightly different rankings. Top-k is robust to this. Tiny differences in the long tail aren’t.
+2. **It’s stochastic.** Two runs of the same query on the same graph will produce slightly different rankings. Top-k does not care. Tiny differences in the long tail are not the point.
 3. **It assumes ergodicity within walk length.** If a seed’s neighborhood takes 50 random-walk steps to traverse, but `L = 20`, the walker dies before visiting the deep part. Walk length is a hyperparameter, and it’s the one most likely to bite us when users build very dense vaults.
 
 The v1.23.0 tuning cycle converged on `L = 20` as the sweet spot for vaults in the 100–2,000 page range. `L = 40` actually regressed — see the tuning table below for the data.
@@ -143,11 +143,11 @@ export function personalizedPageRank(
 
 Three things to call out:
 
-**Dead-end handling.** If a node has no outgoing edges, the walker teleports back to the seed (Haveliwala’s 2002 “dead-end” rule). Without this, a vault with a `Sources.md` page that summarizes and links out but has zero incoming context would trap the walker forever. We re-teleport and continue rather than terminate the walk — which means a dead-end seed never starves the rest of the graph.
+Dead-end handling: if a node has no outgoing edges, the walker teleports back to the seed (Haveliwala’s 2002 “dead-end” rule). Without this, a vault with a `Sources.md` page that summarizes and links out but has zero incoming context would trap the walker forever. We re-teleport and continue rather than terminate the walk — which means a dead-end seed never starves the rest of the graph.
 
-**Pre-seeded visit counts.** `visitCounts.set(seed, numWalks)` records that every walk starts at the seed. This is what makes the seed itself rank first in the output rather than being averaged in with the rest of the visits. Without it, the seed would have only `K × damping` teleport-landing visits, which biases against high-damping regimes.
+Pre-seeded visit counts: `visitCounts.set(seed, numWalks)` records that every walk starts at the seed. This is what makes the seed itself rank first in the output rather than being averaged in with the rest of the visits. Without it, the seed would have only `K × damping` teleport-landing visits, which biases against high-damping regimes.
 
-**No seedable RNG in the public API.** Tests inject a [mulberry32](https://stackoverflow.com/a/47593316) PRNG through `options.rng` for determinism. Production calls omit it; `Math.random` is fine. The reasoning was explicit in the commit that landed this: top-k is robust to sampling noise, and the determinism tax on production callers isn’t worth the stability tax on rank quality.
+No seedable RNG in the public API. Tests inject a [mulberry32](https://stackoverflow.com/a/47593316) PRNG through `options.rng` for determinism. Production calls omit it; `Math.random` is fine. The reasoning was explicit in the commit that landed this: top-k survives sampling noise, and the determinism tax on production callers isn’t worth the stability tax on rank quality.
 
 ## The Tuning That Got Us R@5 = 23.8%
 
@@ -167,11 +167,11 @@ Six iterations were run. The relevant tail of the table is:
 
 The data tells three stories worth surfacing:
 
-**Damping is the strongest single lever.** Going from `0.15 → 0.05` (T1) reclaimed +1.6pp R@5 and +1.1pp R@10 in a single change. The intuition: lower damping means the walker spends more of its budget following graph structure rather than being yanked back to the seed. The seed gets *fewer* direct credits but the *neighborhood* becomes more visible — and for top-k retrieval, the neighborhood is where the relevant pages live. We had initially been conservative with damping (high values feel more like “personalization”) and learned empirically that for our default seed-set behavior, low damping worked strictly better.
+Damping is the strongest single lever. Going from `0.15 → 0.05` (T1) reclaimed +1.6pp R@5 and +1.1pp R@10 in a single change. The intuition: lower damping means the walker spends more of its budget following graph structure rather than being yanked back to the seed. The seed gets *fewer* direct credits but the *neighborhood* becomes more visible — and for top-k retrieval, the neighborhood is where the relevant pages live. We had initially been conservative with damping (high values feel more like “personalization”) and learned empirically that for our default seed-set behavior, low damping worked strictly better.
 
-**More walks hit diminishing returns fast.** T2 (`walks: 3000`) vs T6 (`walks: 5000`) is +0.1pp R@5 for 67% more RNG samples. Worth nothing. T3 is the saturation point — and our chosen default.
+More walks hit diminishing returns fast. T2 (`walks: 3000`) vs T6 (`walks: 5000`) is +0.1pp R@5 for 67% more RNG samples. Worth nothing. T3 is the saturation point — and our chosen default.
 
-**Walk length is a Vault Resize Surprise.** Doubling `L` from 20 to 40 *regressed* R@5 by 1.4pp. This was the most counter-intuitive result. The mechanism: with longer walks, the random walker wanders further afield, visiting marginal pages that compete with the seed’s true neighborhood for visit count. The seed still has high visit count (pre-seeded), but the *second tier* of relevant pages falls away into noise. Twenty steps is enough to traverse 3–4 hops in the random direction, which is roughly what a relevant neighborhood has in our observed vaults.
+Walk length is a Vault Resize Surprise. Doubling `L` from 20 to 40 *regressed* R@5 by 1.4pp. This was the most counter-intuitive result. The mechanism: with longer walks, the random walker wanders further afield, visiting marginal pages that compete with the seed’s true neighborhood for visit count. The seed still has high visit count (pre-seeded), but the *second tier* of relevant pages falls away into noise. Twenty steps is enough to traverse 3–4 hops in the random direction, which is roughly what a relevant neighborhood has in our observed vaults.
 
 The takeaway for tuning the next version: don’t just throw compute at the algorithm. Lengthening walks isn’t “more thorough” — it’s noisier.
 
@@ -240,9 +240,9 @@ The cascade returns a `PageMatch[]` with `arm: 'lex' | 'lex-seeded-ppr' | 'graph
 
 Two things that aren’t fixed by the algorithm, and that you should know if you’re using a large vault.
 
-**Newly added pages don’t get found.** A page you just created has zero incoming edges. The walker never starts on it (because no one else links to it). PPR can’t see what hasn’t been linked. The query-time escape hatch is: when a query has zero PPR results, fall back to lex (Arm 1) — which does see the page by summary text. But this means new content lives in the `lex` tail until something else links to it. The v1.24 design discussion has thread on *source-revision awareness* partly to address this.
+Newly added pages don’t get found. A page you just created has zero incoming edges. The walker never starts on it (because no one else links to it). PPR can’t see what hasn’t been linked. The query-time escape hatch is: when a query has zero PPR results, fall back to lex (Arm 1) — which does see the page by summary text. But this means new content lives in the `lex` tail until something else links to it. The v1.24 design discussion has thread on *source-revision awareness* partly to address this.
 
-**Cross-lingual queries have asymmetric coverage.** PPR walks the graph; the graph is whatever links you have. If you have three English pages about the same concept as two Chinese pages, and no cross-language links between them, the walker for an English query will visit only the English cluster. Embedding models would unify the two clusters via vector similarity — but we explicitly declined to ship embeddings by default. The lex arm mitigates this somewhat (CJK tokens match CJK page summaries regardless of graph), and multilingual alias rules in `schema/aliases.yaml` provide an offline normalization step. If you’re working across languages at the wiki level, set up cross-language aliases in the schema, and check the long tail of lex-only results, not the PPR top-10.
+Cross-lingual queries have asymmetric coverage. PPR walks the graph; the graph is whatever links you have. If you have three English pages about the same concept as two Chinese pages, and no cross-language links between them, the walker for an English query will visit only the English cluster. Embedding models would unify the two clusters via vector similarity — but we explicitly declined to ship embeddings by default. The lex arm mitigates this somewhat (CJK tokens match CJK page summaries regardless of graph), and multilingual alias rules in `schema/aliases.yaml` provide an offline normalization step. If you’re working across languages at the wiki level, set up cross-language aliases in the schema, and check the long tail of lex-only results, not the PPR top-10.
 
 ## Why Not Just Embeddings
 

@@ -1,47 +1,27 @@
 ---
-title: "Workflow Guide (3): A Reading-to-Knowledge Pipeline with Web Clipper"
-description: "Clip any web article into Obsidian, then watch Karpathy LLM Wiki turn it into a connected wiki page with bidirectional links to your existing notes."
+title: "Workflow Guide (3): Turning Clipped Articles Into a Connected Wiki"
+description: "Three clips, one ingest, 24 pages and 77 links. The clipper template, the folder, and the twenty seconds that turn a reading pile into a graph."
 date: 2026-05-27
 tags: ["guides"]
 series: "workflow-guides"
 related: ["chat-history-knowledge-base", "daily-knowledge-loop", "research-papers-workflow"]
 ---
 
-## The Accumulation Problem with Clipped Articles
+A week of clipping left three articles in a folder and no reason to open it again: a transformer deep-dive, a foundation-model overview, a RAG tutorial. Full text, frontmatter, tags. Five seconds each.
 
-Web clippers make collecting so easy that you stop thinking about what you're collecting.
+Not one link between them.
 
-You read an interesting article. Click the clipper. The full text lands in your notes app. You feel productive. You've "saved" the knowledge. But in practice, you've created a bookmark with extra steps.
+That is what a web clipper does, and where it stops. Capture is cheap now, cheap enough that filing feels like learning, and collecting stops being a decision. Then the folder reaches 200 clips, searching it takes longer than googling the topic fresh, and every concept inside stays locked in its own file. A bookmark with tags is still a bookmark.
 
-The article sits in a folder. You never read it again. You can't find it later because searching through 200 clipped articles is slower than Googling the topic fresh. The knowledge inside those articles — the concepts, the connections, the cross-references — stays locked inside individual files.
+Obsidian Web Clipper handles the capture half. A template and one command handle the rest.
 
-Obsidian Web Clipper solves the capture part. LLM Wiki solves the rest.
+## Two settings and one template
 
-## The Pipeline
+Web Clipper is an official Obsidian plugin. Install it from the Community Plugins market, or as a browser extension. The extension is the one you will use daily.
 
-Here's the complete pipeline from article to knowledge graph:
+Chrome, Firefox or Safari. Install it, click the extension icon, connect it to your vault, pick a target folder. `Clippings/` and `Inbox/` are what most people use; any folder works.
 
-1. **Clip** — Save a web article to a folder of your choice (e.g., `Clippings/`) using Obsidian Web Clipper
-2. **Ingest** — Run `Cmd+P` → "Ingest from folder" and point at the clippings folder
-3. **Extract** — LLM extracts entities, concepts, and relationships from the article
-4. **Create** — Wiki pages are generated in `wiki/sources/`, `wiki/entities/`, `wiki/concepts/` with `[[bidirectional links]]`
-5. **Connect** — New pages link to existing pages and appear in the Graph View
-6. **Query** — The article's knowledge is now searchable and discoverable
-
-Six steps. One click for step 1, one command for step 2. The rest is automatic.
-
-## Step 1: Install and Configure Web Clipper
-
-Obsidian Web Clipper is an official Obsidian plugin. Install it from the Community Plugins market or as a browser extension.
-
-**Browser extension setup:**
-1. Install the Obsidian Web Clipper extension for your browser (Chrome, Firefox, or Safari)
-2. Click the extension icon and connect it to your Obsidian Vault
-3. Select a target folder — any folder you like; many users use `Clippings/` or `Inbox/`
-
-**YAML template for LLM Wiki:**
-
-Configure Web Clipper to use this template for each saved article. It generates frontmatter that LLM Wiki can process effectively:
+Then create a template with this frontmatter:
 
 ```yaml
 ---
@@ -56,31 +36,19 @@ tags:
 {{content}}
 ```
 
-The `domain` field is optional but useful for tracking where your knowledge comes from. LLM Wiki ignores it during ingestion but you can use it to filter sources manually.
+`domain` is optional. LLM Wiki ignores it during ingestion, and it is the field you filter on six months later when you want to know where a claim came from.
 
-## Step 2: Configure the Clipping Template
+Set the filename format to `{{date}} {{title}}` and the content format to full article HTML converted to Markdown. Date-prefixed filenames sort without further work, and the full text is the point: the model reads the entire file, so every section the clipper strips is material it cannot extract from. A template that drops the body gives you a page about a headline.
 
-Open Obsidian Web Clipper settings and create a template with:
-- **Target folder:** any folder you choose (e.g., `Clippings/`)
-- **Filename format:** `{{date}} {{title}}` — Date-prefixed filenames make sorting easier
-- **Frontmatter:** The YAML template above
-- **Content format:** Full article HTML converted to Markdown
+## Three articles, twenty-four pages
 
-The template matters because LLM Wiki reads the entire file content. If the clipper strips too much formatting or omits sections, the LLM has less material to extract from. Full article capture produces better entity extractions than excerpts.
+Say you clip three articles in a week.
 
-## Step 3: Clip and Ingest — A Worked Example
+The first is "Understanding Transformer Architectures", a technical deep-dive into self-attention, positional encodings and multi-head attention. The second is "What Are Foundation Models?", an overview of large-scale pre-trained models, transfer learning and emergent capabilities. The third is "A Practical Guide to RAG", a tutorial on retrieval-augmented generation, vector databases and chunking strategies.
 
-Over the course of a week, you clip three articles:
+Clip all three, run `Cmd+P` → "Ingest from folder", point at the folder. The model reads each file, extracts the entities, concepts and relationships it finds, and writes pages into `wiki/sources/`, `wiki/entities/` and `wiki/concepts/` with `[[bidirectional links]]` between them. New pages link back to pages that already exist, land in Graph View, and become searchable through Query.
 
-**Article 1:** "Understanding Transformer Architectures" — A technical deep-dive into self-attention mechanisms, positional encodings, and multi-head attention.
-
-**Article 2:** "What Are Foundation Models?" — An overview of large-scale pre-trained models, transfer learning, and emergent capabilities.
-
-**Article 3:** "A Practical Guide to RAG" — A tutorial on retrieval-augmented generation, vector databases, and chunking strategies.
-
-After clipping all three to your clippings folder, run `Cmd+P` → "Ingest from folder" and point at that folder.
-
-The ingestion report shows:
+The ingestion report comes back like this:
 
 | Article | Entities Extracted | Pages Created | Links Established |
 |---------|-------------------|---------------|-------------------|
@@ -88,43 +56,37 @@ The ingestion report shows:
 | Foundation Models | 8 | 6 | 18 |
 | Practical RAG Guide | 15 | 10 | 35 |
 
-**Total:** 24 pages created, 77 links established from 3 articles. Time spent: 2–3 minutes clipping over the week, 20 seconds running ingest.
+Twenty-four pages and 77 links. Two or three minutes of clipping spread across the week, twenty seconds of ingest. Two of those steps are yours: clip, then run one command. The rest is the model working.
 
-## Step 4: Watch Knowledge Connect
+## Where the cross-article links come from
 
-Open the Graph View after ingestion. You'll see three clusters corresponding to the three articles. Because transformers, foundation models, and RAG are related topics — transformers enable foundation models, which enable RAG — the LLM creates cross-article links.
+Open Graph View. Three clusters, one per article, with edges running between them. The edges are conceptual: a foundation model is built on transformer architecture, and RAG needs foundation models before it can do anything.
 
-- The "Transformer Architecture" entity page links to "Self-Attention" and "Multi-Head Attention"
-- The "Foundation Models" entity page links to "Pre-training" and "Transfer Learning" — and also to "Transformer Architecture" because foundation models use transformers
-- The "RAG" concept page links to "Vector Database," "Chunking," "Embeddings" — and also to "Foundation Models" because RAG relies on them
+The Transformer Architecture entity page links to Self-Attention and Multi-Head Attention. Foundation Models links to Pre-training and Transfer Learning, and back to Transformer Architecture. RAG links to Vector Database, Chunking and Embeddings, and to Foundation Models, which it needs.
 
-Three separate articles become one interconnected knowledge graph. The links reflect real conceptual relationships, not just keyword matches. The LLM recognizes that a foundation model is built on transformer architecture, and that RAG requires foundation models as a prerequisite.
+The detail worth checking: Graph View shows Chunking connected to Tokenization, and only one of the three articles ever uses the word "tokenization". A keyword search would never draw that edge. The model knows the two belong together.
 
-**What you see that a keyword search would miss:** The Graph View shows "Chunking" connected to "Tokenization" even though only one of the three articles used the word "tokenization." The LLM recognized the relationship from conceptual understanding, not string matching.
+## Clip all week, ingest on Sunday
 
-## Weekly Batch Workflow
+The rhythm that survives a real week is daily clipping and weekly ingestion.
 
-Daily clipping with weekly ingestion is the most efficient rhythm.
+During the week, clip and keep reading. Do not stop to ingest. Do not worry about duplicates; the clipper adds the frontmatter, the files land in the folder, and the weekend pass deduplicates against what is already in the wiki, so pages do not multiply. Deduplication is what makes deferring safe.
 
-**During the week:** Clip articles as you find them. Don't stop to ingest. Don't worry about duplicates. The clipper adds frontmatter. The files land in your clippings folder. You keep reading.
+On the weekend, run "Ingest from folder" once against the whole folder and read the report for extraction problems.
 
-**On the weekend:** Run `Cmd+P` → "Ingest from folder" once. All accumulated clips are processed together. The deduplication system prevents page bloat. Review the ingestion report for any extraction issues.
+Two things get better this way. You process knowledge once a week instead of several times a day, and clips that share concepts meet the model in the same pass, which produces a denser graph than ingesting them one at a time.
 
-This batch approach has two benefits:
-- **Lower cognitive overhead.** You process knowledge once per week, not multiple times per day.
-- **Better cross-references.** When multiple clips share concepts, the LLM links them together in a single pass. Weekly batching produces denser connection graphs than daily ingestion.
+## What actually improves extraction
 
-## Practical Tips
+The clipper will happily save a tweet, but under 800 words there is little to work with. A 200-word summary yields two or three pages. A 2,000-word deep-dive yields ten to fifteen. Depth beats volume.
 
-**Prioritize long-form content.** Web Clipper can save tweets and short posts, but the LLM extracts more entities from articles with 800+ words. A 200-word summary produces 2–3 pages. A 2,000-word deep-dive produces 10–15. Prioritize depth over quantity.
+Granularity is the other setting that matters. Standard creates a page for each distinct entity and concept without being aggressive about it, which suits a normal web article. Fine belongs on dense technical writing.
 
-**Standard granularity for most clips.** The Standard granularity setting handles typical web articles well — it creates a page for each distinct entity and concept without being too aggressive. Switch to Fine only for highly technical articles with dense terminology.
+Then there is the clip itself. Navigation bars, cookie notices and comment threads all get saved with the article and all extract as noise. Thirty seconds of editing before ingest shows up in the result.
 
-**Clean clipped content when needed.** Some web pages include boilerplate (navigation bars, cookie notices, comments sections). Inline editing removes this noise before ingestion. The LLM works better with clean input. A 30-second edit before ingest improves extraction quality noticeably.
+The last check is the source summary, which every ingested note gets in `wiki/sources/`. If it misses the article's main point, the extraction missed it too, and the fix belongs in the source note: add the missing paragraph, ingest it again.
 
-**Check source summaries after ingest.** Each ingested source gets a summary page in `wiki/sources/`. This summary tells you what the LLM extracted. If the summary misses key points from the article, the source may need rephrasing or additional detail for better extraction.
-
-## The Full Pipeline Summary
+## The whole loop, timed
 
 | Step | Action | Tool | Time |
 |------|--------|------|------|
@@ -134,12 +96,6 @@ This batch approach has two benefits:
 | 4 | Explore new pages | Obsidian Graph View | 5 minutes |
 | 5 | Query across clipped knowledge | LLM Wiki Query | As needed |
 
-From clip to knowledge in about 6 minutes. The article goes from "a file in a folder" to "a connected node in your personal knowledge graph" in under a minute of active work.
+About six minutes from clip to knowledge. A file in a folder becomes a node in the graph in under a minute of your attention.
 
-## Next Steps
-
-You now have a complete Web Clipper pipeline: clip to any folder you choose, ingest weekly, explore connections. The three clipped articles in our example became 24 pages with 77 links — a working knowledge graph, not a pile of bookmarks.
-
-Next up: [**Workflow Guide (Four): From Papers to Knowledge Graph**](/blog/posts/research-papers-workflow) — transform academic papers into a structured research Wiki.
-
-[View on GitHub](https://github.com/green-dalii/obsidian-llm-wiki)
+Papers go through the same loop, which is the [next guide](/blog/posts/research-papers-workflow). Source and issue tracker are on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).

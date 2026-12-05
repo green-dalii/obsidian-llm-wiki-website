@@ -1,70 +1,57 @@
 ---
-title: "Getting Started (1): Obsidian for Absolute Beginners"
-description: "What a vault is, how Markdown works, why bidirectional links change how you take notes. The minimum knowledge you need before installing Karpathy LLM Wiki."
+title: "Getting Started (1): What Obsidian Keeps on Disk"
+description: "A vault is a folder, a note is a text file, a link runs both ways. What you need before installing Karpathy LLM Wiki, and what Obsidian leaves out."
 date: 2026-04-25
 tags: ["getting-started"]
 series: "getting-started"
 related: ["why-llm-wiki-for-obsidian-users", "introducing-llm-wiki"]
 ---
 
-## The Mess We All Live With
+## Six places and no index
 
-You have notes everywhere. Apple Notes for grocery lists. Google Docs for work meetings. A text file on your desktop with random quotes you liked. Another text file for project ideas — or was that in Notion? Finding anything takes five minutes of searching. Connecting two ideas across apps is impossible because the ideas don't know the other exists.
+The grocery list is in Apple Notes. Tuesday's meeting notes are in Google Docs. A text file on the desktop holds the quotes you liked this year, and another holds project ideas, or was that the one in Notion? Finding the quote takes five minutes of searching, and connecting it to the meeting where you said the same thing is not possible, because neither file knows the other exists.
 
-This is the default state of personal knowledge in 2026: scattered, siloed, and slowly decaying. You keep taking notes because forgetting feels worse than collecting. But collecting without structure is just hoarding.
+That is the default state of personal knowledge in 2026: scattered across four apps and slowly decaying. You keep taking notes because forgetting feels worse than collecting. Collecting without structure is hoarding with extra steps.
 
-Obsidian fixes this. Not by adding another app to your collection — by replacing what all those other apps do with something fundamentally different.
+Obsidian replaces the stack rather than adding to it. One folder, one app, and no more opening four of them to find one sentence.
 
-## What Obsidian Actually Is
+## A vault is a folder on disk
 
-Obsidian is a Markdown editor. But that undersells it. Think of it as **a local-first knowledge base that grows structure from the connections you make.**
+A vault is a folder on your computer, and every `.md` file inside it is a note. You can keep several: one for work, one for a side project, one for the paper you are reading. They do not see each other and they do not mix.
 
-Two things make it different:
+To make one, pick an empty folder, or a folder already full of Markdown. Obsidian scans it once and indexes every file.
 
-- **Your notes live on your hard drive** as plain `.md` files. Not in a proprietary database. Not on a server you don't control. Plain text files you can open with any editor, back up with any tool, and keep forever.
-- **Notes can link to each other** with `[[wiki-links]]`. When you type `[[Tesla]]` inside a note, you create a bidirectional connection. The first note knows about Tesla. The Tesla page knows about every note that links to it. Connections work both ways automatically.
+## A note is text with conventions
 
-Those two features — local plain text and bidirectional links — are the entire foundation. Everything else Obsidian does is built on top of them.
+Obsidian is a Markdown editor, and the label undersells it. Markdown is formatting written into the text. `**bold**`, `*italic*`, `#` for a heading, `-` for a list item, `[text](url)` for a link. No toolbar, no format layer underneath.
 
-## Three Core Concepts
+The files stay readable. If Obsidian disappears tomorrow, every note is still a `.md` file that any editor on any system can open, and a terminal will render it correctly twenty years from now.
 
-### Vault
+## A link is recorded at both ends
 
-A Vault is just a folder on your computer. That's it. Every `.md` file inside that folder is a note. You can have as many Vaults as you want — one for work, one for personal projects, one for a research paper. They're independent. They don't mix.
+Notes link to each other with `[[wiki-links]]`. Type `[[Tesla]]` in a note and you have made a connection. Note A points at Tesla, and the Tesla page carries a backlink section listing every note that points at it. Obsidian writes the reverse side for you.
 
-Create a new Vault by picking an empty folder or a folder full of Markdown files you already have. Obsidian scans the folder once and indexes every file.
+Folders and tags cannot do this. A folder puts a note in one place and a tag puts it in one bin. A link lets a note sit in as many contexts as it actually belongs to. Any note can connect to any other note, and the structure grows while you write instead of being planned first.
 
-### Markdown
+## What the backlinks remember for you
 
-Markdown is a plain-text formatting syntax. Instead of clicking bold and italic buttons, you type `**bold**` and `*italic*`. Headings are `#` symbols. Lists start with `-`. Links are `[text](url)`.
+Open a note about machine learning and scroll to the backlinks. Three notes from months ago reference it, and you had forgotten two. That is not a memory failure. It is the normal state, and the backlinks are doing the remembering.
 
-Markdown is future-proof. If Obsidian stops existing tomorrow, your notes are still plain text files readable by any editor on any operating system. Twenty years from now, a terminal will still render them correctly.
+Structure emerges the same way. You link as you write, clusters form around topics, and Graph View draws them without you filing anything.
 
-### Bidirectional Links
+Orphans are the other half of it. A note with no links is an island, and Obsidian's built-in tools list every one, so nothing drifts out of sight. If a note matters, link it. If it does not, delete it.
 
-A `[[wikilink]]` is the core of Obsidian's power. When you link from Note A to Note B, Obsidian automatically registers the reverse connection. Note B gets a **backlink** section showing every note that references it.
+## Install it in about a minute
 
-This sounds simple. It changes everything. Instead of folders and tags — which impose a single hierarchy on your notes — bidirectional links let your knowledge grow like a web. Any note can connect to any other note. A single note can belong to multiple contexts. Connections emerge naturally as you write.
+1. Download. Go to [obsidian.md](https://obsidian.md) and click the button for macOS, Windows or Linux.
+2. Install. Open the downloaded file and follow the prompts. About 30 seconds.
+3. Open Obsidian. The welcome screen appears. Click "Create a new vault".
+4. Name it. Pick a name and a location. Choose an empty folder to start clean.
+5. Write one note. `Cmd+N` creates it. `# Title` for a heading, `**bold**` for emphasis, `[[Another Note]]` to link a note that does not exist yet. Click the link and Obsidian creates it.
 
-## Why Bidirectional Links Matter
+That is the whole setup. Zero configuration.
 
-**Discovery without search.** You open a note about machine learning, scroll to the backlinks section, and find three notes you wrote months ago that reference it. You had forgotten about two of them. That's not a failure of memory — it's the default. Bidirectional links surface what you've forgotten without requiring you to know it existed.
-
-**Emergent structure.** You don't need to plan your folder hierarchy upfront. You write notes, link them as you go, and the structure emerges from the links. Over time, clusters form naturally around topics. The Graph View renders this as a visual map.
-
-**No orphan notes.** A note with no links is an orphan. Every orphan is a knowledge island. Obsidian's built-in tools can show you every orphan, so nothing drifts into irrelevance. If a note matters, it should be linked. If it doesn't, delete it.
-
-## Step-by-Step Installation
-
-1. **Download** — Go to [obsidian.md](https://obsidian.md) and click the download button for your operating system (macOS, Windows, Linux).
-2. **Install** — Open the downloaded file and follow the installer prompts. Takes about 30 seconds.
-3. **Open Obsidian** — The app launches with a welcome screen. Click "Create a new vault."
-4. **Name your Vault** — Pick a name (e.g., "My Knowledge Base") and a location on your computer. Choose an empty folder to start fresh.
-5. **Start writing** — `Cmd+N` creates a new note. Type `# Title` for a heading, `**bold**` for emphasis, and `[[Another Note]]` to link to a note that doesn't exist yet — Obsidian will create it when you click the link.
-
-That's it. You now have a working Vault with zero configuration.
-
-## How Obsidian Differs from Other Apps
+## Only one of these keeps plain files
 
 | Feature | Obsidian | Apple Notes | Notion | Evernote | Google Docs |
 |---|---|---|---|---|---|
@@ -77,30 +64,24 @@ That's it. You now have a working Vault with zero configuration.
 | Cost | Free (no accounts) | Free | Subscription | Subscription | Free |
 | Export anywhere | Yes (plain text) | No | Limited | Limited | Limited |
 
-Apple Notes is convenient for quick capture. Notion is good for team databases. Evernote was good in 2015. Google Docs is for real-time collaboration. None of them are built for personal knowledge management. Obsidian is.
+Apple Notes is convenient for quick capture, and Notion is good for team databases. Evernote was good in 2015. Google Docs is for real-time collaboration. None of them was built for personal knowledge management; Obsidian was.
 
-## What Obsidian Doesn't Do
+## The trade Obsidian makes
 
-Obsidian is not a cloud service. No built-in sync (there's a paid option, or you can use iCloud, Dropbox, or Git). No real-time collaboration. No structured database with filters and formulas — that's Notion's territory. No AI features built in.
+No cloud service. No built-in sync, though there is a paid option, or iCloud, Dropbox and Git. No real-time collaboration. No database with filters and formulas, which is Notion's territory. No AI of its own.
 
-These aren't weaknesses. They're trade-offs. Obsidian chooses local-first ownership over convenience. It chooses simplicity over feature bloat. And it chooses extensibility through plugins rather than baking every possible feature into the core app.
+The trade is deliberate. Local-first ownership costs convenience, and a small core means fewer features out of the box.
 
-## The Graph View
+## The graph is the wide shot
 
-Open the Graph View (`Cmd+G`) to see every note and every link rendered as an interactive graph. Each note is a node. Each `[[link]]` is an edge. Related content clusters together visually. Orphans appear as isolated dots.
+Graph View (`Cmd+G`) draws every note as a node and every `[[link]]` as an edge. Related notes cluster together.
 
-The Graph View isn't a gimmick. It's the only way to see your knowledge's shape at a glance. You can spot which topics you've explored deeply (dense clusters), which areas need more attention (thinly connected nodes), and whether your notes form a coherent web or a pile of disconnected files.
+Orphans sit alone as dots.
 
-## Plugins Extend Everything
+It is the only view that shows the whole vault's shape at once. Dense clusters are the topics you actually worked on; thin nodes are the things you mentioned once and left. Together they show whether you have a web or a pile of disconnected files.
 
-Obsidian's community plugins turn it into a platform. Need a Kanban board? There's a plugin. A calendar view? Plugin. Daily journaling with prompts? Plugin. A spaced-repetition flashcard system? Plugin.
+## Two thousand plugins, one of them writes
 
-There are over 2,000 community plugins, and they install in two clicks from within Obsidian. One of them is **Karpathy LLM Wiki**, which turns your Vault into an AI-maintained Wiki — but that's the next article.
+Community plugins turn Obsidian into a platform: Kanban boards, calendars, daily notes with prompts, spaced repetition. There are more than 2,000, and they install in two clicks from inside the app.
 
-## Next Steps
-
-You've installed Obsidian, created your first Vault, and learned the three core concepts. Now open a real question: **what happens when your Vault grows beyond what you can manually maintain?**
-
-That's where [**Getting Started (Two): Why Your Vault Needs LLM Wiki**](/blog/posts/why-llm-wiki-for-obsidian-users) picks up.
-
-[View on GitHub](https://github.com/green-dalii/obsidian-llm-wiki)
+Karpathy LLM Wiki is one of them. It reads your notes and writes a wiki on top of them, which is why [Getting Started (2): At Five Hundred Notes, the Links Stop](/blog/posts/why-llm-wiki-for-obsidian-users) exists. Source is on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).

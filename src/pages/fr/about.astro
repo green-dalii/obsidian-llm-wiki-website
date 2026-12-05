@@ -22,8 +22,8 @@ const keywords = 'Karpathy LLM Wiki, plugin Obsidian, concept LLM Wiki, Andrej K
           Karpathy LLM Wiki
         </h1>
         <p class="text-obsidian-muted text-base leading-relaxed">
-          Un plugin Obsidian open source qui transforme vos notes en wiki auto-organisé —
-          une implémentation du concept de LLM Wiki d’Andrej Karpathy, avec une approche locale d’abord.
+          Un plugin Obsidian qui met en œuvre le concept de LLM Wiki d’Andrej Karpathy.
+          Il lit vos notes et écrit les pages qu’elles appellent, reliées entre elles.
         </p>
       </header>
 
@@ -32,16 +32,16 @@ const keywords = 'Karpathy LLM Wiki, plugin Obsidian, concept LLM Wiki, Andrej K
         <p>
           Karpathy LLM Wiki est un plugin communautaire pour
           <a href="https://obsidian.md" target="_blank" rel="noopener noreferrer">Obsidian</a>
-          qui implémente
+          qui met en œuvre
           <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank" rel="noopener noreferrer">le concept de LLM Wiki d’Andrej Karpathy</a>.
-          Vous écrivez vos notes dans votre coffre comme d’habitude. Le plugin lit ces notes, en extrait
-          les personnes, concepts et théories qu’elles contiennent — puis génère des pages wiki interconnectées,
-          reliées par des <code>[[liens]]</code> bidirectionnels. Vous pouvez interroger votre wiki en langage naturel,
-          et chaque réponse renvoie aux notes sources dont elle est issue.
+          Vous écrivez vos notes comme d’habitude. Le plugin les lit, en sort les personnes, les concepts
+          et les théories, puis écrit des pages reliées entre elles par des <code>[[liens]]</code>
+          bidirectionnels. Vous posez vos questions avec vos mots ; chaque réponse renvoie aux notes
+          d’où elle vient.
         </p>
         <p>
-          Le plugin est <strong>gratuit, open source et local d’abord</strong>, et fonctionne avec tout
-          fournisseur de LLM compatible Obsidian — y compris les modèles locaux via Ollama ou LM Studio.
+          Le plugin est gratuit, le code est ouvert, et il fonctionne avec n’importe quel
+          fournisseur de LLM pris en charge par Obsidian, y compris les modèles locaux via Ollama ou LM Studio.
         </p>
       </section>
 
@@ -50,29 +50,29 @@ const keywords = 'Karpathy LLM Wiki, plugin Obsidian, concept LLM Wiki, Andrej K
         <p>
           En avril 2026, Andrej Karpathy a publié
           <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank" rel="noopener noreferrer">un gist</a>
-          esquissant un flux de travail dans lequel un LLM personnel lit vos notes et écrit, par-dessus,
-          un wiki qui grandit en continu — un système qui transforme du texte brut en connaissances structurées
-          et interreliées, automatiquement. Chaque nouvelle note vient s’inscrire dans un index vivant, sans effort manuel.
+          qui décrit un flux de travail : un LLM personnel lit vos notes et écrit par-dessus un wiki
+          qui continue de grossir. Du texte brut en ressort structuré, avec des renvois entre les idées.
+          Chaque nouvelle note entre dans cet index sans que vous ayez à intervenir.
         </p>
         <p>
-          Karpathy LLM Wiki livre ce flux de travail de bout en bout. L’objectif est le même que celui de Karpathy :
-          arrêter de perdre ce que vous lisez. Faire en sorte que chaque article, chaque papier, chaque idée soit retrouvable —
-          et laisser les connexions émerger d’elles-mêmes, plutôt que de compter sur votre futur vous
-          pour penser à écrire des <code>[[liens]]</code>.
+          Karpathy LLM Wiki livre ce flux de travail de bout en bout. Le but est le même : arrêter de
+          perdre ce que vous lisez. Chaque article, chaque papier, chaque idée doit rester retrouvable,
+          et les liens doivent apparaître d’eux-mêmes — pas parce que vous penserez, plus tard, à écrire
+          des <code>[[liens]]</code>.
         </p>
       </section>
 
       <section>
         <h2>Comment ça fonctionne</h2>
         <ol>
-          <li><strong>Écrivez vos notes.</strong> Continuez à écrire dans Obsidian comme d’habitude. Vos notes originales ne sont jamais modifiées.</li>
-          <li><strong>Ingestion.</strong> Lancez une commande d’ingestion : le plugin lit les notes que vous avez sélectionnées et demande à votre LLM d’extraire les entités, concepts et théories. Une fiche source est créée dans <code>sources/</code>, avec un frontmatter qui pointe vers votre fichier original.</li>
-          <li><strong>Génération du wiki.</strong> Le plugin crée de nouvelles pages wiki sous <code>entities/</code> et <code>concepts/</code>, reliées entre elles et aux fiches sources par des <code>[[liens]]</code> bidirectionnels.</li>
-          <li><strong>Interrogation.</strong> Vous pouvez poser des questions en langage naturel à votre wiki ; chaque réponse renvoie aux notes qui l’ont inspirée.</li>
-          <li><strong>Maintenance.</strong> Les nouvelles notes sont automatiquement ingérées ; les contradictions sont signalées ; les pages déjà relues restent intactes.</li>
+          <li><strong>Écrivez vos notes.</strong> Continuez à écrire dans Obsidian comme avant. Vos notes d’origine ne sont jamais modifiées.</li>
+          <li><strong>Ingestion.</strong> Une commande lit les notes que vous avez choisies et demande à votre LLM d’en sortir les entités, les concepts et les théories. Une fiche source est créée dans <code>sources/</code>, avec un frontmatter qui pointe vers votre fichier d’origine.</li>
+          <li><strong>Génération du wiki.</strong> De nouvelles pages apparaissent sous <code>entities/</code> et <code>concepts/</code>, avec des <code>[[liens]]</code> bidirectionnels vers les fiches sources.</li>
+          <li><strong>Interrogation.</strong> Vous posez la question avec vos mots ; chaque réponse renvoie aux notes sur lesquelles elle s’appuie.</li>
+          <li><strong>Maintenance.</strong> Les nouvelles notes sont ingérées automatiquement, les contradictions signalées, et les pages relues ne bougent plus.</li>
         </ol>
         <p>
-          Pour l’architecture complète, consultez les
+          Pour voir comment c’est construit, allez dans les
           <a href="https://github.com/green-dalii/obsidian-llm-wiki/discussions" target="_blank" rel="noopener noreferrer">discussions GitHub</a>.
         </p>
       </section>
@@ -80,51 +80,49 @@ const keywords = 'Karpathy LLM Wiki, plugin Obsidian, concept LLM Wiki, Andrej K
       <section>
         <h2>Principes du projet</h2>
         <ul>
-          <li><strong>Local d’abord.</strong> Vos notes ne quittent jamais votre machine, sauf si vous choisissez explicitement un fournisseur cloud.</li>
-          <li><strong>Indépendant du fournisseur.</strong> Douze fournisseurs de LLM pris en charge — dont Ollama, LM Studio, et toutes les grandes API cloud.</li>
-          <li><strong>Aucune télémétrie, aucun backend, aucun compte.</strong> Le plugin ne s’appuie sur aucune infrastructure serveur.</li>
-          <li><strong>Les pages relues sont sacrées.</strong> Dès qu’une page est marquée comme relue, l’IA ne la réécrit jamais.</li>
-          <li><strong>Ouvert par défaut.</strong> Le code est publié sous licence Apache 2.0 (avec DCO) ; chaque ligne est sur GitHub.</li>
+          <li><strong>Local d’abord.</strong> Vos notes ne quittent votre machine que si vous choisissez explicitement un fournisseur cloud.</li>
+          <li><strong>Indépendant du fournisseur.</strong> Il fonctionne avec tous les grands fournisseurs LLM, avec les modèles locaux via Ollama ou LM Studio et avec n’importe quel endpoint compatible OpenAI ou Anthropic.</li>
+          <li><strong>Aucune télémétrie, aucun backend, aucun compte.</strong> Le plugin n’a aucune infrastructure serveur.</li>
+          <li><strong>Une page relue ne bouge plus.</strong> Dès que vous marquez une page comme relue, l’IA ne la réécrit plus.</li>
+          <li><strong>Ouvert par défaut.</strong> Apache 2.0, avec DCO. Chaque ligne est sur GitHub.</li>
         </ul>
       </section>
 
       <section>
         <h2>Qui a construit ce projet</h2>
-        <p>
-          <a href="https://github.com/green-dalii" target="_blank" rel="noopener noreferrer">Greener-Dalii</a>
-          est le mainteneur du projet et l’auteur principal. Les contributeurs suivants (classés par ordre alphabétique
-          de leur identifiant GitHub) ont apporté des contributions significatives :
-        </p>
+        <p><a href="https://github.com/green-dalii" target="_blank" rel="noopener noreferrer">Greener-Dalii</a> est le mainteneur et l’auteur principal. <a href="https://github.com/DocTpoint" target="_blank" rel="noopener noreferrer">DocTpoint</a> est co-mainteneur depuis septembre 2026.</p>
+        <p>Les personnes ci-dessous ont livré du code, des correctifs ou des analyses, par ordre alphabétique de pseudonyme GitHub. Le fichier <a href="https://github.com/green-dalii/obsidian-llm-wiki/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE</a> dit ce que chacune a apporté.</p>
         <ul>
-          <li><a href="https://github.com/green-dalii" target="_blank" rel="noopener noreferrer">green-dalii</a> — mainteneur du projet et auteur principal</li>
-          <li><a href="https://github.com/DocTpoint" target="_blank" rel="noopener noreferrer">DocTpoint</a> — signal de cristallisation pour la retraite du hub, baseline KNN, analyse de qualité des liens entre pairs, évaluation A/B en cold start</li>
-          <li><a href="https://github.com/dmarchevsky" target="_blank" rel="noopener noreferrer">dmarchevsky</a> — contributions au code et retours de revue</li>
-          <li><a href="https://github.com/FrancoTampieri" target="_blank" rel="noopener noreferrer">FrancoTampieri</a> — contributions au code</li>
-          <li><a href="https://github.com/Indexed-Apogrypha" target="_blank" rel="noopener noreferrer">Indexed-Apogrypha</a> (Matthew Harper) — empreinte de slug source, garde des prérequis de pré-ingestion, correctifs du fallback Anthropic et signalements de tickets</li>
-          <li><a href="https://github.com/YounianC" target="_blank" rel="noopener noreferrer">YounianC</a> (xiaochuanlu) — barre d’état d’ingestion et panneau latéral Query Wiki</li>
+          <li><a href="https://github.com/abhinav-neander" target="_blank" rel="noopener noreferrer">abhinav-neander</a></li>
+          <li><a href="https://github.com/CCRRAY-DESIGN" target="_blank" rel="noopener noreferrer">CCRRAY-DESIGN</a></li>
+          <li><a href="https://github.com/Chase07" target="_blank" rel="noopener noreferrer">Chase07</a></li>
+          <li><a href="https://github.com/dmarchevsky" target="_blank" rel="noopener noreferrer">dmarchevsky</a></li>
+          <li><a href="https://github.com/eucher" target="_blank" rel="noopener noreferrer">eucher</a></li>
+          <li><a href="https://github.com/FrancoTampieri" target="_blank" rel="noopener noreferrer">FrancoTampieri</a></li>
+          <li><a href="https://github.com/Hashim1999164" target="_blank" rel="noopener noreferrer">Hashim1999164</a></li>
+          <li><a href="https://github.com/Indexed-Apogrypha" target="_blank" rel="noopener noreferrer">Indexed-Apogrypha</a></li>
+          <li><a href="https://github.com/iveteamorim" target="_blank" rel="noopener noreferrer">iveteamorim</a></li>
+          <li><a href="https://github.com/Jan-Heldal" target="_blank" rel="noopener noreferrer">Jan-Heldal</a></li>
+          <li><a href="https://github.com/joffroy59" target="_blank" rel="noopener noreferrer">joffroy59</a></li>
+          <li><a href="https://github.com/juliasadler" target="_blank" rel="noopener noreferrer">juliasadler</a></li>
+          <li><a href="https://github.com/NotAFlightRisk" target="_blank" rel="noopener noreferrer">NotAFlightRisk</a></li>
+          <li><a href="https://github.com/Noumenon-ai" target="_blank" rel="noopener noreferrer">Noumenon-ai</a></li>
+          <li><a href="https://github.com/rkuzmin" target="_blank" rel="noopener noreferrer">rkuzmin</a></li>
+          <li><a href="https://github.com/weqoocu" target="_blank" rel="noopener noreferrer">weqoocu</a></li>
+          <li><a href="https://github.com/x0Lazarus" target="_blank" rel="noopener noreferrer">x0Lazarus</a></li>
+          <li><a href="https://github.com/YounianC" target="_blank" rel="noopener noreferrer">YounianC</a></li>
         </ul>
-        <p>
-          Cette liste est tenue à jour dans le fichier
-          <a href="https://github.com/green-dalii/obsidian-llm-wiki/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE</a>,
-          à des fins d’attribution conformément à la licence Apache 2.0.
-        </p>
-        <p>
-          Si vous souhaitez aider, consultez le
-          <a href="https://github.com/green-dalii/obsidian-llm-wiki/issues" target="_blank" rel="noopener noreferrer">suivi des tickets</a>
-          ou rejoignez les
-          <a href="https://github.com/green-dalii/obsidian-llm-wiki/discussions" target="_blank" rel="noopener noreferrer">discussions</a>.
-        </p>
       </section>
 
       <section>
         <h2>Licence</h2>
         <p>
-          Publié sous licence Apache 2.0 avec Developer Certificate of Origin.
-          Voir les fichiers
+          Le code est sous Apache 2.0, avec Developer Certificate of Origin.
+          Les détails sont dans les fichiers
           <a href="https://github.com/green-dalii/obsidian-llm-wiki/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>
           et
           <a href="https://github.com/green-dalii/obsidian-llm-wiki/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE</a>
-          sur GitHub pour plus de détails.
+          sur GitHub.
         </p>
       </section>
 

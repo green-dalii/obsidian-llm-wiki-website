@@ -7,7 +7,7 @@ export const en: ScenariosTranslation = {
       label: 'Daily Life',
       icon: 'heart',
       filename: 'sleep-hygiene.md',
-      sourceNoteContext: "A health science reference note — summarizing key research on sleep architecture, debt, and practical hygiene. The kind of article you'd save to improve your own wellbeing.",
+      sourceNoteContext: 'A health piece you saved in January, skimmed once, and never opened again. Sleep stages, sleep debt, and which habits actually move the needle.',
       sourceNote: `# Why We Sleep: Key Findings
 
 Sleep is the single most effective thing we can do to reset our brain and body.
@@ -59,7 +59,7 @@ Sleep is the single most effective thing we can do to reset our brain and body.
       label: 'Deep Reading',
       icon: 'book-open',
       filename: 'thinking-fast-and-slow.md',
-      sourceNoteContext: "Personal reading notes from Kahneman's classic — not a summary, but a digest of what actually changed how I think about decisions. The kind of notes you write after reading something that genuinely shifts your mental model.",
+      sourceNoteContext: 'Your own notes from Thinking, Fast and Slow, written over a week. Mostly the parts that changed how you decide things.',
       sourceNote: `# Thinking, Fast and Slow — Reading Notes
 
 Kahneman's dual-process model of cognition. The thesis: we think we're rational,
@@ -140,7 +140,7 @@ colleague got $2,000 feels like a loss.
       label: 'Inspiration',
       icon: 'scissors',
       filename: 'thinking-clippings.md',
-      sourceNoteContext: "A collection of web clippings saved over time — articles, essays, and interviews that share a common thread: how to think better. The kind of scraps you collect hoping they'll eventually connect.",
+      sourceNoteContext: 'Six months of clippings: essays, interviews, a blog post written at 2am. They all seem to be about the same thing, and you never worked out what.',
       sourceNote: `# Mental Models & Thinking — Clippings Collection
 
 Random collection. I add to this whenever a mental model shows up across multiple
@@ -214,7 +214,7 @@ and fewer successes."
       label: 'Content Creation',
       icon: 'mic',
       filename: 'podcast-episode-plan.md',
-      sourceNoteContext: 'A production planning doc for a podcast episode — research on the guest, structured questions, narrative arc. The kind of document that separates well-prepared interviews from rambling conversations.',
+      sourceNoteContext: 'A podcast prep doc. Who the guest is, the three questions you must not forget, and the shape you want the episode to take.',
       sourceNote: `# The Knowledge Stack — Episode 12 Plan
 
 Guest: Dr. Andy Matuschak (independent researcher, ex-Apple, ex-Khan Academy)
@@ -276,7 +276,7 @@ Topic: "Tools for Thought and the Future of Reading"
       label: 'Academic Research',
       icon: 'microscope',
       filename: 'attention-is-all-you-need.md',
-      sourceNoteContext: 'Research notes on a seminal AI paper — the kind of deep-dive you do when you need to understand the foundations, not just the headlines. Vaswani et al., 2017.',
+      sourceNoteContext: 'Notes on Attention Is All You Need, written for a paper club, with the paragraphs you had to read twice marked in the margin.',
       sourceNote: `# Attention Is All You Need — Notes
 
 The paper that killed RNNs and birthed the Transformer. Vaswani et al., 2017.
@@ -342,7 +342,7 @@ the quadratic complexity of attention
       label: 'Business',
       icon: 'trending-up',
       filename: 'stripe-strategy.md',
-      sourceNoteContext: 'A competitive strategy analysis — breaking down the business model, growth levers, and market position. The kind of research note a PM, consultant, or founder writes before a major strategic decision.',
+      sourceNoteContext: 'A strategy note written the night before a board meeting: how the business makes money, where the growth came from, and what could break it.',
       sourceNote: `# Stripe's Strategic Evolution
 
 ## From Developer Tool to Economic Infrastructure

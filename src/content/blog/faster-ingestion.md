@@ -1,37 +1,41 @@
 ---
-title: "Inside the System (3): Cutting Ingestion Latency by Removing 200K Characters"
-description: "v1.12.0 rearchitected the extraction prompt so Obsidian ingestion speed no longer scales with wiki size. The reasoning behind the change and how the speedup was measured."
+title: "Inside the System (3): The 200,000 Characters That Made Ingestion Slow"
+description: "v1.12.0 stopped sending the whole page list along with every extraction. What left the prompt, and what the timings look like at ten thousand pages."
 date: 2026-05-22
 tags: ["internals"]
 related: ["modular-architecture", "choosing-models", "auto-maintenance", "v123-graph-engine-ai-sdk"]
 series: "inside-the-system"
 ---
 
-## The Bottleneck That Grows With Your Wiki
+Ten thousand pages is where ingestion stopped being something you could watch. At 500 pages you did not notice the wait. At 10,000 the same file took five to ten minutes, and every page you added made the next one slower.
 
-For months, ingestion speed degraded as your Wiki grew. A 500-page wiki processed files quickly. A 10,000-page wiki was painfully slow. The reason: the extraction prompt included the **full existing wiki page list** — up to 200K characters.
+The cause was one block of the prompt. Extraction was handed the full list of existing wiki pages, up to 200,000 characters, so every call carried the whole wiki whether the note had anything to do with most of it or not.
 
-This was a fundamental architectural problem. Every ingestion call carried the weight of the entire Wiki.
+## The prompt was carrying the wiki
 
-## The Solution: Deterministic Matching
+The list had a job. The model used it to decide whether a name it had just extracted already had a page, and at 500 pages that works.
 
-In v1.12.0, we removed the page list from the extraction prompt. After extraction, a **programmatic matcher** (zero LLM cost) matches extracted names against existing wiki pages using slug + alias matching.
+At 10,000 it is a 200K-character appendix taped to every extraction. The model reads it again on the next note. And the one after that.
+
+## Matching without the model
+
+v1.12.0 removed the list from the extraction prompt. The replacement runs after extraction, inside the plugin: a programmatic matcher that compares each extracted name against existing pages by slug and alias. Zero LLM cost, and nothing in it grows with the number of pages the model has to read.
 
 | Metric | Before | After | Improvement |
 |--------|--------|-------|-------------|
-| Prompt size | ~200K chars | ~10K chars | **95% reduction** |
-| Ingestion speed | 30-90s | 5-15s | **~80% faster** |
-| 10K-page wiki | 5-10 min | 5-15s | **Independent of wiki size** |
+| Prompt size | ~200K chars | ~10K chars | 95% reduction |
+| Ingestion speed | 30-90s | 5-15s | ~80% faster |
+| 10K-page wiki | 5-10 min | 5-15s | Independent of wiki size |
 
-## Additional Optimizations
+## Four more changes in the same release
 
-- **Dynamic batch limits** — Short sources get 2-5 batches, long sources get 8-15
-- **Short-content auto-downgrade** — Sources under 20K characters capped to prevent unnecessary digging
-- **Convergence detection** — Extraction terminates early when batches underperform
-- **Silent slug operations** — Eliminated ~30,000 lines of debug output
+- Dynamic batch limits: 2-5 batches for short sources, 8-15 for long ones.
+- Short-content downgrade: anything under 20K characters is capped, so the model stops digging where there is nothing to find.
+- Convergence detection: extraction stops early when batches stop producing.
+- Silent slug operations: about 30,000 lines of debug output, gone.
 
-## The Bigger Picture
+## Same speed at ten thousand pages
 
-This change means the plugin is now ready for **production-scale wikis**. A 10,000-page wiki processes each file at the same speed as a 500-page wiki.
+A 10,000-page wiki now processes each file at the speed of a 500-page one. Size stopped being a cost you paid again on every ingest.
 
-[View on GitHub](https://github.com/green-dalii/obsidian-llm-wiki)
+That was the point. The plugin should not get worse the more you write. The code is on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).

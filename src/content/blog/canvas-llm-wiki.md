@@ -1,56 +1,53 @@
 ---
 title: "Workflow Guide (5): Mapping Your Wiki Pages onto Obsidian Canvas"
-description: "Canvas reveals structure the Graph View can't — clusters, hubs, and orphans. Here's how Karpathy LLM Wiki flows into Canvas so your wiki becomes a spatial map instead of a node cloud."
+description: "Graph View redraws itself every time you open it. A canvas keeps the arrangement you chose, so eleven pages can show hierarchy and direction."
 date: 2026-05-29
 tags: ["guides"]
 series: "workflow-guides"
 related: ["daily-knowledge-loop", "introducing-llm-wiki", "schema-layer-deep-dive"]
 ---
 
-## Graph View's Limitations
+Eleven pages on DeepSeek, eleven nodes, and Graph View gives you a cloud that has rearranged itself since you last looked. Multi-head Latent Attention has moved. The edge you were following now crosses three others.
 
-The Obsidian Graph View is essential. It shows every note as a node and every link as an edge. You can spot clusters, find orphans, and watch your knowledge graph grow. It's the best tool for getting a quick sense of your Wiki's shape.
+Nothing is broken. A force-directed layout has no memory of what you were reading.
 
-But Graph View has hard limits:
+A canvas is a file where you put the cards yourself. Same pages, same links, and the position is a claim you made: this belongs above that, these three are one group, this one sits in the middle because it is the middle.
 
-- **No spatial positioning.** Nodes are positioned by a force-directed layout. You can't drag "Attention Mechanism" to the top of the screen and "GPU Optimization" to the bottom to reflect a conceptual hierarchy. Every time you open the graph, nodes rearrange.
+The model writes the pages. You decide where they go.
 
-- **No causal flows.** Graph View shows that A connects to B. It doesn't show whether A causes B, references B, contradicts B, or builds on B. All edges are identical.
+## The graph redraws itself every time
 
-- **No groupings by type.** Entity pages, concept pages, and source pages all look the same. You can't visually distinguish "this is a person" from "this is a methodology" at a glance.
+Graph View does one thing nothing else does. Every note is a node, every link is an edge, and you can see clusters, find orphans, and watch the vault thicken.
 
-- **No layout intent.** The graph layout is algorithmic, not intentional. You can't say "these five papers form the foundation of this topic, and these three are applications built on top."
+The costs appear when you try to read it.
 
-Canvas solves all of these. And when combined with LLM Wiki, it becomes a spatial knowledge map that Graph View can't replicate.
+Positions come from the layout algorithm, so "Attention Mechanism" cannot sit at the top while "GPU Optimization" sits at the bottom, and every reopen reshuffles.
 
-## Why Wiki + Canvas Is Powerful
+Edges carry no type. A connects to B says nothing about whether A causes B, references it, contradicts it, or builds on it. All edges look the same.
 
-LLM Wiki generates structure. Canvas makes that structure visible and manipulable.
+Pages of different kinds look the same too. A person, a concept and a source article are identical dots, which is no help when the question is whether you have written about the people in this project at all.
 
-When you ingest a source, the plugin creates entity pages, concept pages, and bidirectional links. The structure exists in the file system and in the Graph View. But it's implicit — you have to explore to find it.
+And the arrangement belongs to the algorithm. You cannot say "these five papers are the foundation and these three are applications on top" and have it stay said.
 
-Canvas takes that implicit structure and makes it explicit. You drag wiki pages onto a Canvas, position them where you want, draw lines to show relationships, add annotations, and create groups. The Canvas becomes a curated view of your Wiki's knowledge.
+## Canvas is the layout you chose
 
-The key insight: **the LLM generates the content. You design the layout.** The division of labor respects what each side does best. The LLM handles extraction and connection. You handle organization and narrative.
+Canvas takes the structure ingestion already produced and makes it visible.
 
-## Three-Step Mapping Workflow
+A run over a source leaves entity pages, concept pages and bidirectional links behind. That structure is real. It is in the file system, and it is in Graph View, which means you have to go looking for it.
 
-**Step 1: Export the page list.** Identify the core pages in your Wiki related to a topic. Use Obsidian's search with a tag or keyword to find all relevant entity and concept pages. You can also use the Query interface: "List all the concept pages in my Wiki related to transformer architectures." Copy the result into a temporary note.
+On a canvas you drag pages out of the file explorer, place them where they belong, draw labelled arrows, and add groups or notes. The file is JSON, it lives next to your notes, it survives restarts, it syncs through Obsidian Sync or Git, and you can send it to someone.
 
-**Step 2: Create a Canvas file.** In Obsidian, create a new Canvas using `Cmd+P` → "Create new Canvas." Name it after the topic: "Transformer Architecture Knowledge Map," "Attention Mechanism Research Landscape," or whatever matches your domain. The Canvas file is a JSON file stored alongside your notes. It survives restarts, syncs via Obsidian Sync or Git, and can be shared.
+## Getting the pages onto the canvas
 
-**Step 3: Position and connect.** Drag wiki pages from the file explorer onto the Canvas. One by one, place them where they make conceptual sense:
+1. Find the pages. Search by tag or keyword, or ask the query panel: "List all the concept pages in my Wiki related to transformer architectures." Paste the result into a scratch note.
+2. `Cmd+P` → "Create new Canvas", named after the topic: "Transformer Architecture Knowledge Map", "Attention Mechanism Research Landscape", whatever your domain calls it.
+3. Drag the pages over one at a time and place them by what they are. Foundational concepts at the bottom or left, applied methods at the top or right, derived techniques between them, related sub-topics clustered in their own region.
 
-- **Foundational concepts** go at the bottom or left
-- **Applied methods** go at the top or right
-- **Derived techniques** go in between
-- **Related sub-topics** cluster together in regions
+Arrows carry the rest: "builds on", "influences", "contradicts", "extends". Graph View cannot draw any of that.
 
-Draw arrows between cards to show directional relationships — "builds on," "influences," "contradicts," "extends." These arrows carry meaning that Graph View edges don't.
+## The same eleven pages, arranged
 
-## Concrete Example: DeepSeek Research Project
-
-You've been researching DeepSeek models. Your Wiki has these pages from several ingested articles and papers:
+You have been reading about DeepSeek. A handful of ingested papers and articles have left these pages in the wiki:
 
 - DeepSeek (company entity)
 - Mixture of Experts (concept)
@@ -64,9 +61,9 @@ You've been researching DeepSeek models. Your Wiki has these pages from several 
 - Caching Strategies (concept)
 - Model Distillation (concept)
 
-Graph View shows 11 nodes with edges between them. It's accurate. It's also crowded.
+Graph View renders eleven nodes with edges between them. Accurate, and too crowded to read.
 
-On Canvas, you arrange them like this:
+On a canvas they end up like this:
 
 ```
 Top row:              DeepSeek V2    DeepSeek V3    DeepSeek R1
@@ -79,27 +76,21 @@ Bottom row:           RLHF ───→ Distillation ───→ Caching
                       (training)     (compression)   (deployment)
 ```
 
-The spatial layout reveals the structure instantly:
+Position does work the edges cannot. Type comes from position: models in a row, architectures in another, training methods in a third, none of it requiring you to read a card. Direction comes from the arrows: Multi-head Latent Attention points at Inference Optimization because the innovation is what makes the optimization possible, and RLHF points at Distillation because RLHF produces the model that gets distilled. And Multi-head Latent Attention sits in the centre with the most connections, which says it is the key innovation in the DeepSeek line. Graph View draws that page with a lot of edges. The canvas says it by putting it in the middle.
 
-- **Type grouping** — Models are in one row. Architecture concepts are in another. Training methods are in a third. The type of each page is clear from its position, not from reading its content.
+## What else a card can hold
 
-- **Causality flow** — Arrows show directional relationships. "Multi-head Latent Attention" points to "Inference Optimization" because the innovation enables the optimization. "RLHF" points to "Distillation" because RLHF produces the model that gets distilled. The flow moves from left to right, top to bottom.
+Select related cards, press `Cmd+G`, and you have a group with a coloured border and a label. One colour per theme helps: blue for architectures, green for training methods, orange for deployment.
 
-- **Centrality** — "Multi-head Latent Attention" sits in the center of the Canvas with the most connections. One glance tells you this is the key innovation in the DeepSeek line of work. Graph View would show it as a node with many edges, but Canvas makes the centrality visually obvious through positioning.
+Text-only cards hold what the model would never write. "I think this method would work well for long-context retrieval tasks. Need to test."
 
-## Advanced Canvas Tips
+Images go in the same way. A screenshot or the architecture diagram from the paper sits next to the page that describes it, and both get easier to use.
 
-**Use groups for subtopics.** Select related cards and press `Cmd+G` to create a group. Groups have colored borders and labels. Use one color per research theme: blue for architectures, green for training methods, orange for deployment. Color coding makes scanning faster.
+Nothing says one topic gets one canvas. Attention methods get one, deployment infrastructure gets another; they reference overlapping pages and tell different stories about the same knowledge.
 
-**Add annotations.** Canvas supports text-only cards. Add notes that the LLM wouldn't write — your own opinions, questions, and future research directions. "I think this method would work well for long-context retrieval tasks. Need to test." These annotations are personal context that makes the Canvas uniquely yours.
+`[[wiki-links]]` work inside card text, so clicking one opens the page it names, and a wiki page can link back to the canvas file. The layout and the vault stop being separate places.
 
-**Embed images.** Drag screenshots, architecture diagrams from papers, or charts into the Canvas. Visual artifacts supplement the text pages. A diagram of the DeepSeekMoE architecture sits next to the text description, making both more useful.
-
-**Layer multiple maps.** Create separate Canvases for different research areas. A "Transformer Optimization" Canvas maps attention methods. A "Deployment" Canvas maps inference infrastructure. They reference overlapping pages but show different relationships. Each Canvas tells a different story about the same underlying knowledge.
-
-**Link Canvas to Wiki.** Inside a Canvas card, you can include `[[wiki-links]]` in the card's text content. Clicking a link opens that wiki page. This bridges the spatial layout and the file-based knowledge graph. You can also add links from wiki pages back to the Canvas file.
-
-## When to Use Canvas vs. Graph View
+## Fifty nodes is about the ceiling
 
 | Aspect | Graph View | Canvas |
 |--------|-----------|--------|
@@ -112,27 +103,18 @@ The spatial layout reveals the structure instantly:
 | Scale | Works at any size | Best for 10-50 nodes |
 | Time investment | Zero (it just renders) | 15-30 minutes per Canvas |
 
-**Use Graph View** when you want a quick check: What new pages were added? Are there orphans? How dense is the connection graph?
+Use Graph View when the question is what changed: which pages are new, whether anything is orphaned, how dense the whole thing has become. It renders itself and costs nothing.
 
-**Use Canvas** when you want to understand a topic: How do these concepts relate causally? What's the hierarchy? What's central vs. peripheral?
+Use a canvas when the question is how the topic works: what depends on what, what is central, what sits at the edge. That costs 15 to 30 minutes per canvas, and the honest range in the table is ten to fifty nodes.
 
-Both are necessary. Graph View is the radar. Canvas is the map.
+Both, in the end. Graph View is the radar. The canvas is the map.
 
-## Relation to Query-to-Wiki
+## Where saved queries land
 
-Canvas and the Query-to-Wiki feedback loop work together.
+The two features compose.
 
-1. You query your Wiki about a topic. The LLM returns a synthesis.
-2. You save the synthesis as a new Wiki page (Save to Wiki).
-3. You add that new page to an existing Canvas, positioning it where it fits in the conceptual hierarchy.
-4. The Canvas now reflects the new knowledge organization, and the underlying Wiki has the new page indexed for future queries.
+Query the wiki about a topic, get a synthesis, save it, then drag the new page onto the canvas where it belongs. The canvas now shows the new arrangement, and the wiki has the page indexed for the next query.
 
-The Canvas captures the spatial organization that the LLM can't express. The LLM captures the connections that the Canvas would miss. Together, they're more powerful than either alone.
+The canvas holds the organisation the model cannot express. The model holds the connections the canvas would miss.
 
-## Next Steps
-
-You now understand how Canvas reveals structure that Graph View can't show, how to map Wiki pages onto Canvas with type grouping and causality flow, and when to use each visualization tool.
-
-Next up: [**Workflow Guide (Six): Zotero/PDF Integration**](/blog/posts/zotero-pdf-integration) — from Zotero to Obsidian to LLM Wiki, a complete automation chain for academic literature.
-
-[View on GitHub](https://github.com/green-dalii/obsidian-llm-wiki)
+Next is [Workflow Guide (Six): Zotero/PDF Integration](/blog/posts/zotero-pdf-integration), the chain from Zotero to Obsidian to the wiki for academic literature. The plugin is on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).
