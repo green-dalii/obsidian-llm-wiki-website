@@ -45,6 +45,9 @@ export const en: Translations = {
     linked: 'Linked',
     ask: 'Ask',
     answer: 'Answer',
+    queryWindowTitle: 'Query wiki',
+    youLabel: 'You',
+    graphStatsTemplate: '{pages} pages · {links} bidirectional links · 1 graph',
   },
   comparison: {
     label: 'Before & after',
@@ -152,7 +155,7 @@ export const en: Translations = {
       {
         name: 'Web Clipper',
         standalone: 'Save articles',
-        amplified: 'Clip from the browser straight into the vault, then Ingest from folder. One article is usually eight or ten pages by the end.',
+        amplified: 'Clip from the browser straight into the vault, then run Multi-File Ingest over that folder. One article is usually eight or ten pages by the end.',
       },
       {
         name: 'Dataview',

@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const title = '概要 — Karpathy LLM Wiki';
-const description = 'ノートから Wiki を書き上げる Obsidian プラグイン、Karpathy LLM Wiki の概要です。仕組み、作っている人、参加のしかたをまとめました。';
+const description = 'ノートから Wiki を書き上げる Obsidian プラグイン、Karpathy LLM Wiki の概要です。何をするものか、なぜ作ったか、誰が作っているかをまとめました。';
 const keywords = 'Karpathy LLM Wiki, Obsidian プラグイン, LLM Wiki コンセプト, Andrej Karpathy, オープンソース ナレッジベース, AI Wiki, Greener-Dalii';
 ---
 
@@ -22,8 +22,8 @@ const keywords = 'Karpathy LLM Wiki, Obsidian プラグイン, LLM Wiki コン�
           Karpathy LLM Wiki
         </h1>
         <p class="text-obsidian-muted text-base leading-relaxed">
-          ノートを読んで、そこから言えるページを書き足していく Obsidian プラグインです。
-          Andrej Karpathy の LLM Wiki コンセプトを、手元のモデルでも動く形にしました。ソースは公開しています。
+          読んだものを Wiki に変えていく Obsidian プラグインです。ノートを読み、
+          そこから言えるページを書き、質問には根拠を添えて答えます。
         </p>
       </header>
 
@@ -34,29 +34,32 @@ const keywords = 'Karpathy LLM Wiki, Obsidian プラグイン, LLM Wiki コン�
           <a href="https://obsidian.md" target="_blank" rel="noopener noreferrer">Obsidian</a>
           のコミュニティプラグインです。
           <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank" rel="noopener noreferrer">Andrej Karpathy の LLM Wiki コンセプト</a>
-          をもとにしています。使い方は今までどおりで、vault にノートを書くだけ。プラグインがそのノートを読み、
-          出てくる人物・概念・理論を拾って、双方向の <code>[[リンク]]</code> でつないだ Wiki ページを書きます。
-          Wiki には自然言語で質問でき、答えには必ず、根拠になったノートへのリンクが付きます。
+          をもとにしています。使い方はこれまでと変わりません。vault にノートを書くだけです。
+          プラグインがそのノートを読み、出てくる人物・概念・理論を拾って、双方向の <code>[[リンク]]</code>
+          でつないだ Wiki ページを書きます。Wiki にはふつうの言葉で質問でき、答えには必ず、
+          根拠になったノートへのリンクが付きます。
         </p>
         <p>
           無料で、ソースは全部 GitHub にあります。Obsidian が対応している LLM プロバイダーなら
-          どれでも使えて、Ollama や LM Studio のローカルモデルも同じです。
+          どれでも使えて、Ollama や LM Studio のローカルモデルも同じです。アカウントは要りません。
         </p>
       </section>
 
       <section>
         <h2>コンセプトの背景</h2>
         <p>
-          2026 年 4 月、Andrej Karpathy が
+          2026年4月、Andrej Karpathy が
           <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank" rel="noopener noreferrer">gist</a>
-          を公開しました。個人の LLM がノートを読み、その上に育ち続ける Wiki を書いていく。そんな
-          ワークフローが描かれています。生のテキストは、構造を持って互いにつながった知識に変わります。
-          新しいノートは手を動かさずに、生きた索引へ取り込まれていきます。
+          を公開しました。個人の LLM がノートを読み、その上に育ち続ける Wiki を書いていく、
+          というワークフローです。書いたものは、つながった知識として残ります。
+          新しいノートも、手を動かさなくても索引に加わっていきます。
         </p>
         <p>
-          Karpathy LLM Wiki は、そのワークフローを端から端まで引き受けます。目指しているのは Karpathy と
-          同じことで、読んだものを二度と失わないこと。論文も記事も、ふと思いついたことも、あとから
-          取り出せるようにしておく。つながりを見つけるのは AI の仕事なので、未来の自分が
+          これは数で決まります。50枚なら構造は頭に入りますが、500枚では入りません。
+          つなぐのをやめた vault は、検索するだけのフォルダになります。Karpathy LLM Wiki は、
+          その手間を引き受けるために作りました。狙いは Karpathy と同じで、読んだものを
+          二度と失わないことです。論文も記事も、ふと思いついたことも、あとから取り出せるように
+          しておきます。つながりを見つけるのは AI の仕事なので、未来の自分が
           <code>[[リンク]]</code> を書き忘れる心配はありません。
         </p>
       </section>
@@ -64,11 +67,11 @@ const keywords = 'Karpathy LLM Wiki, Obsidian プラグイン, LLM Wiki コン�
       <section>
         <h2>仕組み</h2>
         <ol>
-          <li><strong>ノートを書く。</strong> いつもどおり Obsidian で書きます。元のノートは書き換えません。</li>
-          <li><strong>取り込み（Ingest）。</strong> 取り込みコマンドを実行すると、プラグインが選んだノートを読み、LLM に人物・概念・理論を拾わせます。すると <code>sources/</code> にソースレコードができ、frontmatter から元のファイルを指します。</li>
-          <li><strong>Wiki の生成。</strong> <code>entities/</code> と <code>concepts/</code> の下に新しいページができ、ソースレコードとの間に双方向の <code>[[リンク]]</code> が張られます。</li>
-          <li><strong>質問。</strong> 自然言語で Wiki に聞けます。答えには、根拠になったノートへのリンクが付きます。</li>
-          <li><strong>手入れ。</strong> 新しいノートは自動で取り込まれ、矛盾には印が付き、確認済みのページはそのまま残ります。</li>
+          <li><strong>ノートを書く。</strong> いつもどおり Obsidian で書きます。プラグインはノートを読むだけで、書き換えません。</li>
+          <li><strong>取り込み（Ingest）。</strong> ノートを選んでコマンドを実行すると、モデルが人物・概念・理論を拾い、<code>sources/</code> にソースの記録ができます。frontmatter には、元のファイルの場所が書かれます。</li>
+          <li><strong>Wiki の生成。</strong> <code>entities/</code> と <code>concepts/</code> の下にページができ、互いに、そしてソースとの間に双方向の <code>[[リンク]]</code> が張られます。</li>
+          <li><strong>質問。</strong> ふつうの言葉で Wiki に聞けます。答えはページから組み立てられ、根拠としてそのページを引用します。</li>
+          <li><strong>点検。</strong> 新しいノートは決めた時間に取り込まれ、矛盾には印が付き、確認済みにしたページは書き換えられません。</li>
         </ol>
         <p>
           アーキテクチャの全体は、
@@ -80,17 +83,17 @@ const keywords = 'Karpathy LLM Wiki, Obsidian プラグイン, LLM Wiki コン�
       <section>
         <h2>プロジェクトの原則</h2>
         <ul>
-          <li><strong>ローカルファースト。</strong> 自分でクラウドのプロバイダーを選ばない限り、ノートがこのマシンから出ることはありません。</li>
-          <li><strong>プロバイダーに縛られません。</strong> 主要どころの LLM に対応し、Ollama / LM Studio のローカルモデル、OpenAI / Anthropic 互換のエンドポイントも使えます。</li>
-          <li><strong>サーバー側は持っていません。</strong> テレメトリも、バックエンドも、アカウントもありません。</li>
-          <li><strong>確認済みのページは書き換えません。</strong> 一度確認済みにしたら、AI が上書きすることはありません。</li>
-          <li><strong>既定でオープン。</strong> Apache 2.0 ライセンス（DCO 付き）で公開していて、すべての行が GitHub にあります。</li>
+          <li><strong>ノートは、置いた場所のまま。</strong> 自分でクラウドのプロバイダーを選ばない限り、ノートがこのマシンから出ることはありません。出るとしても、そのとき自分で投げたリクエストの分だけです。</li>
+          <li><strong>プロバイダーは自由。</strong> クラウドでもローカルでも、OpenAI / Anthropic 互換のエンドポイントでも。切り替えはドロップダウン1つです。</li>
+          <li><strong>アカウントも、バックエンドもありません。</strong> ログインするサーバーはありませんし、どこにも報告しません。</li>
+          <li><strong>確認済みは、完成の印。</strong> 確認済みにしたページは、モデルが書き換えません。書き足すことはできます。</li>
+          <li><strong>Apache-2.0。</strong> ライセンスも、ソースも、貢献者の記録も GitHub にあります。</li>
         </ul>
       </section>
 
       <section>
         <h2>誰が作ったのか</h2>
-        <p><a href="https://github.com/green-dalii" target="_blank" rel="noopener noreferrer">Greener-Dalii</a> が主要作者で、メンテナーも務めています。2026 年 9 月からは <a href="https://github.com/DocTpoint" target="_blank" rel="noopener noreferrer">DocTpoint</a> が共同メンテナーです。</p>
+        <p><a href="https://github.com/green-dalii" target="_blank" rel="noopener noreferrer">Greener-Dalii</a> が主要作者で、メンテナーも務めています。2026年9月からは <a href="https://github.com/DocTpoint" target="_blank" rel="noopener noreferrer">DocTpoint</a> が共同メンテナーです。</p>
         <p>下に並んでいるのは、コードや修正、分析を届けてくれた人たちです（GitHub ハンドルのアルファベット順）。何をしてくれたかは <a href="https://github.com/green-dalii/obsidian-llm-wiki/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE</a> に書いてあります。</p>
         <ul>
           <li><a href="https://github.com/abhinav-neander" target="_blank" rel="noopener noreferrer">abhinav-neander</a></li>
@@ -117,7 +120,7 @@ const keywords = 'Karpathy LLM Wiki, Obsidian プラグイン, LLM Wiki コン�
       <section>
         <h2>ライセンス</h2>
         <p>
-          Apache 2.0 ライセンスと Developer Certificate of Origin（DCO）で公開しています。
+          Apache-2.0 ライセンスと Developer Certificate of Origin（DCO）で公開しています。
           詳しくは GitHub の
           <a href="https://github.com/green-dalii/obsidian-llm-wiki/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>
           と
@@ -133,7 +136,7 @@ const keywords = 'Karpathy LLM Wiki, Obsidian プラグイン, LLM Wiki コン�
           <li><a href="https://github.com/green-dalii/obsidian-llm-wiki" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">GitHub のソースコード</a></li>
           <li><a href="https://github.com/green-dalii/obsidian-llm-wiki/issues" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">バグを報告する</a></li>
           <li><a href="https://github.com/green-dalii/obsidian-llm-wiki/discussions" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">ディスカッションに参加する</a></li>
-          <li><a href="/ja/blog/" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">ブログを読む</a></li>
+          <li><a href="/blog/" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">ブログを読む</a></li>
         </ul>
       </section>
     </div>

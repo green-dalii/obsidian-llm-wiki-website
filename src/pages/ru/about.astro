@@ -2,8 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const title = 'О проекте — Karpathy LLM Wiki';
-const description = 'Karpathy LLM Wiki — это плагин для Obsidian, реализующий концепцию LLM Wiki Андрея Карпатого. Узнайте, как он работает, кто его создал и как принять участие.';
-const keywords = 'Karpathy LLM Wiki, плагин Obsidian, концепция LLM Wiki, Андрей Карпатый, открытый исходный код, база знаний, AI-вики, Greener-Dalii';
+const description = 'Кто делает Karpathy LLM Wiki, зачем он существует и чего он делать не станет. Плагин для Obsidian, который держит вики из ваших заметок, под Apache-2.0.';
+const keywords = 'Karpathy LLM Wiki, плагин Obsidian, идея LLM Wiki, Андрей Карпаты, база знаний с открытым кодом, AI-вики, Greener-Dalii';
 ---
 
 <BaseLayout
@@ -22,54 +22,54 @@ const keywords = 'Karpathy LLM Wiki, плагин Obsidian, концепция L
           Karpathy LLM Wiki
         </h1>
         <p class="text-obsidian-muted text-base leading-relaxed">
-          Плагин для Obsidian с открытым исходным кодом, который превращает заметки в вики.
-          В основе — концепция LLM Wiki Андрея Карпаты.
+          Плагин для Obsidian, который держит вики из всего, что вы прочитали.
+          Читает ваши заметки, пишет страницы, которые из них следуют, и отвечает
+          на вопросы, прикладывая источник.
         </p>
       </header>
 
       <section>
-        <h2>Что такое Karpathy LLM Wiki?</h2>
+        <h2>Что это</h2>
         <p>
-          Karpathy LLM Wiki — плагин для
-          <a href="https://obsidian.md" target="_blank" rel="noopener noreferrer">Obsidian</a>,
-          который следует
-          <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank" rel="noopener noreferrer">концепции LLM Wiki Андрея Карпаты</a>.
-          Вы пишете заметки в хранилище как обычно. Плагин читает их, находит людей, концепции и
-          теории, которые в них есть, и пишет связанные страницы с двунаправленными
-          <code>[[ссылками]]</code>. Ещё можно задавать вики вопросы своими словами: каждый ответ
-          ссылается на заметку, из которой взят.
+          Сторонний плагин для
+          <a href="https://obsidian.md" target="_blank" rel="noopener noreferrer">Obsidian</a>.
+          Заметки вы пишете там же, где писали. Плагин их читает, находит внутри людей,
+          проекты и идеи — и на каждое заводит страницу в <code>wiki/</code>, со
+          <code>[[ссылками]]</code> между страницами и указанием на заметку, из которой
+          взято каждое утверждение. Дальше вы задаёте вопросы, а ответы ссылаются на эти страницы.
         </p>
         <p>
-          Плагин бесплатный, с открытым кодом. Работает с любым LLM-провайдером, который
-          поддерживает Obsidian, и с локальными моделями через Ollama или LM Studio — они не
-          покидают вашу машину.
+          Он работает на вашем ключе и с любым провайдером — в том числе с моделями на
+          вашей же машине через Ollama или LM Studio. Apache-2.0, исходники на GitHub,
+          аккаунта нигде нет.
         </p>
       </section>
 
       <section>
-        <h2>Идея, стоящая за проектом</h2>
+        <h2>Идея</h2>
         <p>
-          В апреле 2026 года Андрей Карпаты опубликовал
+          4 апреля 2026 года Андрей Карпаты опубликовал
           <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank" rel="noopener noreferrer">gist</a>
-          с идеей: персональная LLM читает ваши заметки и пишет поверх них вики, которая всё время
-          растёт. Сырой текст превращается в структурированное знание со связями, и каждая новая
-          заметка попадает в живой указатель без ручной работы.
+          с идеей: персональная LLM читает ваши заметки и всё время дописывает поверх
+          них вики. Одна вещь — одна страница, ссылки там, где им место, указатель,
+          который остаётся актуальным без вас.
         </p>
         <p>
-          Karpathy LLM Wiki доводит этот процесс до конца. Цель та же: перестать терять
-          прочитанное. Каждая статья и каждая мысль должны находиться, а связи — появляться сами,
-          без надежды на то, что ваше будущее «я» вспомнит вписать <code>[[ссылки]]</code>.
+          Как привычка это не работает, и причина арифметическая. На пятидесяти заметках
+          структуру ещё держишь в голове. На пятистах — уже нет: новые заметки перестают
+          связываться со старыми, и хранилище превращается в папку, по которой ищут.
+          Этот плагин — тот же подход, но без этой арифметики.
         </p>
       </section>
 
       <section>
         <h2>Как это работает</h2>
         <ol>
-          <li><strong>Пишите заметки.</strong> Продолжайте писать в Obsidian как обычно. Исходные заметки плагин не трогает.</li>
-          <li><strong>Загрузка.</strong> Запускаете команду загрузки. Плагин читает выбранные заметки и просит вашу модель выделить сущности, концепции и теории. В <code>sources/</code> появляется запись-источник с frontmatter, который указывает на исходный файл.</li>
-          <li><strong>Генерация вики.</strong> Дальше он пишет новые страницы в <code>entities/</code> и <code>concepts/</code> и связывает их с записями-источниками двунаправленными <code>[[ссылками]]</code>.</li>
-          <li><strong>Запросы.</strong> Спрашиваете своими словами. Ответ ссылается на заметки, на которых держится.</li>
-          <li><strong>Поддержка актуальности.</strong> Новые заметки загружаются сами, когда придёт время. Противоречия помечаются, проверенные страницы остаются как были.</li>
+          <li><strong>Заметки.</strong> Пишете в Obsidian как обычно. Плагин ваши заметки не правит, только читает.</li>
+          <li><strong>Разбор.</strong> Выбираете заметку и запускаете команду. Модель вытаскивает людей, проекты и идеи, а в <code>sources/</code> появляется страница-источник со ссылкой на ваш файл.</li>
+          <li><strong>Страницы.</strong> Сущности и концепты получают свои страницы в <code>entities/</code> и <code>concepts/</code>, связанные друг с другом и с источником.</li>
+          <li><strong>Вопросы.</strong> Спрашиваете обычными словами. Ответ собирается из этих страниц и ссылается на них.</li>
+          <li><strong>Присмотр.</strong> Новые заметки разбираются по расписанию, противоречия помечаются, а страницы, которые вы отметили как проверенные, не переписываются.</li>
         </ol>
         <p>
           Полное описание архитектуры — в
@@ -80,18 +80,18 @@ const keywords = 'Karpathy LLM Wiki, плагин Obsidian, концепция L
       <section>
         <h2>Принципы проекта</h2>
         <ul>
-          <li><strong>Локально прежде всего.</strong> Заметки не покидают вашу машину, пока вы сами не выберете облачного провайдера.</li>
-          <li><strong>Любой провайдер.</strong> Все крупные LLM-провайдеры, локальные модели через Ollama или LM Studio и любой эндпоинт, совместимый с OpenAI или Anthropic.</li>
-          <li><strong>Без телеметрии, бэкенда и аккаунтов.</strong> За плагином нет никакого сервера.</li>
-          <li><strong>Проверенное не переписывается.</strong> Отметили страницу как проверенную — ИИ её больше не переписывает.</li>
-          <li><strong>Открыто по умолчанию.</strong> Код под Apache 2.0, с DCO, и каждая строка лежит на GitHub.</li>
+          <li><strong>Заметки остаются на месте.</strong> С машины ничего не уходит, пока вы сами не выберете облачного провайдера, — и тогда только на тот запрос, который сделали.</li>
+          <li><strong>Любой провайдер.</strong> Облако или локальная модель, включая любой endpoint, совместимый с OpenAI или Anthropic. Смена — один выпадающий список.</li>
+          <li><strong>Ни аккаунта, ни бэкенда.</strong> Сервера, куда входить, нет, и наружу ничего не уходит.</li>
+          <li><strong>Проверено — значит готово.</strong> Отметили страницу как проверенную — модель её больше не переписывает. Дописать может.</li>
+          <li><strong>Apache-2.0.</strong> Лицензия, исходники и список участников — на GitHub.</li>
         </ul>
       </section>
 
       <section>
         <h2>Кто это сделал</h2>
         <p><a href="https://github.com/green-dalii" target="_blank" rel="noopener noreferrer">Greener-Dalii</a> — мейнтейнер и основной автор. С сентября 2026 года <a href="https://github.com/DocTpoint" target="_blank" rel="noopener noreferrer">DocTpoint</a> — со-мейнтейнер.</p>
-        <p>Эти люди присылали код, исправления и анализ. Порядок алфавитный, по нику на GitHub. Что именно сделал каждый, записано в файле <a href="https://github.com/green-dalii/obsidian-llm-wiki/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE</a>.</p>
+        <p>Эти люди присылали код, исправления и разборы. Порядок алфавитный, по нику на GitHub. Кто что сделал, записано в файле <a href="https://github.com/green-dalii/obsidian-llm-wiki/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE</a>.</p>
         <ul>
           <li><a href="https://github.com/abhinav-neander" target="_blank" rel="noopener noreferrer">abhinav-neander</a></li>
           <li><a href="https://github.com/CCRRAY-DESIGN" target="_blank" rel="noopener noreferrer">CCRRAY-DESIGN</a></li>
@@ -117,7 +117,7 @@ const keywords = 'Karpathy LLM Wiki, плагин Obsidian, концепция L
       <section>
         <h2>Лицензия</h2>
         <p>
-          Apache 2.0, с Developer Certificate of Origin (DCO).
+          Apache 2.0, с Developer Certificate of Origin (DCO) на вклады.
           Подробности — в файлах
           <a href="https://github.com/green-dalii/obsidian-llm-wiki/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>
           и
@@ -130,10 +130,10 @@ const keywords = 'Karpathy LLM Wiki, плагин Obsidian, концепция L
         <h3 class="text-base font-semibold text-obsidian-heading mb-3">Полезные ссылки</h3>
         <ul class="text-sm space-y-2">
           <li><a href="https://community.obsidian.md/plugins/karpathywiki" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">Установить в Obsidian</a></li>
-          <li><a href="https://github.com/green-dalii/obsidian-llm-wiki" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">Исходный код на GitHub</a></li>
+          <li><a href="https://github.com/green-dalii/obsidian-llm-wiki" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">Исходники на GitHub</a></li>
           <li><a href="https://github.com/green-dalii/obsidian-llm-wiki/issues" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">Сообщить об ошибке</a></li>
           <li><a href="https://github.com/green-dalii/obsidian-llm-wiki/discussions" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">Присоединиться к обсуждению</a></li>
-          <li><a href="/ru/blog/" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">Читать блог</a></li>
+          <li><a href="/blog/" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">Читать блог</a></li>
         </ul>
       </section>
     </div>

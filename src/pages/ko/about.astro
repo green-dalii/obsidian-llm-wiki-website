@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const title = '소개 — Karpathy LLM Wiki';
-const description = '노트에서 위키 페이지를 써 내는 Obsidian 플러그인, Karpathy LLM Wiki입니다. 어떻게 동작하는지, 누가 만들었는지, 어떻게 함께할 수 있는지 정리했습니다.';
+const description = '노트를 위키로 남기는 Obsidian 플러그인, Karpathy LLM Wiki 소개입니다. 무엇을 하고 무엇은 하지 않는지, 왜 만들었는지, 누가 만들었는지 적었습니다. Apache-2.0.';
 const keywords = 'Karpathy LLM Wiki, Obsidian 플러그인, LLM Wiki 컨셉, Andrej Karpathy, 오픈소스 지식 베이스, AI 위키, Greener-Dalii';
 ---
 
@@ -22,74 +22,74 @@ const keywords = 'Karpathy LLM Wiki, Obsidian 플러그인, LLM Wiki 컨셉, And
           Karpathy LLM Wiki
         </h1>
         <p class="text-obsidian-muted text-base leading-relaxed">
-          노트를 읽고, 거기서 나오는 페이지를 써 넣는 Obsidian 플러그인입니다.
-          Andrej Karpathy의 LLM Wiki 컨셉을, 기기 안의 모델로도 돌아가게 만들었습니다. 소스는 공개되어 있습니다.
+          읽은 것을 위키로 남기는 Obsidian 플러그인입니다. 노트를 읽고, 노트에 있어야 할 페이지를 쓰고,
+          질문에는 근거를 붙여 답합니다.
         </p>
       </header>
 
       <section>
-        <h2>Karpathy LLM Wiki란 무엇인가요?</h2>
+        <h2>노트를 위키로 바꾸는 플러그인</h2>
         <p>
           Karpathy LLM Wiki는
           <a href="https://obsidian.md" target="_blank" rel="noopener noreferrer">Obsidian</a>
           커뮤니티 플러그인입니다.
-          <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank" rel="noopener noreferrer">Andrej Karpathy의 LLM Wiki 컨셉</a>을
-          구현했습니다. 쓰는 방법은 그대로입니다. vault에 노트를 씁니다. 플러그인이 그 노트를 읽고,
+          <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank" rel="noopener noreferrer">Andrej Karpathy가 공개한 LLM Wiki 컨셉</a>을
+          그대로 구현했습니다. 노트는 지금처럼 Obsidian에 쓰면 됩니다. 플러그인이 그 노트를 읽고,
           안에 나오는 인물과 개념, 이론을 뽑아 양방향 <code>[[링크]]</code>로 이어진 위키 페이지를 씁니다.
-          위키에는 자연어로 질문할 수 있고, 답에는 항상 근거가 된 노트로 가는 링크가 붙습니다.
+          위키에 질문을 넣으면 답마다 근거가 된 노트로 가는 링크가 붙습니다.
         </p>
         <p>
-          무료이고, 소스는 전부 GitHub에 있습니다. Obsidian이 지원하는 LLM 제공업체라면 어디든 붙고,
-          Ollama나 LM Studio로 돌리는 로컬 모델도 마찬가지입니다.
+          직접 발급받은 API 키로 돌아갑니다. Obsidian에 연결할 수 있는 제공자라면 어디든 되고,
+          Ollama나 LM Studio로 내 기기에서 돌리는 모델도 됩니다. Apache-2.0이고 소스는 GitHub에 전부 있으며,
+          어디에도 계정을 만들지 않습니다.
         </p>
       </section>
 
       <section>
-        <h2>배경에 있는 아이디어</h2>
+        <h2>카파시가 올린 워크플로</h2>
         <p>
           2026년 4월, Andrej Karpathy가
           <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank" rel="noopener noreferrer">gist</a>를
           공개했습니다. 개인용 LLM이 노트를 읽고, 그 위에 계속 자라는 위키를 써 나가는 워크플로입니다.
-          날것의 텍스트가 구조를 갖고 서로 연결된 지식으로 바뀝니다. 새 노트는 손대지 않아도
-          살아 있는 색인에 들어갑니다.
+          할 일마다 페이지 하나, 링크는 있어야 할 자리에, 색인은 손대지 않아도 최신.
         </p>
         <p>
-          Karpathy LLM Wiki는 그 워크플로를 처음부터 끝까지 맡습니다. 목표는 Karpathy와 같습니다.
-          읽은 것을 다시 잃지 않는 것. 논문도 글도, 문득 떠오른 생각도 나중에 꺼낼 수 있게 해 두는 것.
-          연결을 찾는 일은 AI가 하므로, 나중의 내가 <code>[[링크]]</code>를 적어 둘 필요가 없습니다.
+          이걸 습관으로 하면 오래 못 갑니다. 산수 때문입니다. 50개까지는 구조가 머릿속에 있습니다.
+          500개가 되면 없습니다. 그래서 새 노트를 옛 노트에 잇는 일을 그만두고, 보관함은 그냥 검색해 보는
+          폴더가 됩니다. 이 플러그인은 그 워크플로에서 산수를 빼낸 것입니다.
         </p>
       </section>
 
       <section>
         <h2>동작 방식</h2>
         <ol>
-          <li><strong>노트를 씁니다.</strong> 늘 하던 대로 Obsidian에서 씁니다. 원본 노트는 고치지 않습니다.</li>
-          <li><strong>수집(ingest).</strong> 수집 명령을 실행하면 플러그인이 고른 노트를 읽고, LLM에 인물·개념·이론을 뽑게 합니다. <code>sources/</code>에 소스 레코드가 생기고, frontmatter가 원본 파일을 가리킵니다.</li>
-          <li><strong>위키 생성.</strong> <code>entities/</code>와 <code>concepts/</code> 아래에 새 페이지가 생깁니다. 소스 레코드와 그 페이지 사이에 양방향 <code>[[링크]]</code>가 걸립니다.</li>
-          <li><strong>질문.</strong> 위키에 자연어로 물으면 됩니다. 답에는 근거가 된 노트로 가는 링크가 붙습니다.</li>
-          <li><strong>정리.</strong> 새 노트는 알아서 들어오고, 모순에는 표시가 붙고, 검토를 마친 페이지는 그대로 둡니다.</li>
+          <li><strong>노트를 씁니다.</strong> 늘 하던 대로 Obsidian에서 씁니다. 플러그인은 노트를 읽기만 하고 고치지 않습니다.</li>
+          <li><strong>읽어들이기.</strong> 노트를 고르고 명령을 실행합니다. 모델이 인물과 개념, 이론을 뽑고, <code>sources/</code>에 원본 파일을 가리키는 소스 레코드가 생깁니다.</li>
+          <li><strong>페이지.</strong> <code>entities/</code>와 <code>concepts/</code> 아래에 페이지가 생기고, 서로와 소스 레코드에 링크로 이어집니다.</li>
+          <li><strong>질문.</strong> 자연어로 물으면 됩니다. 답은 그 페이지들을 재료로 만들어지고, 페이지를 인용합니다.</li>
+          <li><strong>관리.</strong> 새 노트는 정해 둔 주기에 읽어들이고, 모순에는 표시가 붙고, 검토 완료로 표시한 페이지는 다시 쓰지 않습니다.</li>
         </ol>
         <p>
           전체 구조는
-          <a href="https://github.com/green-dalii/obsidian-llm-wiki/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a>에서 볼 수 있습니다.
+          <a href="https://github.com/green-dalii/obsidian-llm-wiki/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a>에 정리해 두었습니다.
         </p>
       </section>
 
       <section>
-        <h2>프로젝트 원칙</h2>
+        <h2>지키는 원칙</h2>
         <ul>
-          <li><strong>로컬 우선.</strong> 클라우드 제공업체를 직접 고르지 않는 한, 노트는 기기 밖으로 나가지 않습니다.</li>
-          <li><strong>제공업체를 가리지 않습니다.</strong> 주요 LLM 제공업체는 모두 되고, Ollama / LM Studio 로컬 모델과 OpenAI·Anthropic 호환 엔드포인트도 씁니다.</li>
-          <li><strong>서버 쪽은 없습니다.</strong> 텔레메트리도, 백엔드도, 계정도 없습니다.</li>
-          <li><strong>검토한 페이지는 덮어쓰지 않습니다.</strong> 검토 완료로 표시하면 AI가 그 페이지를 고치지 않습니다.</li>
-          <li><strong>기본이 공개입니다.</strong> Apache 2.0 라이선스(DCO 포함)로 공개되어 있고, 모든 줄이 GitHub에 있습니다.</li>
+          <li><strong>노트는 그 자리에 둡니다.</strong> 클라우드 제공자를 직접 고르지 않는 한 아무것도 기기 밖으로 나가지 않습니다. 고른 경우에도 내가 실행한 호출에만 나갑니다.</li>
+          <li><strong>제공자를 가리지 않습니다.</strong> 클라우드든 로컬이든 되고, OpenAI나 Anthropic 규격을 따르는 엔드포인트도 됩니다. 바꾸는 데는 드롭다운 하나면 충분합니다.</li>
+          <li><strong>계정도 백엔드도 없습니다.</strong> 로그인할 서버가 없고, 어디로도 보고하지 않습니다.</li>
+          <li><strong>검토한 페이지는 덮어쓰지 않습니다.</strong> 검토 완료로 표시하면 모델이 그 페이지를 다시 쓰지 않습니다. 덧붙이기는 합니다.</li>
+          <li><strong>Apache-2.0.</strong> 라이선스와 소스, 기여 기록이 전부 GitHub에 있습니다.</li>
         </ul>
       </section>
 
       <section>
         <h2>만든 사람들</h2>
-        <p><a href="https://github.com/green-dalii" target="_blank" rel="noopener noreferrer">Greener-Dalii</a>가 주요 저자이자 메인테이너입니다. 2026년 9월부터 <a href="https://github.com/DocTpoint" target="_blank" rel="noopener noreferrer">DocTpoint</a>가 공동 메인테이너를 맡고 있습니다.</p>
-        <p>아래는 코드와 수정, 분석을 보태 준 사람들입니다(GitHub 핸들 알파벳순). 무엇을 했는지는 <a href="https://github.com/green-dalii/obsidian-llm-wiki/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE</a>에 적혀 있습니다.</p>
+        <p><a href="https://github.com/green-dalii" target="_blank" rel="noopener noreferrer">Greener-Dalii</a>가 프로젝트 메인테이너이자 주요 저자이고, 2026년 9월부터 <a href="https://github.com/DocTpoint" target="_blank" rel="noopener noreferrer">DocTpoint</a>가 공동 메인테이너를 맡고 있습니다.</p>
+        <p>아래는 코드나 수정, 분석을 보탠 사람들입니다(GitHub 핸들 알파벳순). 누가 무엇을 했는지는 <a href="https://github.com/green-dalii/obsidian-llm-wiki/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE</a> 파일에 적혀 있습니다.</p>
         <ul>
           <li><a href="https://github.com/abhinav-neander" target="_blank" rel="noopener noreferrer">abhinav-neander</a></li>
           <li><a href="https://github.com/CCRRAY-DESIGN" target="_blank" rel="noopener noreferrer">CCRRAY-DESIGN</a></li>
@@ -115,7 +115,7 @@ const keywords = 'Karpathy LLM Wiki, Obsidian 플러그인, LLM Wiki 컨셉, And
       <section>
         <h2>라이선스</h2>
         <p>
-          Apache 2.0 라이선스와 Developer Certificate of Origin(DCO)으로 공개했습니다.
+          Apache 2.0이고, 기여에는 Developer Certificate of Origin(DCO)이 붙습니다.
           자세한 내용은 GitHub의
           <a href="https://github.com/green-dalii/obsidian-llm-wiki/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>
           와
@@ -129,9 +129,9 @@ const keywords = 'Karpathy LLM Wiki, Obsidian 플러그인, LLM Wiki 컨셉, And
         <ul class="text-sm space-y-2">
           <li><a href="https://community.obsidian.md/plugins/karpathywiki" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">Obsidian에 설치하기</a></li>
           <li><a href="https://github.com/green-dalii/obsidian-llm-wiki" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">GitHub 소스 코드</a></li>
-          <li><a href="https://github.com/green-dalii/obsidian-llm-wiki/issues" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">버그 리포트하기</a></li>
-          <li><a href="https://github.com/green-dalii/obsidian-llm-wiki/discussions" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">Discussion에 참여하기</a></li>
-          <li><a href="/ko/blog/" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">블로그 읽기</a></li>
+          <li><a href="https://github.com/green-dalii/obsidian-llm-wiki/issues" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">버그 신고</a></li>
+          <li><a href="https://github.com/green-dalii/obsidian-llm-wiki/discussions" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">토론에 참여하기</a></li>
+          <li><a href="/blog/" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">블로그 읽기</a></li>
         </ul>
       </section>
     </div>

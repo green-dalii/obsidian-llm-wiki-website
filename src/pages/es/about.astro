@@ -2,8 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const title = 'Acerca de — Karpathy LLM Wiki';
-const description = 'Karpathy LLM Wiki es un plugin de Obsidian que implementa el concepto de LLM Wiki de Andrej Karpathy. Conoce cómo funciona, quién lo construyó y cómo participar.';
-const keywords = 'Karpathy LLM Wiki, plugin de Obsidian, concepto LLM Wiki, Andrej Karpathy, base de conocimiento de código abierto, wiki de IA, Greener-Dalii';
+const description = 'Karpathy LLM Wiki es un plugin de Obsidian que lleva a la práctica la idea de LLM Wiki de Andrej Karpathy. Descubre cómo funciona, quién lo construyó y cómo participar.';
+const keywords = 'Karpathy LLM Wiki, plugin de Obsidian, LLM Wiki, Andrej Karpathy, base de conocimiento de código abierto, wiki con IA, Greener-Dalii';
 ---
 
 <BaseLayout
@@ -23,7 +23,7 @@ const keywords = 'Karpathy LLM Wiki, plugin de Obsidian, concepto LLM Wiki, Andr
         </h1>
         <p class="text-obsidian-muted text-base leading-relaxed">
           Un plugin de Obsidian de código abierto que convierte tus notas en una wiki.
-          Sigue el concepto de LLM Wiki de Andrej Karpathy.
+          Recoge la idea de LLM Wiki de Andrej Karpathy.
         </p>
       </header>
 
@@ -34,14 +34,14 @@ const keywords = 'Karpathy LLM Wiki, plugin de Obsidian, concepto LLM Wiki, Andr
           <a href="https://obsidian.md" target="_blank" rel="noopener noreferrer">Obsidian</a>
           que sigue
           <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank" rel="noopener noreferrer">el concepto de LLM Wiki de Andrej Karpathy</a>.
-          Escribes notas en tu vault como siempre. El plugin las lee, saca las personas, los conceptos
-          y las teorías que hay dentro, y escribe páginas conectadas entre sí con
+          Escribes notas en tu vault como siempre. El plugin las lee, reconoce a las personas que salen,
+          los conceptos y las teorías, y escribe páginas enlazadas entre sí con
           <code>[[enlaces]]</code> bidireccionales. También puedes preguntarle a la wiki con tus propias
           palabras: cada respuesta enlaza a la nota de la que salió.
         </p>
         <p>
-          El plugin es gratis y de código abierto. Acepta cualquier proveedor de LLM que funcione con
-          Obsidian, también los modelos locales de Ollama o LM Studio, que no salen de tu máquina.
+          El plugin es gratis y el código está abierto. Funciona con cualquier proveedor de LLM que uses
+          en Obsidian, y también en local con Ollama o LM Studio: ahí nada sale de tu máquina.
         </p>
       </section>
 
@@ -50,14 +50,14 @@ const keywords = 'Karpathy LLM Wiki, plugin de Obsidian, concepto LLM Wiki, Andr
         <p>
           En abril de 2026, Andrej Karpathy publicó
           <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank" rel="noopener noreferrer">un gist</a>
-          con la idea: un LLM personal lee tus notas y va escribiendo encima de ellas una wiki que
-          no deja de crecer. Texto suelto se convierte en conocimiento estructurado y enlazado, y cada
-          nota nueva entra en un índice vivo sin trabajo manual.
+          con la idea: un LLM personal lee tus notas y, encima de ellas, va escribiendo una wiki que no
+          deja de crecer. Lo que escribes suelto acaba en conocimiento enlazado, y cada nota nueva entra
+          en el índice sin que hagas nada.
         </p>
         <p>
-          Karpathy LLM Wiki lleva ese flujo de trabajo de principio a fin. El objetivo es el mismo:
-          dejar de perder lo que lees. Que cada artículo y cada idea se puedan recuperar, y que las
-          conexiones aparezcan solas en vez de depender de que tu yo futuro se acuerde de escribir
+          Karpathy LLM Wiki lleva ese flujo de trabajo de principio a fin, con el mismo objetivo: dejar
+          de perder lo que lees. Que cada artículo y cada idea se puedan recuperar, y que las conexiones
+          aparezcan solas en vez de depender de que tu yo de dentro de un año se acuerde de escribir
           <code>[[enlaces]]</code>.
         </p>
       </section>
@@ -67,7 +67,7 @@ const keywords = 'Karpathy LLM Wiki, plugin de Obsidian, concepto LLM Wiki, Andr
         <ol>
           <li><strong>Escribe tus notas.</strong> Sigue escribiendo en Obsidian como hasta ahora. El plugin no toca tus notas originales.</li>
           <li><strong>Ingesta.</strong> Lanzas un comando de ingesta. El plugin lee las notas que hayas elegido y le pide a tu modelo que saque entidades, conceptos y teorías. Deja un registro source en <code>sources/</code>, con frontmatter que apunta al archivo original.</li>
-          <li><strong>Generación de la wiki.</strong> Con eso escribe páginas nuevas en <code>entities/</code> y <code>concepts/</code>, y las une a los registros source con <code>[[enlaces]]</code> bidireccionales.</li>
+          <li><strong>Generación de la wiki.</strong> Con ese material escribe páginas nuevas en <code>entities/</code> y <code>concepts/</code>, y las enlaza con los registros source mediante <code>[[enlaces]]</code> bidireccionales.</li>
           <li><strong>Consulta.</strong> Preguntas con tus palabras. La respuesta enlaza a las notas que la sostienen.</li>
           <li><strong>Mantenimiento.</strong> Las notas nuevas entran solas cuando toca. Las contradicciones se marcan y las páginas que ya revisaste se quedan como están.</li>
         </ol>
@@ -81,17 +81,17 @@ const keywords = 'Karpathy LLM Wiki, plugin de Obsidian, concepto LLM Wiki, Andr
         <h2>Principios del proyecto</h2>
         <ul>
           <li><strong>Local primero.</strong> Tus notas no salen de tu máquina salvo que elijas tú un proveedor en la nube.</li>
-          <li><strong>Agnóstico al proveedor.</strong> Sirve cualquier proveedor de LLM importante, los modelos locales de Ollama o LM Studio y cualquier endpoint compatible con OpenAI o Anthropic.</li>
-          <li><strong>Sin telemetría, sin backend, sin cuenta.</strong> No hay ningún servidor detrás.</li>
+          <li><strong>Cualquier proveedor.</strong> Funciona con los proveedores de LLM de siempre, con Ollama o LM Studio en local y con cualquier endpoint compatible con OpenAI o Anthropic.</li>
+          <li><strong>Sin telemetría ni cuentas.</strong> No hay ningún servidor detrás.</li>
           <li><strong>Lo revisado se queda.</strong> Cuando marcas una página como revisada, la IA deja de reescribirla.</li>
-          <li><strong>Abierto por defecto.</strong> El código está bajo Apache 2.0, con DCO, y cada línea está en GitHub.</li>
+          <li><strong>Todo a la vista.</strong> El código está bajo Apache-2.0, con DCO, y cada línea está en GitHub.</li>
         </ul>
       </section>
 
       <section>
         <h2>Quién lo construyó</h2>
         <p><a href="https://github.com/green-dalii" target="_blank" rel="noopener noreferrer">Greener-Dalii</a> es el mantenedor y el autor principal. <a href="https://github.com/DocTpoint" target="_blank" rel="noopener noreferrer">DocTpoint</a> es co-mantenedor desde septiembre de 2026.</p>
-        <p>Estas personas han aportado código, arreglos o análisis. Van por orden alfabético de usuario de GitHub. El archivo <a href="https://github.com/green-dalii/obsidian-llm-wiki/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE</a> dice qué hizo cada una.</p>
+        <p>Estas personas han aportado código, arreglos o análisis. Están por orden alfabético de usuario de GitHub. El archivo <a href="https://github.com/green-dalii/obsidian-llm-wiki/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE</a> dice qué hizo cada una.</p>
         <ul>
           <li><a href="https://github.com/abhinav-neander" target="_blank" rel="noopener noreferrer">abhinav-neander</a></li>
           <li><a href="https://github.com/CCRRAY-DESIGN" target="_blank" rel="noopener noreferrer">CCRRAY-DESIGN</a></li>
@@ -117,7 +117,7 @@ const keywords = 'Karpathy LLM Wiki, plugin de Obsidian, concepto LLM Wiki, Andr
       <section>
         <h2>Licencia</h2>
         <p>
-          Apache 2.0, con el Certificado de Origen del Desarrollador (DCO).
+          Apache-2.0, con el Certificado de Origen del Desarrollador (DCO).
           Los detalles están en
           <a href="https://github.com/green-dalii/obsidian-llm-wiki/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>
           y
@@ -131,9 +131,9 @@ const keywords = 'Karpathy LLM Wiki, plugin de Obsidian, concepto LLM Wiki, Andr
         <ul class="text-sm space-y-2">
           <li><a href="https://community.obsidian.md/plugins/karpathywiki" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">Instalar en Obsidian</a></li>
           <li><a href="https://github.com/green-dalii/obsidian-llm-wiki" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">Código fuente en GitHub</a></li>
-          <li><a href="https://github.com/green-dalii/obsidian-llm-wiki/issues" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">Reportar un bug</a></li>
-          <li><a href="https://github.com/green-dalii/obsidian-llm-wiki/discussions" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">Unirse a una discusión</a></li>
-          <li><a href="/es/blog/" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">Leer el blog</a></li>
+          <li><a href="https://github.com/green-dalii/obsidian-llm-wiki/issues" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">Informar de un error</a></li>
+          <li><a href="https://github.com/green-dalii/obsidian-llm-wiki/discussions" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">Participar en una discusión</a></li>
+          <li><a href="/blog/" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">Leer el blog</a></li>
         </ul>
       </section>
     </div>

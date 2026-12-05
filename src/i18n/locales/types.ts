@@ -50,6 +50,13 @@ export interface Translations {
     linked: string;
     ask: string;
     answer: string;
+    // Chrome around the interactive demo — the chat window title, the label on
+    // the reader's own message, and the graph footer. Optional so a locale can
+    // lag behind EN without breaking the build; the component falls back.
+    // `graphStatsTemplate` must contain {pages} and {links}.
+    queryWindowTitle?: string;
+    youLabel?: string;
+    graphStatsTemplate?: string;
   };
   comparison: {
     label: string;

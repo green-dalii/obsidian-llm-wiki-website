@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const title = '關於 — Karpathy LLM Wiki';
-const description = '把筆記寫成 Wiki 的 Obsidian 外掛，Karpathy LLM Wiki。這裡說明它怎麼運作、是誰做的，以及你可以怎麼參與。';
+const description = '誰在做 Karpathy LLM Wiki、它為什麼存在、它守哪幾條規矩。一個把筆記寫成 wiki 的 Obsidian 外掛，Apache-2.0。';
 const keywords = 'Karpathy LLM Wiki, Obsidian 外掛, LLM Wiki 概念, Andrej Karpathy, 開源知識庫, AI Wiki, Greener-Dalii';
 ---
 
@@ -22,51 +22,51 @@ const keywords = 'Karpathy LLM Wiki, Obsidian 外掛, LLM Wiki 概念, Andrej Ka
           Karpathy LLM Wiki
         </h1>
         <p class="text-obsidian-muted text-base leading-relaxed">
-          一款開源的 Obsidian 外掛。它讀你的筆記，把該有的頁面寫出來，你原本寫的東西不動。
-          Andrej Karpathy 的 LLM Wiki 概念，在這裡可以用本機模型跑起來。
+          一個 Obsidian 外掛，把你讀過的東西整理成一部 wiki。它讀你的筆記，把該有的頁面寫出來；
+          你提問，答案會附上出處。
         </p>
       </header>
 
       <section>
-        <h2>什麼是 Karpathy LLM Wiki？</h2>
+        <h2>它是什麼</h2>
         <p>
           Karpathy LLM Wiki 是
           <a href="https://obsidian.md" target="_blank" rel="noopener noreferrer">Obsidian</a>
           的社群外掛，實作了
           <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank" rel="noopener noreferrer">Andrej Karpathy 的 LLM Wiki 概念</a>。
-          用法和平常一樣：在 vault 裡寫筆記。外掛讀這些筆記，把裡面出現的人物、概念與理論挑出來，
-          寫成用雙向 <code>[[連結]]</code> 串起來的 Wiki 頁面。你也可以用自然語言問 Wiki 問題，
-          每個回答都會連回它依據的那則筆記。
+          筆記照原來的地方放、照原來的樣子寫。外掛把筆記讀一遍，挑出裡面出現的人物、專案和想法，
+          在 <code>wiki/</code> 底下一個東西寫一頁，頁和頁之間用 <code>[[連結]]</code> 連起來，
+          每一句都對得回它出自哪一則筆記。接著你提問，答案會註明用的是哪幾頁。
         </p>
         <p>
-          免費，程式碼全部在 GitHub 上。Obsidian 支援的 LLM 服務商都能接，
-          包含用 Ollama 或 LM Studio 跑的本機模型。
+          它跑在你自己的 API 金鑰上，服務商隨你選，包含用 Ollama 或 LM Studio 跑在本機的模型。
+          Apache-2.0，原始碼在 GitHub，不用註冊任何帳號。
         </p>
       </section>
 
       <section>
-        <h2>它的核心理念</h2>
+        <h2>背後的想法</h2>
         <p>
-          2026 年 4 月，Andrej Karpathy 發布了一則
-          <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank" rel="noopener noreferrer">gist</a>。
-          裡面寫的是一套流程：讓個人的 LLM 讀你的筆記，在筆記之上一直寫出一部會長大的 Wiki。
-          原本散著的文字，變成有結構、彼此相連的知識。新的筆記不用你動手，就會進到這份活的索引裡。
+          2026 年 4 月 4 日，Andrej Karpathy 發布了一則
+          <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank" rel="noopener noreferrer">gist</a>，
+          寫的是一套流程：讓個人的 LLM 讀你的筆記，在筆記之上一直寫出一部 wiki。
+          一個東西一頁，該連的地方連起來，索引自己保持最新。
         </p>
         <p>
-          Karpathy LLM Wiki 把這套流程整段做了出來。目標和 Karpathy 一樣：讀過的東西不要再弄丟。
-          論文、文章、忽然想到的一句話，之後都還拿得回來。連結由 AI 去找，
-          不必指望未來的你還記得寫 <code>[[連結]]</code>。
+          這套做法沒辦法靠習慣維持，因為它是道算術題。五十則筆記，結構還裝在腦子裡；到五百則就沒了，
+          於是你不再把新筆記連回舊的，vault 就變成一個只能搜尋的資料夾。
+          這個外掛，就是把這道算術題拿掉之後的樣子。
         </p>
       </section>
 
       <section>
-        <h2>運作方式</h2>
+        <h2>它怎麼運作</h2>
         <ol>
-          <li><strong>寫筆記。</strong> 照平常的方式在 Obsidian 寫。你原本的筆記不會被改。</li>
-          <li><strong>擷取。</strong> 執行擷取指令，外掛會讀你選的筆記，請 LLM 挑出人物、概念與理論。接著在 <code>sources/</code> 下建一筆來源記錄，frontmatter 指回你原本的檔案。</li>
-          <li><strong>產生 Wiki。</strong> 在 <code>entities/</code> 與 <code>concepts/</code> 下長出新頁面，和來源記錄之間拉出雙向 <code>[[連結]]</code>。</li>
-          <li><strong>提問。</strong> 用自然語言問 Wiki。每個回答都會連回支撐它的筆記。</li>
-          <li><strong>維護。</strong> 新筆記自動進來，矛盾會被標出來，已審閱的頁面保持原樣。</li>
+          <li><strong>你寫。</strong> 照平常的方式在 Obsidian 寫。外掛只讀，不改你的筆記。</li>
+          <li><strong>攝入。</strong> 挑一則筆記，執行指令。模型把讀到的人物、專案和想法抽出來，在 <code>sources/</code> 底下留一頁來源，指回你原本的檔案。</li>
+          <li><strong>成頁。</strong> 實體和概念各自在 <code>entities/</code> 和 <code>concepts/</code> 底下有自己的頁面，彼此相連，也連回來源。</li>
+          <li><strong>提問。</strong> 用平常的話問。答案是用這些頁面拼出來的，也標了出處。</li>
+          <li><strong>維護。</strong> 新筆記照排程攝入，矛盾會標出來，標成已審閱的頁面不會被改寫。</li>
         </ol>
         <p>
           完整的架構說明在
@@ -77,18 +77,18 @@ const keywords = 'Karpathy LLM Wiki, Obsidian 外掛, LLM Wiki 概念, Andrej Ka
       <section>
         <h2>專案原則</h2>
         <ul>
-          <li><strong>本機優先。</strong> 除非你自己選了雲端服務商，否則筆記不會離開這台機器。</li>
-          <li><strong>不綁服務商。</strong> 主要的 LLM 服務商都支援，也可以用 Ollama / LM Studio 的本機模型，或任何相容 OpenAI、Anthropic 的端點。</li>
-          <li><strong>沒有伺服器。</strong> 沒有遙測，沒有後端，也沒有帳號。</li>
-          <li><strong>審閱過的頁面，AI 不覆寫。</strong> 標成已審閱之後，AI 不會再改它。</li>
-          <li><strong>預設公開。</strong> 以 Apache 2.0（含 DCO）釋出，每一行程式碼都在 GitHub 上。</li>
+          <li><strong>筆記留在原地。</strong> 除非你自己選了雲端服務商，否則什麼都不出這台機器；就算選了，也只有你按下去的那一次會送出去。</li>
+          <li><strong>任何服務商。</strong> 雲端或本機都行，也接任何相容 OpenAI 或 Anthropic 的端點。換一個只是下拉選單的事。</li>
+          <li><strong>沒有帳號，沒有後端。</strong> 沒有伺服器要登入，也不會回報任何東西。</li>
+          <li><strong>定稿就是定稿。</strong> 標成已審閱，模型就不再改寫這一頁；它可以繼續加。</li>
+          <li><strong>Apache-2.0。</strong> 授權、原始碼和貢獻者紀錄，都在 GitHub 上。</li>
         </ul>
       </section>
 
       <section>
-        <h2>參與開發的人</h2>
-        <p><a href="https://github.com/green-dalii" target="_blank" rel="noopener noreferrer">Greener-Dalii</a> 是主要作者，也是維護者。<a href="https://github.com/DocTpoint" target="_blank" rel="noopener noreferrer">DocTpoint</a> 自 2026 年 9 月起加入共同維護。</p>
-        <p>下面是送過程式碼、修正或分析的人，依 GitHub 使用者名稱排序。各自做了什麼，記在 <a href="https://github.com/green-dalii/obsidian-llm-wiki/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE</a> 裡。</p>
+        <h2>誰在做這件事</h2>
+        <p><a href="https://github.com/green-dalii" target="_blank" rel="noopener noreferrer">Greener-Dalii</a> 是專案維護者，也是主要作者。<a href="https://github.com/DocTpoint" target="_blank" rel="noopener noreferrer">DocTpoint</a> 自 2026 年 9 月起擔任共同維護者。</p>
+        <p>下列貢獻者送過程式碼、修正或分析，依 GitHub 使用者名稱排序。每個人的具體貢獻記在 <a href="https://github.com/green-dalii/obsidian-llm-wiki/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE</a> 裡。</p>
         <ul>
           <li><a href="https://github.com/abhinav-neander" target="_blank" rel="noopener noreferrer">abhinav-neander</a></li>
           <li><a href="https://github.com/CCRRAY-DESIGN" target="_blank" rel="noopener noreferrer">CCRRAY-DESIGN</a></li>
@@ -114,7 +114,7 @@ const keywords = 'Karpathy LLM Wiki, Obsidian 外掛, LLM Wiki 概念, Andrej Ka
       <section>
         <h2>授權</h2>
         <p>
-          以 Apache 2.0 釋出，並採用 Developer Certificate of Origin（DCO，開發者原創聲明）。
+          以 Apache 2.0 釋出，貢獻需附 Developer Certificate of Origin（DCO，開發者原創聲明）。
           細節看 GitHub 上的
           <a href="https://github.com/green-dalii/obsidian-llm-wiki/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>
           與
@@ -126,11 +126,11 @@ const keywords = 'Karpathy LLM Wiki, Obsidian 外掛, LLM Wiki 概念, Andrej Ka
       <section class="not-prose mt-12 pt-8 border-t border-obsidian-border/50">
         <h3 class="text-base font-semibold text-obsidian-heading mb-3">實用連結</h3>
         <ul class="text-sm space-y-2">
-          <li><a href="https://community.obsidian.md/plugins/karpathywiki" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">在 Obsidian 安裝此外掛</a></li>
+          <li><a href="https://community.obsidian.md/plugins/karpathywiki" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">在 Obsidian 安裝這個外掛</a></li>
           <li><a href="https://github.com/green-dalii/obsidian-llm-wiki" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">GitHub 原始碼</a></li>
-          <li><a href="https://github.com/green-dalii/obsidian-llm-wiki/issues" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">回報 Bug</a></li>
+          <li><a href="https://github.com/green-dalii/obsidian-llm-wiki/issues" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">回報問題</a></li>
           <li><a href="https://github.com/green-dalii/obsidian-llm-wiki/discussions" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">參與討論</a></li>
-          <li><a href="/zh-tw/blog/" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">閱讀部落格</a></li>
+          <li><a href="/zh/blog/" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">閱讀部落格</a></li>
         </ul>
       </section>
     </div>

@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const title = '关于 — Karpathy LLM Wiki';
-const description = '谁在做 Karpathy LLM Wiki，它为什么存在，以及它不做哪些事。一个把笔记整理成 wiki 的 Obsidian 插件，Apache-2.0。';
+const description = '谁在做 Karpathy LLM Wiki，它为什么存在，它守哪几条规矩。一个把笔记写成 wiki 的 Obsidian 插件，Apache-2.0。';
 const keywords = 'Karpathy LLM Wiki, Obsidian 插件, LLM Wiki 理念, Andrej Karpathy, 开源知识库, AI Wiki, Greener-Dalii';
 ---
 
@@ -22,8 +22,8 @@ const keywords = 'Karpathy LLM Wiki, Obsidian 插件, LLM Wiki 理念, Andrej Ka
           Karpathy LLM Wiki
         </h1>
         <p class="text-obsidian-muted text-base leading-relaxed">
-          一个 Obsidian 插件，替你守住读过的东西。它读你的笔记，写出笔记里本来就有的页面，
-          回答问题时把出处一起给你。
+          一个 Obsidian 插件。你照常记笔记，它把笔记里本来就有的页面写出来，
+          回答问题时会告诉你，依据是哪一句。
         </p>
       </header>
 
@@ -34,7 +34,7 @@ const keywords = 'Karpathy LLM Wiki, Obsidian 插件, LLM Wiki 理念, Andrej Ka
           <a href="https://obsidian.md" target="_blank" rel="noopener noreferrer">Obsidian</a>
           社区插件。笔记还放在你原本放的地方，照常写。插件把它们读一遍，挑出里面的人、项目和想法，
           在 <code>wiki/</code> 下给每个东西写一页，页与页之间用 <code>[[链接]]</code> 连起来，
-          每句话都能指回它来自哪条笔记。然后你提问，答案会注明用的是哪几页。
+          每句话都对得回它出自哪条笔记。然后你提问，答案会注明用的是哪几页。
         </p>
         <p>
           它跑在你自己的 API 密钥上，服务商随你选，包括用 Ollama 或 LM Studio 跑在本机的模型。
@@ -51,9 +51,8 @@ const keywords = 'Karpathy LLM Wiki, Obsidian 插件, LLM Wiki 理念, Andrej Ka
           该连的地方连上，索引自己保持最新。
         </p>
         <p>
-          它没法当成习惯来做，原因是算术。五十条笔记，结构还在脑子里；到五百条就不在了，
-          于是你不再把新笔记连到旧笔记上，vault 变成一个只会用来搜的文件夹。
-          这个插件就是把那个算术拿掉之后的样子。
+          它没法当成习惯来做，因为这是道算术题。五十条笔记，结构还在脑子里；到五百条就没了，
+          于是你不再把新笔记连回旧的，vault 只剩一个搜索框。这个插件，就是把这道算术题拿掉之后的样子。
         </p>
       </section>
 
@@ -61,10 +60,10 @@ const keywords = 'Karpathy LLM Wiki, Obsidian 插件, LLM Wiki 理念, Andrej Ka
         <h2>它怎么工作</h2>
         <ol>
           <li><strong>你写。</strong> 在 Obsidian 里照常写。插件只读，不改你的笔记。</li>
-          <li><strong>摄入。</strong> 选中一条笔记，跑命令。模型把它认出的人、项目和想法提出来，在 <code>sources/</code> 下留一页来源，指回你的原文件。</li>
+          <li><strong>摄入。</strong> 选中一条笔记，跑命令。模型把它读出的人、项目和想法抽出来，在 <code>sources/</code> 下留一页来源，对回你的原文件。</li>
           <li><strong>成页。</strong> 实体和概念各在 <code>entities/</code>、<code>concepts/</code> 下有自己的页面，彼此相连，也连回来源。</li>
           <li><strong>提问。</strong> 用平常话问。答案是用这些页面拼出来的，并且标了出处。</li>
-          <li><strong>维护。</strong> 新笔记按计划摄入，矛盾被标出来，标成已审阅的页面不会被重写。</li>
+          <li><strong>维护。</strong> 新笔记按计划摄入，矛盾自动标出来，标成已审阅的页面不会被改写。</li>
         </ol>
         <p>
           完整架构可参见
@@ -112,7 +111,7 @@ const keywords = 'Karpathy LLM Wiki, Obsidian 插件, LLM Wiki 理念, Andrej Ka
       <section>
         <h2>许可证</h2>
         <p>
-          采用 Apache 2.0 许可 + 开发者原创证明（DCO）。
+          采用 Apache 2.0 许可，提交需附开发者原创声明（DCO）。
           详见 GitHub 上的
           <a href="https://github.com/green-dalii/obsidian-llm-wiki/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>
           与
@@ -124,9 +123,9 @@ const keywords = 'Karpathy LLM Wiki, Obsidian 插件, LLM Wiki 理念, Andrej Ka
       <section class="not-prose mt-12 pt-8 border-t border-obsidian-border/50">
         <h3 class="text-base font-semibold text-obsidian-heading mb-3">相关链接</h3>
         <ul class="text-sm space-y-2">
-          <li><a href="https://community.obsidian.md/plugins/karpathywiki" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">在 Obsidian 安装插件</a></li>
+          <li><a href="https://community.obsidian.md/plugins/karpathywiki" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">在 Obsidian 里安装插件</a></li>
           <li><a href="https://github.com/green-dalii/obsidian-llm-wiki" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">GitHub 源码</a></li>
-          <li><a href="https://github.com/green-dalii/obsidian-llm-wiki/issues" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">报告 Bug</a></li>
+          <li><a href="https://github.com/green-dalii/obsidian-llm-wiki/issues" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">报告问题</a></li>
           <li><a href="https://github.com/green-dalii/obsidian-llm-wiki/discussions" target="_blank" rel="noopener noreferrer" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">参与讨论</a></li>
           <li><a href="/zh/blog/" class="text-obsidian-purple-light hover:text-obsidian-purple transition-colors">阅读博客</a></li>
         </ul>

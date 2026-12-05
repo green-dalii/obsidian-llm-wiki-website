@@ -7,7 +7,7 @@ export const zh: ScenariosTranslation = {
       label: '日常生活',
       icon: 'heart',
       filename: '养生笔记.md',
-      sourceNoteContext: '一月的健康文章，扫过一遍就再没打开。睡眠阶段、睡眠负债，以及到底哪些习惯有用。',
+      sourceNoteContext: '一月的健康文章，扫过一遍就再没打开。九种体质、哪些说法有数据撑腰，还有它跟熬夜的关系。',
       sourceNote: `# 中医体质学说与现代健康管理
 
 体质是你身体的"操作系统"——理解自己的体质类型，是健康管理的第一步。
@@ -62,7 +62,7 @@ export const zh: ScenariosTranslation = {
       label: '深度阅读',
       icon: 'book-open',
       filename: '思考快与慢.md',
-      sourceNoteContext: '《思考，快与慢》的读书笔记，写了一个星期。留下的都是改变了你判断方式的那几页。',
+      sourceNoteContext: '《思考，快与慢》的读书笔记，写了整整一个星期。留下的，都是改掉你判断方式的那几页。',
       sourceNote: `# 《思考，快与慢》阅读笔记
 
 卡尼曼用"系统1/系统2"的框架，解释了我们为什么明明不傻，却总是做出错误的判断。
@@ -178,7 +178,7 @@ export const zh: ScenariosTranslation = {
       ],
       generatedPages: [
         { title: '刘海龙', path: 'wiki/entities/liu-hailong.md', tags: ['学者', '传播学'], summary: '中国人民大学新闻学院教授，研究媒介环境学与传播理论。提出信息环境如同气候，人类需要学会适应新的媒介形态，而非简单地拒绝媒介来逃避问题。' },
-        { title: '梁文锋', path: 'wiki/entities/liang-wenfeng.md', tags: ['创业者', 'AI'], summary: 'DeepSeek创始人。核心理念：中国真正缺乏的不是资金，而是信心和组织高水平人才进行有效创新的能力。主张"尽可能少干预，让每个人有自由发挥的空间和试错机会"。' },
+        { title: '梁文锋', path: 'wiki/entities/liang-wenfeng.md', tags: ['创业者', 'AI'], summary: 'DeepSeek 创始人。核心理念：中国真正缺乏的不是资金，而是信心和组织高水平人才进行有效创新的能力。主张"尽可能少干预，让每个人有自由发挥的空间和试错机会"。' },
         { title: '信息环境与独立思考', path: 'wiki/concepts/information-environment.md', tags: ['媒介', '认知'], summary: '信息环境如同气候，人类需要学会适应新的媒介形态。真正的风险不是信息偏食，而是失去时间感、历史感和因果判断能力。独立思考的关键是保持注意力的开放性。' },
         { title: '方法论迭代', path: 'wiki/concepts/methodology-evolution.md', tags: ['创新', '产品'], summary: '每一代技术都有上一代的方法论陷阱。推荐系统的逻辑不适用于大模型产品。创新需要识别上一代策略的边界，并建立符合新技术本质的新方法论。' },
       ],
@@ -197,7 +197,7 @@ export const zh: ScenariosTranslation = {
       label: '内容创作',
       icon: 'mic',
       filename: '播客节目策划.md',
-      sourceNoteContext: '一期播客的准备稿。嘉宾是谁，哪三个问题不能忘，这一期想走成什么形状。',
+      sourceNoteContext: '一期播客的准备稿。嘉宾是谁，哪几个问题不能忘，这一期想走成什么形状。',
       sourceNote: `# 「纸上谈兵」第 24 期节目策划
 
 嘉宾：梁文锋（DeepSeek 创始人）
@@ -227,13 +227,13 @@ export const zh: ScenariosTranslation = {
         { name: '梁文锋', type: 'entity', lineIdx: 0 },
         { name: 'DeepSeek', type: 'entity', lineIdx: 0 },
         { name: '幻方量化', type: 'entity', lineIdx: 0 },
-        { name: 'MLA架构', type: 'concept', lineIdx: 0 },
+        { name: 'MLA 架构', type: 'concept', lineIdx: 0 },
         { name: '硬核创新', type: 'concept', lineIdx: 0 },
       ],
       generatedPages: [
-        { title: '梁文锋', path: 'wiki/entities/liang-wenfeng.md', tags: ['创业者', 'AI'], summary: 'DeepSeek和幻方量化创始人。核心理念：中国真正缺乏的不是资金，而是信心和组织高水平人才进行有效创新的能力。主张"尽可能少干预，让每个人有自由发挥的空间和试错机会"。' },
-        { title: 'DeepSeek', path: 'wiki/entities/deepseek.md', tags: ['AI', '大模型'], summary: '中国AI公司，以DeepSeek-V2的MLA架构创新引发全球关注。代表了中国在大模型基础架构层面的原创性突破，证明硬核创新不需要大厂资源也能实现。' },
-        { title: 'MLA架构', path: 'wiki/concepts/mla-architecture.md', tags: ['AI', '架构'], summary: 'Multi-head Latent Attention，DeepSeek-V2的核心创新。通过低秩压缩键值缓存，将推理时的KV缓存减少数倍，同时保持模型性能，显著降低推理成本。' },
+        { title: '梁文锋', path: 'wiki/entities/liang-wenfeng.md', tags: ['创业者', 'AI'], summary: 'DeepSeek 和幻方量化创始人。核心理念：中国真正缺乏的不是资金，而是信心和组织高水平人才进行有效创新的能力。主张"尽可能少干预，让每个人有自由发挥的空间和试错机会"。' },
+        { title: 'DeepSeek', path: 'wiki/entities/deepseek.md', tags: ['AI', '大模型'], summary: '中国 AI 公司，以 DeepSeek-V2的 MLA 架构创新引发全球关注。代表了中国在大模型基础架构层面的原创性突破，证明硬核创新不需要大厂资源也能实现。' },
+        { title: 'MLA 架构', path: 'wiki/concepts/mla-architecture.md', tags: ['AI', '架构'], summary: 'Multi-head Latent Attention，DeepSeek-V2的核心创新。通过低秩压缩键值缓存，将推理时的 KV 缓存减少数倍，同时保持模型性能，显著降低推理成本。' },
         { title: '硬核创新', path: 'wiki/concepts/hardcore-innovation.md', tags: ['创新', '文化'], summary: '梁文锋提出的创新理念：真正的创新来自对技术本质的深度理解，而非应用层的快速迭代。关键要素：敢于挑战主流共识、给予人才充分的试错空间、将组织目标与技术突破深度绑定。' },
       ],
       links: [
@@ -242,7 +242,7 @@ export const zh: ScenariosTranslation = {
       ],
       chatQuestion: '梁文锋说的"更好的应用不会导向更好的模型"是什么意思？',
       chatAnswerLead: { text: '梁文锋指出，[[大模型]]和[[推荐系统]]遵循完全不同的增长逻辑。推荐系统的逻辑是"用户越多→反馈越多→引擎越聪明"，但大模型的真实关系是"更好的模型可以导向更好的应用，但更好的应用和更多用户并不会导向更好的模型"。模型能力的提升来自算法、数据和算力的突破，而非用户反馈的循环。' },
-      chatAnswerDetail: '这一判断直接挑战了中国互联网"流量至上"的默认假设。它意味着做大模型不能像做App那样追求DAU增长，而需要长期、高额、低反馈的基础研发投入。DeepSeek选择了一条与多数大厂不同的路。',
+      chatAnswerDetail: '这一判断直接挑战了中国互联网"流量至上"的默认假设。它意味着做大模型不能像做 App 那样追求 DAU 增长，而需要长期、高额、低反馈的基础研发投入。DeepSeek 选择了一条与多数大厂不同的路。',
       chatSource: '播客节目策划.md',
     },
 
@@ -250,7 +250,7 @@ export const zh: ScenariosTranslation = {
       id: 'academic',
       label: '学术研究',
       icon: 'microscope',
-      filename: 'Transformer论文笔记.md',
+      filename: 'Transformer 论文笔记.md',
       sourceNoteContext: '为论文小组写的《Attention Is All You Need》笔记，读了两遍才懂的地方都标了出来。',
       sourceNote: `# Transformer 论文核心要点
 
@@ -297,27 +297,27 @@ Transformer 没有循环结构，天然不知道词的顺序。方案：在输�
         { name: '位置编码', type: 'concept', lineIdx: 0 },
       ],
       generatedPages: [
-        { title: 'Vaswani et al.', path: 'wiki/entities/vaswani-et-al.md', tags: ['AI', '研究者'], summary: 'Google Brain团队，2017年发表"Attention Is All You Need"，提出Transformer架构。这篇论文终结了RNN时代，直接催生了BERT、GPT及随后所有现代大语言模型。' },
-        { title: 'BERT', path: 'wiki/entities/bert.md', tags: ['AI', 'NLP'], summary: 'Google于2018年发布的预训练语言模型，基于Transformer编码器。在11项NLP任务上刷新纪录，证明了"大规模预训练+下游微调"范式的强大。是Transformer从实验室走向工业应用的里程碑。' },
-        { title: '自注意力机制', path: 'wiki/concepts/self-attention.md', tags: ['AI', 'NLP'], summary: 'Transformer的核心机制：序列中每个词同时关注所有其他词，计算加权关系。使得并行处理成为可能，并能捕捉RNN无法维持的长距离依赖（超过50个token后RNN记忆衰减）。' },
+        { title: 'Vaswani et al.', path: 'wiki/entities/vaswani-et-al.md', tags: ['AI', '研究者'], summary: 'Google Brain 团队，2017年发表"Attention Is All You Need"，提出 Transformer 架构。这篇论文终结了 RNN 时代，直接催生了 BERT、GPT 及随后所有现代大语言模型。' },
+        { title: 'BERT', path: 'wiki/entities/bert.md', tags: ['AI', 'NLP'], summary: 'Google 于2018年发布的预训练语言模型，基于 Transformer 编码器。在11项 NLP 任务上刷新纪录，证明了"大规模预训练+下游微调"范式的强大。是 Transformer 从实验室走向工业应用的里程碑。' },
+        { title: '自注意力机制', path: 'wiki/concepts/self-attention.md', tags: ['AI', 'NLP'], summary: 'Transformer 的核心机制：序列中每个词同时关注所有其他词，计算加权关系。使得并行处理成为可能，并能捕捉 RNN 无法维持的长距离依赖（超过50个 token 后 RNN 记忆衰减）。' },
         { title: '多头注意力', path: 'wiki/concepts/multi-head-attention.md', tags: ['AI', 'NLP'], summary: '并行运行多组注意力运算（通常8头），每组学习不同类型的关系。输出拼接后线性投影，使模型能联合关注不同表示子空间的信息。不同头会各自专精句法、语义、指代等模式。' },
-        { title: '位置编码', path: 'wiki/concepts/positional-encoding.md', tags: ['AI', 'NLP'], summary: '由于Transformer并行处理所有词，没有词序概念。位置编码通过叠加不同频率的正弦/余弦波到输入嵌入上，在不增加可训练参数的情况下编码位置信息。' },
+        { title: '位置编码', path: 'wiki/concepts/positional-encoding.md', tags: ['AI', 'NLP'], summary: '由于 Transformer 并行处理所有词，没有词序概念。位置编码通过叠加不同频率的正弦/余弦波到输入嵌入上，在不增加可训练参数的情况下编码位置信息。' },
       ],
       links: [
         { from: 0, to: 2 }, { from: 0, to: 1 }, { from: 2, to: 3 }, { from: 2, to: 4 },
         { from: 3, to: 4 }, { from: 1, to: 5 },
       ],
-      chatQuestion: 'Transformer的注意力机制会被状态空间模型取代吗？',
-      chatAnswerLead: { text: '[[注意力]]不是终极形态——[[状态空间模型]]（Mamba, S4）正在挑战其O(n²)的二次复杂度。SSM实现了与序列长度成[[线性比例]]的扩展，在长上下文任务上保持竞争性能。' },
-      chatAnswerDetail: '但注意力拥有巨大的生态优势：GPT、Claude、Gemini等所有主流LLM都建立在它之上，GPU硬件也针对矩阵乘法优化。SSM需要证明的不仅是理论效率，还有大规模实践中的优越性，才能真正取代注意力。',
-      chatSource: 'Transformer论文笔记.md',
+      chatQuestion: 'Transformer 的注意力机制会被状态空间模型取代吗？',
+      chatAnswerLead: { text: '[[注意力]]不是终极形态——[[状态空间模型]]（Mamba, S4）正在挑战其 O(n²)的二次复杂度。SSM 实现了与序列长度成[[线性比例]]的扩展，在长上下文任务上保持竞争性能。' },
+      chatAnswerDetail: '但注意力拥有巨大的生态优势：GPT、Claude、Gemini 等所有主流 LLM 都建立在它之上，GPU 硬件也针对矩阵乘法优化。SSM 需要证明的不仅是理论效率，还有大规模实践中的优越性，才能真正取代注意力。',
+      chatSource: 'Transformer 论文笔记.md',
     },
 
     {
       id: 'business',
       label: '商业决策',
       icon: 'trending-up',
-      filename: 'Temu出海策略.md',
+      filename: 'Temu 出海策略.md',
       sourceNoteContext: '董事会前一晚写的策略笔记：钱从哪来，增长靠什么，什么会让它垮。',
       sourceNote: `# Temu 出海策略分析
 
@@ -358,22 +358,22 @@ Temu 全托管：商家只负责供货和报一个出厂价。定什么价、上
         { name: 'SHEIN', type: 'entity', lineIdx: 0 },
         { name: '全托管模式', type: 'concept', lineIdx: 0 },
         { name: '单位经济学', type: 'concept', lineIdx: 0 },
-        { name: 'de minimis规则', type: 'concept', lineIdx: 0 },
+        { name: 'de minimis 规则', type: 'concept', lineIdx: 0 },
       ],
       generatedPages: [
         { title: 'Temu', path: 'wiki/entities/temu.md', tags: ['跨境电商', '出海'], summary: '拼多多旗下跨境电商平台。核心创新为"全托管模式"——商家只供货，定价、物流、售后全部由平台决定。18个月内构建了覆盖全球的供应链调度系统，下载量超2亿。' },
-        { title: 'SHEIN', path: 'wiki/entities/shein.md', tags: ['跨境电商', '快时尚'], summary: '中国快时尚跨境电商，Temu的核心竞争对手。用10年时间建立了从广州番禺工厂到全球消费者的数据闭环系统。其供应链柔性程度是传统快时尚品牌的5-10倍。' },
-        { title: '全托管模式', path: 'wiki/concepts/full-service-model.md', tags: ['跨境电商', '商业模式'], summary: 'Temu的核心商业模式：商家只负责供货，平台掌握定价权、渠道选择、物流和售后。使Temu成为"具有零售定价权的全球供应链调度系统"，而非传统流量中介。' },
-        { title: '单位经济学', path: 'wiki/concepts/unit-economics.md', tags: ['商业', '财务'], summary: 'Temu的单位经济：航空小包直邮单件履约成本$3-5（比亚马逊FBA便宜60%），退货率约30%（服装品类）是最大成本黑洞。de minimis规则若取消将直接冲击模型。' },
+        { title: 'SHEIN', path: 'wiki/entities/shein.md', tags: ['跨境电商', '快时尚'], summary: '中国快时尚跨境电商，Temu 的核心竞争对手。用10年时间建立了从广州番禺工厂到全球消费者的数据闭环系统。其供应链柔性程度是传统快时尚品牌的5-10倍。' },
+        { title: '全托管模式', path: 'wiki/concepts/full-service-model.md', tags: ['跨境电商', '商业模式'], summary: 'Temu 的核心商业模式：商家只负责供货，平台掌握定价权、渠道选择、物流和售后。使 Temu 成为"具有零售定价权的全球供应链调度系统"，而非传统流量中介。' },
+        { title: '单位经济学', path: 'wiki/concepts/unit-economics.md', tags: ['商业', '财务'], summary: 'Temu 的单位经济：航空小包直邮单件履约成本$3-5（比亚马逊 FBA 便宜60%），退货率约30%（服装品类）是最大成本黑洞。de minimis 规则若取消将直接冲击模型。' },
       ],
       links: [
         { from: 0, to: 2 }, { from: 0, to: 1 }, { from: 2, to: 3 }, { from: 1, to: 3 },
         { from: 1, to: 4 }, { from: 3, to: 5 }, { from: 4, to: 5 },
       ],
       chatQuestion: 'Temu 的终局是全球版的拼多多还是下一个 Wish？',
-      chatAnswerLead: { text: 'Temu面临两个根本性挑战：[[品牌化缺失]]（用户记住的是"便宜"而非任何品牌）和[[政策风险]]（de minimis规则若取消，单位经济模型直接崩塌）。如果无法解决这两个问题，Temu可能成为下一个Wish——低价平台的典型失败案例。' },
-      chatAnswerDetail: '但Temu也有拼多多不具备的优势：全托管模式积累的数据闭环、母公司的资金支持、以及供应链深度整合的能力。如果能利用这些优势建立品牌认知，并提前布局海外仓应对de minimis风险，Temu有机会成为真正的全球零售基础设施。',
-      chatSource: 'Temu出海策略.md',
+      chatAnswerLead: { text: 'Temu 面临两个根本性挑战：[[品牌化缺失]]（用户记住的是"便宜"而非任何品牌）和[[政策风险]]（de minimis 规则若取消，单位经济模型直接崩塌）。如果无法解决这两个问题，Temu 可能成为下一个 Wish——低价平台的典型失败案例。' },
+      chatAnswerDetail: '但 Temu 也有拼多多不具备的优势：全托管模式积累的数据闭环、母公司的资金支持、以及供应链深度整合的能力。如果能利用这些优势建立品牌认知，并提前布局海外仓应对 de minimis 风险，Temu 有机会成为真正的全球零售基础设施。',
+      chatSource: 'Temu 出海策略.md',
     },
   ],
 };

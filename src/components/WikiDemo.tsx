@@ -390,7 +390,10 @@ export default function WikiDemo({ locale = 'en' }: Props) {
                     />
                   </MacWindow>
                   <div className="text-xs font-mono text-obsidian-dim mt-3">
-                    {generatedPages.length} pages · {scenario.links.length} bidirectional links · 1 graph
+                    {(t.wikiDemo.graphStatsTemplate ??
+                      '{pages} pages · {links} bidirectional links · 1 graph')
+                      .replace('{pages}', String(generatedPages.length))
+                      .replace('{links}', String(scenario.links.length))}
                   </div>
                 </div>
               )}
@@ -398,7 +401,9 @@ export default function WikiDemo({ locale = 'en' }: Props) {
               {/* Step 4: Chat */}
               {step === 4 && (
                 <div className="p-5 pt-12 pb-16">
-                  <MacWindow title={<span className="text-xs text-obsidian-dim">Query wiki</span>}>
+                  <MacWindow
+                    title={<span className="text-xs text-obsidian-dim">{t.wikiDemo.queryWindowTitle ?? 'Query wiki'}</span>}
+                  >
                     <div className="space-y-4 max-w-xl mx-auto">
                       {/* User message — right aligned */}
                       <div className="flex items-start gap-3 justify-end">
@@ -406,7 +411,7 @@ export default function WikiDemo({ locale = 'en' }: Props) {
                           {chatQuestion}
                         </div>
                         <div className="w-7 h-7 rounded-full bg-surface-3 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <span className="text-[10px] font-medium">You</span>
+                          <span className="text-[10px] font-medium">{t.wikiDemo.youLabel ?? 'You'}</span>
                         </div>
                       </div>
 
