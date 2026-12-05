@@ -80,7 +80,50 @@ Jump sync covering four MINORs: **v1.30.0** (2026-11-07), **v1.31.0** (11-13), *
   - Per-version announcement posts for 1.30–1.32 — four posts for one gap is noise; the combined post carries the four themes.
   - Settings-level work with no landing-page surface: `streamIngest` modes, Extraction Focus / Additional Content Rules, `sourceLemma` opt-out, output-ceiling internals.
   - Three new site locales (`nl`, `pl`, `th`). The site stays at 11; the plugin's 14 is stated as a product fact in the FAQ and in the chips. Translating three locales well is a release of its own, and shallow translations would undercut the claim.
-- **Verification**: `npm run gate` 4/4 green — tsc, eslint 0/0, vitest **66/66** (48 parity + 9 product facts + 9 voice guards), astro build **86 pages** (82 + 2 posts × 2 locales). Locale parity holds with the existing single `KNOWN_GAPS` entry (`perTaskModelsTitle`).
+- **Verification**: `npm run gate` 4/4 green — tsc (now the real project check), eslint 0/0, vitest **106/106** (48 parity + 9 product facts + 9 voice guards + 40 localization guards), astro build **86 pages** (82 + 2 posts × 2 locales). Locale parity holds with the existing single `KNOWN_GAPS` entry (`perTaskModelsTitle`, still missing in `es`).
+
+### Localization pass — 2026-12-05
+
+The site shipped eleven locales that had been built by translating `en.ts` sentence by
+sentence. They were complete, grammatical, and read as translations — which is what the
+user reported, in one language, and what the audit then found in ten.
+
+The audit looked for one signature: the same English sentence shape surviving into every
+language at once. Six did, which is why the diagnosis is **sentence architecture, not
+vocabulary**: "point it at a vault" became *Dale un vault* / *Aponte para um vault* /
+*Puntalo su un vault* / *Richte es auf einen Vault aus* / *Укажите на хранилище*;
+"bring your own AI" became *Trae tu propia IA* and five relatives; "taxonomy" became a
+biology noun in six languages; "fifty notes" stayed notes when the feature ingests files.
+
+- **`LOCALIZATION.md`** — the standard: the shared calque table, the seven tells, a card
+  per language (register, punctuation, spacing, the traps specific to it), the terminology
+  rule, and the three passes. The rule worth remembering is the terminology one: the site
+  uses the word the plugin's own UI uses in that language — zh 摄入, ja 取り込み — even
+  where a purer word exists, because the reader meets that noun in the settings panel.
+- **Ten locales rewritten in their own language**, from the claim rather than the sentence:
+  de, es, fr, it, ja, ko, pt, ru, zh-tw through native-language passes, zh by hand. Each
+  covers the landing page, the six demo scenarios, the about page and the page metadata.
+- **`zh-tw` was a character conversion of 大陆 Simplified** and is now Taiwan Chinese:
+  檔案 / 資料 / 設定 / 支援 / 專案 / 網路 / 品質 / 最佳化 / 使用者, 「」 quotes, and
+  full-width punctuation in the scenario file, which had ASCII commas throughout.
+- **Demo chrome that never left English** — `WikiDemo.tsx` hardcoded "Query wiki",
+  "You" and the graph stat line. Three optional keys (`queryWindowTitle`, `youLabel`,
+  `graphStatsTemplate`) carry them now, with an EN fallback so a lagging locale cannot
+  break the build.
+- **`tests/localization.test.ts`** — 40 checks: CJK sentence marks, CJK/Latin spacing,
+  one register per locale (no fr mixing vous and tu, no de mixing du and Sie), a short
+  calque list, and no copy left identical to the English baseline.
+- **Defects found by reading the copy, not by the tests**: a command that does not exist
+  (`Ingest from folder` in all eleven locales; the command is `Multi-File Ingest`); a dead
+  `/de/blog/`, `/ja/blog/` … link in the header, footer and about page of eight locales;
+  a Simplified fragment, a non-word and the wrong title for *Thinking, Fast and Slow* in
+  the ko scenarios; `ogLocale="pt_PT"` on a pt-BR page; and the gate's own typecheck,
+  which was `tsc --noEmit` against a root tsconfig with `files: []` — it checked nothing,
+  so a broken locale file passed. The gate now runs `tsc -p tsconfig.app.json`.
+
+Deliberately out of scope: no fourth zh-tw sample-note set (the demo shows Chinese-first
+material to zh and the EN material to zh-tw), and the blog remains EN + ZH only — the
+other nine locales link to `/blog/` rather than to an index that does not exist.
 
 ## v1.29.0-web — 2026-10 · plugin v1.29.0
 

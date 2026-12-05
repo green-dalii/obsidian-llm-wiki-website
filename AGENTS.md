@@ -107,6 +107,14 @@ src/
 
 **Translation contract**: `src/i18n/locales/types.ts` exports `Translations` interface that every locale must conform to. Missing fields fail TypeScript build.
 
+**Localization quality**: `LOCALIZATION.md` in the repo root is the standard for every
+locale other than EN. A locale is written, not translated — the seven tells in that file
+are the difference, and one of them (carrying English sentence architecture across) was
+found in all ten locales at once. Terminology follows the plugin's own UI in that
+language even where a purer word exists: the reader meets the noun in the settings panel.
+`tests/localization.test.ts` enforces the mechanical half (CJK punctuation and
+CJK/Latin spacing, one register per locale, a short calque list, no English leftovers).
+
 **Scenarios i18n** (WikiDemo data): 11 per-locale files under `src/i18n/locales/scenarios/`, each exporting 6 fully-translated `Scenario` objects. Decouples business content from React:
 - `chatAnswerLead.text` uses `[[token]]` markers that the component parses into bold wiki-style links
 - `icon` is a string (e.g., `'heart'`) that `WikiDemo.tsx` resolves via `SCENARIO_ICON_MAP`
@@ -345,9 +353,9 @@ The gate executes four checks in order and stops on first failure:
 
 | # | Check | Command | What it catches |
 |---|---|---|---|
-| 1 | TypeScript | `tsc --noEmit` | type drift, missing fields, missing imports |
+| 1 | TypeScript | `tsc -p tsconfig.app.json` | type drift, missing fields, missing imports. **Not** a bare `tsc --noEmit`: the root tsconfig has `files: []` plus project references, so that checks nothing and passes against a broken locale file |
 | 2 | ESLint | `eslint . --max-warnings 0` | unused vars, react-hooks rules, dead code |
-| 3 | Vitest | `vitest run` | i18n parity (48/48), product-fact guards (9), voice guards (9), structural regressions |
+| 3 | Vitest | `vitest run` | i18n parity (48), product-fact guards (9), voice guards (9), localization guards (40), structural regressions — 106 total |
 | 4 | Astro Build | `astro build` | static-site generation, all 86 pages, broken imports |
 
 **Never claim a task complete unless the gate passes cleanly.** IDE diagnostics may show

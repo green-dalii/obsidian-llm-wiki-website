@@ -108,6 +108,7 @@ src/
 - `BaseLayout` accepts `locale` and `ogLocale` props and auto-generates canonical URL, `hreflang` link tags (one per locale + `x-default`), and JSON-LD
 - Translations live in `src/i18n/locales/{locale}.ts`; the `Translations` interface (`types.ts`) is the contract that all locales must satisfy
 - Parity test: `tests/i18n-parity.test.ts` enforces (a) every locale covers every required top-level EN key, (b) no empty strings, (c) strict bidirectional parity vs EN with a known-gap registry for in-flight translations
+- Localization test: `tests/localization.test.ts` enforces the mechanical half of LOCALIZATION.md — CJK punctuation and CJK/Latin spacing, one register per locale, a short calque list, and no English left in a locale file
 
 ### Scenarios (WikiDemo data)
 
@@ -151,7 +152,7 @@ npm run dev       # Start Astro dev server at http://localhost:3000
 npm run build     # Production build → dist/
 npm run preview   # Preview production build
 npm run lint      # ESLint
-npx vitest run    # i18n parity + product-fact + voice guards (66/66 passing)
+npx vitest run    # i18n parity + product-fact + voice + localization guards (106 passing)
 ```
 
 **Before considering work complete:**
@@ -191,6 +192,7 @@ that makes the entries non-monotonic.
 
 - **Project instructions**: [AGENTS.md](AGENTS.md)
 - **Copy standard**: [VOICE.md](VOICE.md) — the voice, the six habits that read as machine-written, and the self-check
+- **Localization standard**: [LOCALIZATION.md](LOCALIZATION.md) — what makes a locale read as a translation, the seven tells, per-language cards, and the terminology rule
 - **Version history**: [CHANGELOG.md](CHANGELOG.md)
 - **Active sync plan**: [ROADMAP.md](ROADMAP.md)
 - **Deployment guide**: [docs/cloudflare-pages-deployment.md](docs/cloudflare-pages-deployment.md)
