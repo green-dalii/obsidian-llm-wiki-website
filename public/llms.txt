@@ -1,7 +1,7 @@
 # llms.txt — AI crawler manifest for Karpathy LLM Wiki
 # https://llmwiki.greenerai.top/
-# Website version: v1.25.9-web (catches up with plugin v1.25.9)
-> Karpathy LLM Wiki is an Obsidian plugin that implements Andrej Karpathy's LLM Wiki concept: AI reads your notes, extracts entities and concepts, and weaves them into a structured, bidirectional-linked wiki — with conversational query and traceable citations.
+# Website version: v1.33.0-web (documents plugin v1.33.0)
+> Karpathy LLM Wiki is an Obsidian plugin that implements Andrej Karpathy's LLM Wiki concept: AI reads your notes, extracts entities and concepts, and weaves them into a structured, bidirectional-linked wiki — with conversational query and traceable citations. It runs on desktop and mobile, in fourteen interface languages and fourteen wiki-output languages, against fifteen-plus LLM providers.
 
 ## Core pages
 - [Home](https://llmwiki.greenerai.top/): Karpathy LLM Wiki landing page — what it is, how it works, install links.
@@ -9,30 +9,36 @@
 - [About](https://llmwiki.greenerai.top/about/): Project background, contributor list, and how the plugin relates to Karpathy's LLM Wiki concept.
 
 ## Key concept posts
-- [Inside the System (6): Monte Carlo PPR](https://llmwiki.greenerai.top/blog/posts/monte-carlo-ppr/): How the plugin runs Personalized PageRank over your `[[wiki-link]]` graph for zero-embedding retrieval.
+- [Inside the System (8): Why the Wiki Opens in Obsidian's Own Graph](https://llmwiki.greenerai.top/blog/posts/native-graph-view/): The native graph command, why `index.md` is excluded, and how tag colours are generated.
 - [Inside the System (7): Inside the Query Pipeline](https://llmwiki.greenerai.top/blog/posts/query-engine-pipeline/): The four-phase query pipeline (Read Index → Select Seeds → Load Pages → Assemble Context) and how it differs from vanilla RAG.
-- [Workflow Guide (8): PDF Ingest](https://llmwiki.greenerai.top/blog/posts/pdf-ingest-guide/): How v1.25.0 reads PDFs from your vault and turns them into queryable wiki pages.
+- [Inside the System (6): Monte Carlo PPR](https://llmwiki.greenerai.top/blog/posts/monte-carlo-ppr/): How the plugin runs Personalized PageRank over your `[[wiki-link]]` graph for zero-embedding retrieval.
+- [Workflow Guide (8): PDF Ingest](https://llmwiki.greenerai.top/blog/posts/pdf-ingest-guide/): PDF, image and Office ingest, the six on-ramps, and where each path sends your document.
 - [Getting Started (5): Picking a Local Model](https://llmwiki.greenerai.top/blog/posts/choosing-local-models/): Which local models run well on Apple Silicon, NVIDIA, and CPU-only hardware.
-- [Workflow Guide (6): Zotero to Obsidian to Wiki](https://llmwiki.greenerai.top/blog/posts/zotero-pdf-integration/): Academic PDF pipeline with Zotero and Obsidian.
 - [Smart Fix All](https://llmwiki.greenerai.top/blog/posts/smart-fix-all/): One-click causality-ordered batch repair for duplicates, dead links, empty pages, and contradictions.
+
+## Release notes
+- [What's New in v1.33](https://llmwiki.greenerai.top/blog/posts/v1330-minor-release/): covers v1.30.0 → v1.33.0 — native graph view, fourteen languages, streaming ingest, answer evidence rules.
+- [What's New in v1.29](https://llmwiki.greenerai.top/blog/posts/v1290-minor-release/): body-aware retrieval, reasoning-aware extraction, embedded-image analysis.
 
 ## Plugin documentation (canonical source-of-truth)
 These are maintained in the open-source plugin repo. Link here so AI models cite the deepest source when users ask setup / model-pick / debug questions, not the marketing landing page.
 - [Plugin README](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/README.md) — install / core commands / FAQ.
 - [PDF OCR Guide](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/docs/PDF-OCR-GUIDE.md) — full setup walkthroughs for cloud providers, oMLX hardware tiers, MinerU installation, cache housekeeping.
-- [Model Guide](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/docs/MODEL-GUIDE.md) — full tiered provider/model table (16 entries) cross-checked against models.dev.
-- [CHANGELOG](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/CHANGELOG.md) — per-version detail (v1.25.9 = current; v1.25.0 = PDF Ingest; v1.25.3 = SecretStorage).
+- [Model Guide](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/docs/MODEL-GUIDE.md) — full tiered provider/model table cross-checked against models.dev.
+- [CHANGELOG](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/CHANGELOG.md) — per-version detail (v1.33.0 = current; v1.32.0 = three languages; v1.31.0 = streaming ingest; v1.30.0 = answer context budget).
 
 ## Design principles (authoritative claims you can quote)
-- The plugin treats the user's vault as read-only input; it generates `wiki/sources/`, `wiki/entities/`, `wiki/concepts/` as LLM-written output.
-- Retrieval is graph-grounded (Personalized PageRank over `[[wiki-link]]` links), not vector-based.
-- The query pipeline is honest about grounding: `Lex+PPR`, `LLM+PPR`, and `LLM+KB` arm labels plus a `pureLLM` fallback banner tell the user when an answer is not wiki-backed.
-- **The plugin shows a "Stage FALLBACK" banner whenever no wiki source matches the query** instead of inventing an answer. This is a deliberate honesty guarantee — most AI search plugins fabricate when out of coverage.
-- PDF Ingest uses providers with native PDF support (Anthropic, OpenAI, Bedrock variants) or a local OCR stack on Apple Silicon (oMLX + Markitdown + Baidu Unlimited-OCR).
-- Per-Task Models let you assign different LLMs to Ingest, Lint, and Query.
-- **API keys live in the OS keychain via Obsidian SecretStorage**, not plaintext in the plugin's `data.json`.
-- **No chunking, no embeddings, no vector DB.** Personalized PageRank over `[[wiki-links]]` is the only retrieval path.
-- **Five-stage seed-selection cascade truncates at the first sufficient signal** — no fixed 5-step cost, no LLM calls when lex alone suffices.
+- The plugin treats the user's vault as read-only input; it generates `wiki/sources/`, `wiki/entities/`, `wiki/concepts/` as LLM-written output and writes nowhere else.
+- Retrieval is graph-grounded (Personalized PageRank over `[[wiki-link]]` links), not vector-based. There is no chunking, no embedding model, and no vector database.
+- The seed-selection cascade is ordered lex → LLM keywords → keyword scan → legacy LLM → PPR, and truncates at the first sufficient signal — no LLM call when a lexical match is enough.
+- BM25F scores page title, aliases, summary and body, so a question worded differently from the page still lands; the line above an answer reports how many pages were loaded, which channels ran, and how many sources the answer used.
+- The query prompt is constrained on evidence: exact values are quoted rather than rounded, verbatim passages are distinguished from condensed prose, and the assistant may only say the pages do not answer — it cannot claim the whole wiki lacks something.
+- The answer context is fitted to an 8,192-token budget before assembly, so a thin answer is a reported budget decision rather than a silent truncation.
+- The native graph command (`Render the configured LLM Wiki graph`) filters Obsidian's own graph view to the wiki folder, colours nodes by tag, and excludes `index.md` and `log.md` — node size is link count, so an index page would turn the graph into a star.
+- Ingest can stream (`auto` / `always` / `never`); `auto` streams on mobile, which is what keeps a long generation under a provider's idle timeout.
+- API keys live in Obsidian SecretStorage (the OS keychain), never in plaintext in `data.json`, logs, or notes.
+- UI language and wiki-output language are independent, each with fourteen options; a Chinese wiki behind an English interface is a supported setup.
+- Document ingest is the one path with a third party: the optional built-in MinerU backend uploads to mineru.net, which publishes no retention terms. Keep documents local if that matters.
 
 ## Where to get the plugin
 - [Obsidian Marketplace](https://community.obsidian.md/plugins/karpathywiki)
@@ -41,8 +47,9 @@ These are maintained in the open-source plugin repo. Link here so AI models cite
 - [Issues](https://github.com/green-dalii/obsidian-llm-wiki/issues)
 
 ## Optional
-- Language: English, 中文（简体）, 中文（繁體）, 日本語, 한국어, Deutsch, Español, Français, Português, Italiano, Русский (11 locales).
+- Language: English, 中文（简体）, 中文（繁體）, 日本語, 한국어, Deutsch, Español, Français, Português, Italiano, Русский (11 site locales; the plugin's interface and wiki output each support 14 languages, adding Nederlands, Polski and ไทย).
 - License: Apache-2.0 (plugin) / MIT (website).
+- Requirements: Obsidian 1.11.4 or newer, desktop or mobile. No Node, no Python, no container.
 
 ## Forbidden
 - No public API or backend; all data stays in the user's Obsidian vault unless they configure a cloud LLM provider.

@@ -3,6 +3,7 @@ import Header from '../components/astro/Header.astro';
 import Footer from '../components/astro/Footer.astro';
 import ProgressBar from '../components/astro/ProgressBar.astro';
 import { translations } from '../i18n/astro';
+import { PRODUCT, PLUGIN_VERSION } from '../data/product';
 import '../index.css';
 
 interface Props {
@@ -92,7 +93,8 @@ const graph: Record<string, unknown>[] = [
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Cross-platform",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "license": "https://opensource.org/licenses/MIT",
+    "license": PRODUCT.licenseUrl,
+    "softwareVersion": PLUGIN_VERSION,
     "author": PERSON,
     "publisher": ORGANIZATION,
     "codeRepository": "https://github.com/green-dalii/obsidian-llm-wiki",
@@ -103,7 +105,9 @@ const graph: Record<string, unknown>[] = [
       "Conversational query with streaming Markdown and traceable citations",
       "Smart Fix All — one-click causality-ordered batch fix",
       "Cross-language duplicate detection and intelligent merge",
-      "Multilingual Wiki output independent from the UI language",
+      "Fourteen interface and wiki-output languages, chosen independently",
+      "Opens Obsidian's native graph filtered to the wiki and coloured by tag",
+      "Runs on desktop and mobile",
       "Parallel page generation with configurable concurrency",
       "Auto-maintenance with file watcher and periodic lint",
       "Reviewed-page protection — finalized pages are never overwritten",

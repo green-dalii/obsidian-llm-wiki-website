@@ -1,7 +1,8 @@
 {
   "name": "obsidian-llm-wiki-website",
   "private": true,
-  "version": "1.29.0-web",
+  "license": "Apache-2.0",
+  "version": "1.33.0-web",
   "type": "module",
   "scripts": {
     "dev": "astro dev",
