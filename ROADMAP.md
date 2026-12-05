@@ -114,6 +114,7 @@ both a hover and a focus state.
 
 | Version | Outcome |
 |---|---|
+| `v1.33.0-web` | Jump sync over four MINORs (1.30–1.33): product-fact correctness pass (licence, versions, 14 languages, desktop-only FAQ, provider count, contributor attribution), native-graph narrative in the copy, three new FAQ entries and four chips in 11 locales, combined announcement + Inside the System (8) in EN/ZH, `src/data/product.ts` plus a drift guard. Followed in the same cycle by the voice pass (`VOICE.md`): landing page, 20 older posts and all About pages rewritten across 11 locales. Decisions recorded in `CHANGELOG.md`. |
 | `v1.29.0-web` | Jump sync from `v1.27.0-web`: retrieval story, PDF-ingest destinations, ChatGPT Plan, privacy-FAQ MinerU disclosure, combined v1.28+v1.29 post. Decisions recorded in `CHANGELOG.md`. |
 
 ---
@@ -134,3 +135,11 @@ both a hover and a focus state.
 | 2026-10-29 | OpenCode stays off the providers grid | Aggregator overlap with OpenRouter; its real value is a reliability fix, which belongs in the post |
 | 2026-10-29 | MinerU caveat goes in the privacy FAQ, not Trust | Trust items must be ≤ 12-word verifiable guarantees; a retention caveat is neither |
 | 2026-10-29 | No retrieval measurement numbers on the landing page | r@10 deltas and intervals belong in internals posts (`AGENTS.md` rule #3) |
+| 2026-12-04 | No version number in the hero foot rule | It said `v1.29` for four releases. A durable fact pair (platforms + licence) replaces it, and the value comes from `src/data/product.ts` |
+| 2026-12-04 | Trust rewritten instead of deleted | Three of four items were either false ("notes are never read") or contradicted the privacy FAQ ("nothing leaves your machine"). Four verifiable behaviours survive; the MinerU caveat stays in the FAQ, which already owned it |
+| 2026-12-04 | One combined announcement for 1.30–1.33 | Same call as 1.29: four per-version posts for one gap is noise. Themes, not version numbers |
+| 2026-12-04 | Screenshot captured from a real vault, not the README asset | The README graph image predates v1.33 and shows the `index.md` hub the release exists to remove. Using it would have advertised the defect |
+| 2026-12-04 | The graph screenshot was removed again, hours after it was added | A full-width graph on the landing page is decoration, not evidence: at 1112px it took the whole first screen of the Ecosystem section and pushed the six cards below the fold. The Graph View card already says the same thing in one sentence, and `VOICE.md` rule 8 says a page should admit a cost, not display a picture of itself. Asset, `figureAlt`/`figureCaption` keys and the `figure` block are gone from all 11 locales |
+| 2026-12-04 | The voice is a file, not a rule in a document | `VOICE.md` names six measurable habits (symmetry, negation as personality, enumerative scaffolding, bold lead-ins, abstract nouns, uniform temperature) instead of banning words. Banning words would have produced a different set of AI tells, not a person |
+| 2026-12-04 | Site stays at 11 locales | The plugin ships 14. Translating nl/pl/th properly is a release of its own; the count is stated as a product fact instead of faked with shallow translations |
+| 2026-12-04 | Product facts get a test, not a checklist | The same four facts drifted twice in a row. `tests/product-facts.test.ts` fails the gate instead of asking review to notice |

@@ -24,7 +24,7 @@ Astro-based landing page for the Karpathy LLM Wiki Obsidian plugin. Implements A
 
 **Project name**: "Karpathy LLM Wiki" (formerly "LLM Wiki for Obsidian"). Always refer to it as "Karpathy LLM Wiki" in user-facing copy.
 
-**Version**: v1.29.0-web (current). Tracks the plugin release (v1.29.0) it documents; the website does not auto-update on every plugin patch — only when you manually trigger a sync. See `CHANGELOG.md` for the per-version record and the `-web` versioning convention.
+**Version**: v1.33.0-web (current). Tracks the plugin release (v1.33.0) it documents; the website does not auto-update on every plugin patch — only when you manually trigger a sync. See `CHANGELOG.md` for the per-version record and the `-web` versioning convention.
 
 ## Tech stack
 
@@ -72,6 +72,7 @@ src/
 │   ├── MacWindow.tsx
 │   └── BoldLink.tsx
 ├── data/
+│   ├── product.ts               # Licence, language count, versions — derived from package.json
 │   └── graphLayouts.ts          # WikiDemo scenario graph layouts (positions, keyed by ScenarioId)
 ├── hooks/
 │   └── useGraphPhysics.ts
@@ -81,8 +82,8 @@ src/
 │   └── BlogPostLayout.astro     # Blog post — three-column (TOC | content | related)
 ├── content.config.ts            # Content Collections schema
 ├── content/
-│   ├── blog/                    # 20 EN posts (plain Markdown)
-│   └── blog-zh/                 # 20 ZH posts
+│   ├── blog/                    # 31 EN posts (plain Markdown)
+│   └── blog-zh/                 # 31 ZH posts
 ├── i18n/
 │   ├── astro.ts                 # translations + getT() helpers
 │   └── locales/
@@ -130,8 +131,8 @@ src/
 
 ```
 src/content.config.ts                — defineCollection + zod schema, glob loader (NOT type: 'content')
-src/content/blog/*.md                — 20 EN posts, plain Markdown
-src/content/blog-zh/*.md             — 20 ZH posts, plain Markdown
+src/content/blog/*.md                — 31 EN posts, plain Markdown
+src/content/blog-zh/*.md             — 31 ZH posts, plain Markdown
 src/pages/blog/posts/[...slug].astro — EN dynamic route: getCollection + render
 src/pages/zh/blog/posts/[...slug].astro — ZH dynamic route
 ```
@@ -225,14 +226,23 @@ Tags are consolidated into 3 user-centric categories (not technical/functional o
 - `BlogPostLayout.astro` MUST pass `isBlog` to `BaseLayout` — without it, Header renders anchor items as `<button data-scroll-to="#xxx">` which silently fails on blog post pages (no `#features`, `#faq`, etc. exist there)
 - `BlogLayout.astro` does this correctly (line 7); `BlogPostLayout.astro` had the same pattern but missed the prop before v3.0.0
 
-## Copywriting standard — Apple.com tier (MANDATORY for every section)
+## Copywriting standard — `VOICE.md` (MANDATORY for every section)
 
-The website's user-facing copy is held to the same standard as apple.com product pages. This is the project's single, non-negotiable copywriting rule. Every new section, every card title, every description, every FAQ, every Trust entry must pass these filters before being merged.
+**`VOICE.md` in the repo root is the standard.** Read it before writing a single line of
+user-facing copy. It is the file that describes the site's voice, names the six habits that
+made the old copy read as machine-written, and ends with the self-check.
+
+The old standard here said "apple.com tier". It was the right instinct and the wrong
+instrument: the page still came out symmetrical, triadic and synthetic, because Apple's
+product pages are also marketing — they just hide it better. `VOICE.md` replaces it.
+
+The rules below still hold. They are the mechanical half; `VOICE.md` is the editorial half.
+Both apply.
 
 ### 1. Headline-first, plain-spoken, second-person
 
-- Section labels are short, declarative phrases ("Privacy.", "Designed to Last.", "Why iPhone.")
-- Feature titles read like a single confident line ("Last phone standing.", "Snap on a MagSafe Charger.")
+- Section labels are short, declarative phrases ("Privacy.", "Why it works.")
+- Feature titles read like a single confident line ("Links that don't rot.", "One button for the mess.")
 - Descriptions lead with what the user gets, never with what the code does
 - Use "you/your" liberally; avoid passive voice; avoid "the plugin provides…", "the system enables…"
 
@@ -289,17 +299,37 @@ Baselines are demonstrated, not announced.
 - No implementation details (which keychain API, which OS, which migration tool) — those belong in docs
 - Skip the section entirely if the count drops below 4 items — 3 honest guarantees > 6 padded ones
 
-### 8. The "is this Apple-quality?" self-check
+### 8. The self-check
 
 Before merging any new copy, read the section aloud and ask:
 
-1. Would Apple write this on a product page?
-2. If a reader 6 months later reads this, is every word still true?
-3. Is there a single word I can cut without losing meaning?
-4. Does this section own this fact, or am I duplicating another section?
-5. Could a user who has never heard of LLM Wiki understand what they get?
+1. If a reader 6 months later reads this, is every word still true?
+2. Is there a single word I can cut without losing meaning?
+3. Does this section own this fact, or am I duplicating another section?
+4. Could a user who has never heard of LLM Wiki understand what they get?
+5. **Which sentence here could only have been written by someone who has used this plugin?** If the answer is none, the paragraph is filler — delete it and write the one that could.
 
 If any answer is "no", **stop and rewrite** — do not ship.
+
+### 9. The six habits `VOICE.md` names (the ones that actually make prose read as machine-written)
+
+Banning words does not fix this. These are structural, and each one is measurable:
+
+| Habit | What it looks like | Fix |
+|---|---|---|
+| Symmetry for its own sake | "Notes, PDFs, anything you read." / three clauses of equal length | Let the list have the length the material has. Two, four, five — never three for the sake of it |
+| Negation as a personality | "No folders. No tags. No work." / "Not an island." | State the fact. "It writes to one folder" beats "it is not a black box" |
+| Enumerative scaffolding | "Three Types of X", "## Step 1 … Step 5", "## Practical Tips", "## Next Steps" | Name the actual claim in the heading. Delete "Next Steps"; fold "Practical Tips" into the section it belongs to |
+| Bold lead-ins | "**Burden 1: Page creation.**" opening every other paragraph | Un-bold it and write prose. Bold marks what you want read; it is not a table of contents |
+| Abstract nouns | "relatedness", "traceability", "knowledge architecture" | Prefer the physical: a page, a folder, a link, a note you never opened again |
+| Uniform temperature | every card 28 words, every paragraph three sentences, every section a label + title + subtitle | Vary length on purpose. A three-word sentence after two long ones is the strongest emphasis available |
+
+Blog-specific: open on a situation, a number or a file — never on a definition of a concept. Keep
+"## Next Steps" out of the site entirely. A blog post is a working notebook: it is allowed to say
+"this was wrong" and "I do not know why".
+
+Landing-specific: one claim per section, a concrete noun in every headline, and no sentence that
+could appear on any other AI tool's homepage.
 
 ---
 
@@ -317,8 +347,8 @@ The gate executes four checks in order and stops on first failure:
 |---|---|---|---|
 | 1 | TypeScript | `tsc --noEmit` | type drift, missing fields, missing imports |
 | 2 | ESLint | `eslint . --max-warnings 0` | unused vars, react-hooks rules, dead code |
-| 3 | Vitest | `vitest run` | i18n parity (48/48), structural regressions |
-| 4 | Astro Build | `astro build` | static-site generation, all 53 pages, broken imports |
+| 3 | Vitest | `vitest run` | i18n parity (48/48), product-fact guards (9), voice guards (9), structural regressions |
+| 4 | Astro Build | `astro build` | static-site generation, all 86 pages, broken imports |
 
 **Never claim a task complete unless the gate passes cleanly.** IDE diagnostics may show
 stale errors during partial edits — the gate is the single source of truth. The script
@@ -340,4 +370,9 @@ Then in browser:
 - **Versioning**: this repo doesn't use `npm version`. `package.json`'s version is set by hand as part of a sync, and the authoritative record of what each version contains is `CHANGELOG.md` — not `README.md`. To sync: read the plugin `CHANGELOG` between the last synced plugin version and the current one, translate that delta into site changes, bump `package.json` + the `**Version**` line above, then write the new entry at the top of `CHANGELOG.md`. Plan a multi-workstream sync in `ROADMAP.md` first.
 - **Commit messages**: Conventional Commits (`feat:`, `fix:`, `refactor:`, `style:`, `docs:`, `chore:`). Co-authored-by trailer.
 - **Never commit without explicit user approval** — see [[Commit Approval]] in memory.
+- **Product facts live in one place**: `src/data/product.ts` (licence, output-language count, versions
+  derived from `package.json`). Never retype one of those values in a component or a locale file — the
+  hero footer said `MIT · v1.29` for four releases, and seven locales advertised eleven languages when
+  there were fourteen. `tests/product-facts.test.ts` fails the gate when a language-count claim or the
+  MIT line comes back; extend that file rather than trusting review.
 - **Don't preserve Tailwind v4 warnings** about canonical classes (`flex-shrink-0` → `shrink-0`, `break-words` → `wrap-break-word`, `h-[700px]` → `h-175`) — they're cosmetic, not errors, but also don't fix them mid-refactor as drive-by changes.

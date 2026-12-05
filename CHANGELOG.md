@@ -39,6 +39,49 @@ purpose so the next sync does not reopen the question.
 
 Selected highlights only. The full commit-by-commit history is in `git log`.
 
+## v1.33.0-web — 2026-12 · plugin v1.30.0 → v1.33.0
+
+Jump sync covering four MINORs: **v1.30.0** (2026-11-07), **v1.31.0** (11-13), **v1.32.0** (11-17) and **v1.33.0** (12-03) — 131 commits, 328 files, +38,552 / −12,018. The site never tracked 1.30–1.32, so one combined announcement carries all four, the same call v1.29.0-web made for a jump. This sync was also a correctness pass: the four-release gap had let seven factual claims go stale, two of them on the first screen.
+
+- **Version**: plugin `v1.33.0` (native graph command with tag colouring, fourteen languages, streaming ingest, answer-context budget, report-modal skeleton), website tracks it as `v1.33.0-web`.
+- **Claims introduced**:
+  - *Ecosystem* now leads with a real screenshot of Obsidian's graph on a generated wiki, filtered to the wiki folder and coloured by tag. Captured from the plugin's own test vault after running the command. **Removed again in the same cycle** (2026-12-04): at 1112px wide it took the whole first screen of the section and read as decoration, not evidence — the Graph View card says the same thing in one sentence. The asset, the `figureAlt`/`figureCaption` keys and the `figure` block are gone from the component and all 11 locales.
+  - *Graph View card* rewritten from an adjective ("Wiki gives your graph meaning") to the verifiable action: one command opens Obsidian's own graph, filtered to the wiki and coloured by tag.
+  - *Three new FAQ entries* — mobile support, the fourteen languages (interface and output independent), and the graph command. Homepages emit `FAQPage` schema from this array, so each entry is also a search surface: 6 → 9 per locale.
+  - *Four new feature chips* — `14-language output`, `Opens in your graph`, `Works on mobile`, `Retires stale hubs` (v1.30.0's hub-crystallisation report). Ordered ahead of the older chips because they are this cycle's news.
+  - *Announcement post* `v1330-minor-release` (EN + ZH) — grouped by what a user notices rather than by version: graph, languages, long runs, evidence discipline, smaller things.
+  - *Inside the System (8)* `native-graph-view` (EN + ZH) — the three constraints behind the graph command: the index page as the largest node, a fixed palette that runs out of colours, and alpha being a claim rather than an opacity.
+  - *About* pages (11 locales): the contributor block is now the maintenance model plus the 18 contributor handles, every claim delegated to `NOTICE` instead of being restated per locale; DocTpoint is named co-maintainer (since 2026-09), matching `manifest.json` and `NOTICE`.
+- **Claims corrected**:
+  - *Hero foot rule* said `Obsidian · MIT · v1.29` — two stale facts on the first screen of 11 homepages. It now reads `Desktop + mobile · Apache-2.0`, from `src/data/product.ts`, and carries no version number at all (AGENTS.md rule #3: a version number in marketing copy goes stale silently, exactly as this one did).
+  - *JSON-LD* `SoftwareApplication.license` pointed at the MIT text. Now `PRODUCT.licenseUrl` (Apache-2.0), with `softwareVersion` derived from `package.json` so it cannot drift from the release.
+  - *Output-language count*: `11-language output` in 8 locales, and `8 languages` in two blog posts. The plugin ships **14** since v1.32.0 (Dutch, Polish, Thai).
+  - *FAQ cost item* said "Obsidian **desktop** (latest stable)" in all 11 locales. The plugin is `isDesktopOnly: false`, and v1.31.0 made mobile streaming the default — the sentence was turning away half the audience.
+  - *About* said "Twelve supported LLM providers". Twelve is the landing-page grid's selection, not the support count (15+ named). The sentence now states the support envelope instead of a number.
+  - *Trust* items 2 and 3 were wrong in opposite directions: "Your notes are never **read**" denies the product's core behaviour, and "Nothing leaves your machine … never makes an outbound request" is false with a cloud provider and contradicted the privacy FAQ on the same page. The block is now four verifiable behaviours (writes only under `wiki/`, notes never edited, keys in the system keychain, no server or analytics); the retention caveat stays in the FAQ where it was already accurate.
+  - *Providers context note* said long-context models "read your whole wiki in one pass". v1.30.0 fits the answer context to 8,192 tokens, so the honest claim is "whole pages at once, not fragments".
+  - *`llms.txt`* still said `v1.25.9`, "16 entries" for the model guide, and the retired `Lex+PPR / LLM+PPR / LLM+KB` arm labels — the file AI crawlers read was four releases behind. Rewritten for v1.33.0, including the graph command, the 8,192-token budget and the MinerU exception.
+  - *Two i18n posts*: `multilingual-wiki` updated to 14 everywhere; `eight-languages` kept as the v1.8.0 record but given a dated update note, because a pipeline article that is wrong about today's count teaches the wrong thing.
+- **Voice pass** (added 2026-12-04, same cycle): the site read as machine-written, and the fix was structural rather than lexical — six habits, not six words. Documented in `VOICE.md`, which is now the standard every string is measured against.
+  - *Landing page, all 11 locales, rewritten by hand.* Hero ("You took the notes. / It finishes them."), the before/after pairs (each now a situation with a consequence instead of four clipped fragments), twelve feature cards retitled from adjectives to what the thing does ("Links that survive edits", "One button for the mess"), Trust items cut to ten words each, FAQ questions rephrased the way people ask them, CTA and blog teaser. Every translation is a native rewrite, not a translation: the Chinese hero is "笔记还是你写。/ 剩下的交给它。", not a calque.
+  - *Twenty older blog posts retrofitted, EN + ZH.* The blog had two voices: the eleven newest posts sounded like a person, the twenty older ones sounded like an outline — definitional headings ("Three Burdens of Manual Wiki Maintenance"), `## Next Steps` in nine posts, `## Practical Tips` in four, a bold label opening every other paragraph. All twenty now open on a situation, carry claim-shaped headings, and lose 13-25% of their words. The eleven newest were left alone because they were already right.
+  - *Homepage and About metadata* (11 locales) rewritten from keyword strings ("free, local-first, open source") to a sentence a person would say.
+  - *About pages* (11 locales): prose pass, no new claims; contributor block untouched.
+  - *Hero type*, ja/ko only: those scripts wrap between characters, so the measure that gives English one line gave Japanese six. One type tier down, a wider measure, and `word-break: auto-phrase` for Japanese, which stops the headline breaking inside a phrase ("あ / なたです").
+  - *The standard is enforceable by reading one file.* `VOICE.md` names the six habits (symmetry, negation as personality, enumerative scaffolding, bold lead-ins, abstract nouns, uniform temperature), gives the voice for blog and landing separately, and ends with the self-check: which sentence here could only have been written by someone who has used this plugin?
+
+- **Licence story finished**: the README's own footer still said `MIT`, and the repository had no `LICENSE` file at all — the site advertised Apache-2.0 while its source was unlicensed. `LICENSE` (Apache-2.0, from the plugin repo), `package.json`'s `license` field and the README section now agree with the hero foot rule and the JSON-LD.
+
+- **Voice guard added**: `tests/copy-voice.test.ts` (9 cases) turns `VOICE.md` into assertions — templated H2s ("Next Steps", "Practical Tips", "Step N", count-only headings), bold lead-ins on the same line as prose, the banned vocabulary (seamless/robust/unlock/…), card and Trust word limits, hero lines built from repeated negation, and the existence of the standard itself. It caught 114 bold lead-ins across 19 posts on first run, which is what a guard is for.
+
+- **Guard added**: `tests/product-facts.test.ts` (9 cases) derives the version from `package.json`, asserts the licence and hero footline, scans every locale file for a language count that disagrees with `PRODUCT.outputLanguages`, and fails if any source string reintroduces "Obsidian · MIT". `npm run gate` now catches this class of drift instead of a reader finding it.
+- **Out of scope** (kept in plugin CHANGELOG / docs, per AGENTS.md rule #3):
+  - Engineering metrics: 131 commits, 328 files, bundle 4.99 → 2.84 MB, the co-citation share measurements, TypeScript 6 strict, the architecture ratchet.
+  - Per-version announcement posts for 1.30–1.32 — four posts for one gap is noise; the combined post carries the four themes.
+  - Settings-level work with no landing-page surface: `streamIngest` modes, Extraction Focus / Additional Content Rules, `sourceLemma` opt-out, output-ceiling internals.
+  - Three new site locales (`nl`, `pl`, `th`). The site stays at 11; the plugin's 14 is stated as a product fact in the FAQ and in the chips. Translating three locales well is a release of its own, and shallow translations would undercut the claim.
+- **Verification**: `npm run gate` 4/4 green — tsc, eslint 0/0, vitest **66/66** (48 parity + 9 product facts + 9 voice guards), astro build **86 pages** (82 + 2 posts × 2 locales). Locale parity holds with the existing single `KNOWN_GAPS` entry (`perTaskModelsTitle`).
+
 ## v1.29.0-web — 2026-10 · plugin v1.29.0
 
 Jump sync covering `v1.27.0-web` → plugin `v1.29.0` (two MINORs and two PATCHes: 1.27.1, 1.27.2, 1.28.0, 1.29.0 — 212 commits, ~524 files). The site never tracked `v1.28.0`, so this version folds both MINORs into one announcement rather than backfilling a thin post for a release whose every capability is off by default. Planning, exclusions and per-workstream acceptance criteria are recorded in `ROADMAP.md`.

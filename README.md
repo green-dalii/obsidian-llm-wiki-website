@@ -41,8 +41,8 @@ src/
 │   │   ├── ProgressBar.astro    # Top scroll progress bar (2px, fixed)
 │   │   ├── Hero.astro
 │   │   ├── Comparison.astro
-│   │   ├── Features.astro       # 6 feature cards + 8 capability tags
-│   │   ├── Trust.astro          # Traceability + finalization + contradiction surfacing
+│   │   ├── Features.astro       # 8 feature cards + capability chips
+│   │   ├── Trust.astro          # Four verifiable guarantees (writes only under wiki/, keys in keychain, no server)
 │   │   ├── Providers.astro      # 12-provider LLM grid + BYOAI pillars
 │   │   ├── Ecosystem.astro      # Graph View, Web Clipper, Dataview, Git, Marp, Canvas
 │   │   ├── Install.astro
@@ -57,6 +57,7 @@ src/
 │   ├── MacWindow.tsx            # Reusable macOS-style window chrome
 │   └── BoldLink.tsx             # Bold inline link used in scenario chat
 ├── data/
+│   ├── product.ts                # Product facts in one place (licence, language count, versions)
 │   └── graphLayouts.ts           # WikiDemo scenario graph layouts (positions)
 ├── hooks/
 │   └── useGraphPhysics.ts        # Graph physics hook for WikiGraphStage
@@ -66,8 +67,8 @@ src/
 │   └── BlogPostLayout.astro      # Blog post — three-column (TOC | content | related)
 ├── content.config.ts             # Content Collections: blog + blog-zh schemas
 ├── content/
-│   ├── blog/                     # 20 EN posts
-│   └── blog-zh/                  # 20 ZH posts
+│   ├── blog/                     # 31 EN posts
+│   └── blog-zh/                  # 31 ZH posts
 ├── i18n/
 │   ├── astro.ts                  # exports translations + getT() helpers
 │   └── locales/
@@ -112,13 +113,13 @@ src/
 
 The interactive 5-step WikiDemo uses scenario data that lives in its own i18n layer: `src/i18n/locales/scenarios/`. This decouples business content from React. Each scenario has:
 
-- 6 locales × 6 scenarios = 66 fully-translated scenario files
+- 11 locales × 6 scenarios = 66 fully-translated scenario files
 - `chatAnswerLead.text` uses `[[token]]` markers that the component layer parses and renders as bold wiki-style links
 - Scenarios are referenced by `ScenarioId` (`daily-life`, `reading`, `inspiration`, `creation`, `academic`, `business`); `graphLayouts.ts` provides canvas positions keyed by id
 
 ## Blog
 
-20 EN + 20 ZH posts organized by 3 user-centric tags (no `i18n` tag — multilingual content is a product feature under `getting-started`).
+31 EN + 31 ZH posts organized by 3 user-centric tags (no `i18n` tag — multilingual content is a product feature under `getting-started`).
 
 | Tag (EN) | Tag (ZH) | User mindset |
 |----------|----------|--------------|
@@ -150,7 +151,7 @@ npm run dev       # Start Astro dev server at http://localhost:3000
 npm run build     # Production build → dist/
 npm run preview   # Preview production build
 npm run lint      # ESLint
-npx vitest run    # i18n parity tests (currently 48/48 passing)
+npx vitest run    # i18n parity + product-fact + voice guards (66/66 passing)
 ```
 
 **Before considering work complete:**
@@ -189,6 +190,7 @@ that makes the entries non-monotonic.
 ## Documentation
 
 - **Project instructions**: [AGENTS.md](AGENTS.md)
+- **Copy standard**: [VOICE.md](VOICE.md) — the voice, the six habits that read as machine-written, and the self-check
 - **Version history**: [CHANGELOG.md](CHANGELOG.md)
 - **Active sync plan**: [ROADMAP.md](ROADMAP.md)
 - **Deployment guide**: [docs/cloudflare-pages-deployment.md](docs/cloudflare-pages-deployment.md)
@@ -196,4 +198,6 @@ that makes the entries non-monotonic.
 
 ## License
 
-MIT
+Apache-2.0. The full text is in [LICENSE](LICENSE). The plugin this site documents is the
+same project under the same licence; its contributor record is in the plugin repository's
+[NOTICE](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/NOTICE).
