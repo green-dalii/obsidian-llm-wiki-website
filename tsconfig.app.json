@@ -5,7 +5,11 @@
     "useDefineForClassFields": true,
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "module": "ESNext",
-    "types": ["vite/client"],
+    // "astro/client" carries the ambient declarations for the virtual modules
+    // (astro:content and friends). Without it, typechecking this project reports
+    // every one of them as a missing module, which is why this project was never
+    // the one the gate ran.
+    "types": ["vite/client", "astro/client"],
     "skipLibCheck": true,
 
     "baseUrl": ".",

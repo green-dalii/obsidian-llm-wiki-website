@@ -18,8 +18,11 @@ step() { printf "\n${CYAN}── %s ──${NC}\n" "$1"; }
 
 START=$(date +%s)
 
-step "1/4  TypeScript  (tsc --noEmit)"
-if npx tsc --noEmit 2>&1; then
+step "1/4  TypeScript  (tsc -p tsconfig.app.json)"
+# The root tsconfig has files:[] and only project references, so a bare
+# `tsc --noEmit` typechecks nothing and passes against a broken locale file.
+# The app project owns src/ and .astro/ and is the real check.
+if npx tsc -p tsconfig.app.json 2>&1; then
   ok "tsc passed"
 else
   fail "tsc failed"
