@@ -1,5 +1,6 @@
 ---
 import { translations } from '../../i18n/astro';
+import { HERO_FOOTLINE } from '../../data/product';
 import HeroBackgroundIsland from '../HeroBackgroundIsland';
 
 interface Props {
@@ -7,6 +8,14 @@ interface Props {
 }
 const { locale = 'en' } = Astro.props;
 const tMap: Record<string, any> = translations; const t = tMap[locale] || translations.en;
+
+// Japanese and Korean wrap between characters rather than between words, so the
+// 16ch measure that gives English a single tight line gives them five. Drop one
+// type tier and widen the measure for those two locales only.
+const wrapPerCharacter = locale === 'ja' || locale === 'ko';
+const titleClass = wrapPerCharacter
+  ? 'font-display text-display-l text-ink max-w-[24ch] mb-7'
+  : 'font-display text-display-xl text-ink max-w-[16ch] mb-7';
 ---
 
 <section class="relative min-h-[calc(100svh-3.5rem)] w-full overflow-hidden flex flex-col">
@@ -34,7 +43,7 @@ const tMap: Record<string, any> = translations; const t = tMap[locale] || transl
       </a>
     </div>
 
-    <h1 class="font-display text-display-xl text-ink max-w-[16ch] mb-7">
+    <h1 class={titleClass}>
       <span class="hero-line" style="--i:1"><span>{t.hero.title1}</span></span>
       <span class="hero-line" style="--i:2"><span>{t.hero.title2}</span></span>
     </h1>
@@ -72,7 +81,7 @@ const tMap: Record<string, any> = translations; const t = tMap[locale] || transl
         {t.hero.scrollHint}
       </span>
       <span class="hidden sm:block text-[10px] font-mono text-ink-3 tracking-[0.14em]">
-        Obsidian · MIT · v1.29
+        {HERO_FOOTLINE}
       </span>
     </div>
   </div>
