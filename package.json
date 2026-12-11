@@ -12,11 +12,13 @@
     "test": "vitest",
     "test:run": "vitest run",
     "typecheck": "tsc --noEmit",
+    "generate:llms": "node scripts/generate-llms-full.mjs",
     "gate": "bash scripts/gate.sh",
     "astro": "astro"
   },
   "dependencies": {
     "@astrojs/mdx": "^5.0.6",
+    "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.2",
     "@iconify-json/lucide": "^1.2.116",
     "@tailwindcss/typography": "^0.5.19",
