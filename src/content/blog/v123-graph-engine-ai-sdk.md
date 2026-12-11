@@ -27,7 +27,7 @@ Welcome note for new vaults. When you install v1.23 in a vault that doesn't have
 
 ## How the architecture got decided
 
-This was the most consequential single change to Query Wiki since v1.0, and we didn't decide it in private. [Discussion #235](https://github.com/green-dalii/obsidian-llm-wiki/discussions/235) ran for four days in public, with two community members whose contributions shaped the architecture in ways I wouldn't have arrived at alone.
+This was the most consequential single change to Query Wiki since v1.0, and we didn't decide it in private. [Discussion #235](https://github.com/GD4AI/obsidian-llm-wiki/discussions/235) ran for four days in public, with two community members whose contributions shaped the architecture in ways I wouldn't have arrived at alone.
 
 The thread started from a sharp framing: every `[[wiki-link]]` between pages is *itself* an embedding. The LLM, at ingest time, asserts "these pages are related." A graph is just the embeddings, with the inference precomputed by an upstream model that happens to be very good at this task. So the question was never "graph vs embeddings" — it was "do we re-run that inference on demand, or do we walk the graph we already have?"
 
@@ -41,7 +41,7 @@ The third thread — **cold start** — turned out to be two problems, not one. 
 
 The five-way collapse — hub detection, link distinctiveness, query retrieval, dead-link hub check, and the old "Tier C" traversal — all reduce to a single Monte Carlo PPR primitive. The discussion thread estimated roughly 80 LOC for the core, plus ~50 LOC for hub detection and ~30 LOC for the section extractor that replaced an LLM call per query.
 
-If you want to read the full conversation, [Discussion #235](https://github.com/green-dalii/obsidian-llm-wiki/discussions/235) has every argument, including the ones we rejected.
+If you want to read the full conversation, [Discussion #235](https://github.com/GD4AI/obsidian-llm-wiki/discussions/235) has every argument, including the ones we rejected.
 
 ## Provider-version regressions are over
 
@@ -61,7 +61,7 @@ Both are contributors to v1.24.0, in the same Discussion thread, in public.
 - **v1.23.2 PATCH is in flight.** Two UX gaps surfaced by community member jameses-cyber: a setting to silence the progress notice during periodic background lint, and a setting for whether the final query response scrolls you to the top or leaves you at the bottom. Both filed with reproductions, both approved, both batched.
 - **v1.24.0 MINOR is in design.** PDF source ingest and source-revision awareness — both have open Discussion threads shaping the shape of the API. Hub-retirement lint wiring is also planned here.
 
-If you want to follow along, [Discussions](https://github.com/green-dalii/obsidian-llm-wiki/discussions) is where decisions get made before they're coded.
+If you want to follow along, [Discussions](https://github.com/GD4AI/obsidian-llm-wiki/discussions) is where decisions get made before they're coded.
 
 ## Getting started
 
@@ -77,8 +77,8 @@ Personalized PageRank is the citation-analysis tradition, applied to the graph y
 
 Three practical reasons we chose the graph: most providers most users actually run (DeepSeek, GLM, MiniMax, Ollama, LM Studio, Anthropic) don't expose an embeddings endpoint at all; a 2,000-page embedding index is roughly 12 MB of per-vault state that has to be versioned and migrated on model change; and the signal is already in the vault. Embeddings are reserved for the cases the graph can't see — newly added pages, cross-lingual queries, vocabulary drift. Smaller and more opt-in, not the default.
 
-Methodology: tuning data: 910 pages, 5,862 directed edges, 99.9% of pages in a single connected component, contributed as anonymized degree distributions. Parameters: 3,000 random walks per query, walk length 20, damping 0.05. Cost: ~500K floating-point operations per query, run in a web worker. Reference embedding model: [bge-m3](https://huggingface.co/BAAI/bge-m3). Architecture discussion: [Discussion #235](https://github.com/green-dalii/obsidian-llm-wiki/discussions/235). Methodology and topology numbers are linked from there.
+Methodology: tuning data: 910 pages, 5,862 directed edges, 99.9% of pages in a single connected component, contributed as anonymized degree distributions. Parameters: 3,000 random walks per query, walk length 20, damping 0.05. Cost: ~500K floating-point operations per query, run in a web worker. Reference embedding model: [bge-m3](https://huggingface.co/BAAI/bge-m3). Architecture discussion: [Discussion #235](https://github.com/GD4AI/obsidian-llm-wiki/discussions/235). Methodology and topology numbers are linked from there.
 
 ---
 
-- Install: [Obsidian Community Plugin](https://obsidian.md/plugins?id=karpathywiki) · [v1.23.1 release notes](https://github.com/green-dalii/obsidian-llm-wiki/releases/tag/1.23.1) · [Apache 2.0 license change](https://github.com/green-dalii/obsidian-llm-wiki/discussions/237)
+- Install: [Obsidian Community Plugin](https://obsidian.md/plugins?id=karpathywiki) · [v1.23.1 release notes](https://github.com/GD4AI/obsidian-llm-wiki/releases/tag/1.23.1) · [Apache 2.0 license change](https://github.com/GD4AI/obsidian-llm-wiki/discussions/237)

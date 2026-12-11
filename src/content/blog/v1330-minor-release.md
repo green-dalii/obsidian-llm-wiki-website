@@ -66,4 +66,4 @@ Two related changes in maintenance: a page that **moved** no longer reads as an 
 - **Already installed?** **Obsidian → Settings → Community plugins → Update**. One click.
 - **New?** **Obsidian → Settings → Community plugins → Browse → search "Karpathy LLM Wiki" → Enable**, or use the [Add to Obsidian](/) button on the home page.
 
-Release notes for each version live on GitHub: [1.30.0](https://github.com/green-dalii/obsidian-llm-wiki/releases/tag/1.30.0), [1.31.0](https://github.com/green-dalii/obsidian-llm-wiki/releases/tag/1.31.0), [1.32.0](https://github.com/green-dalii/obsidian-llm-wiki/releases/tag/1.32.0), [1.33.0](https://github.com/green-dalii/obsidian-llm-wiki/releases/tag/1.33.0).
+Release notes for each version live on GitHub: [1.30.0](https://github.com/GD4AI/obsidian-llm-wiki/releases/tag/1.30.0), [1.31.0](https://github.com/GD4AI/obsidian-llm-wiki/releases/tag/1.31.0), [1.32.0](https://github.com/GD4AI/obsidian-llm-wiki/releases/tag/1.32.0), [1.33.0](https://github.com/GD4AI/obsidian-llm-wiki/releases/tag/1.33.0).

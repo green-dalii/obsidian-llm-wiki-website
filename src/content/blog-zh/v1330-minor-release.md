@@ -66,4 +66,4 @@ v1.30.0 重写了查询提示词「允许主张什么」。链接规则被写了
 - **已经装了？** **Obsidian → 设置 → 第三方插件 → 更新**，点一下。
 - **还没装？** **Obsidian → 设置 → 第三方插件 → 浏览 → 搜「Karpathy LLM Wiki」 → 启用**，或者用首页的 [添加到 Obsidian](/) 按钮。
 
-各版本的发布说明在 GitHub 上：[1.30.0](https://github.com/green-dalii/obsidian-llm-wiki/releases/tag/1.30.0)、[1.31.0](https://github.com/green-dalii/obsidian-llm-wiki/releases/tag/1.31.0)、[1.32.0](https://github.com/green-dalii/obsidian-llm-wiki/releases/tag/1.32.0)、[1.33.0](https://github.com/green-dalii/obsidian-llm-wiki/releases/tag/1.33.0)。
+各版本的发布说明在 GitHub 上：[1.30.0](https://github.com/GD4AI/obsidian-llm-wiki/releases/tag/1.30.0)、[1.31.0](https://github.com/GD4AI/obsidian-llm-wiki/releases/tag/1.31.0)、[1.32.0](https://github.com/GD4AI/obsidian-llm-wiki/releases/tag/1.32.0)、[1.33.0](https://github.com/GD4AI/obsidian-llm-wiki/releases/tag/1.33.0)。

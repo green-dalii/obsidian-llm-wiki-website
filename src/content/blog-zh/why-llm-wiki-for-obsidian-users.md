@@ -69,4 +69,4 @@ related: ["obsidian-basics", "introducing-llm-wiki", "first-100-pages"]
 
 真正会变多的是产出。本来会停在碎片状态的笔记变成了页面，因为从脑子里的一个想法到一页 wiki，只隔着一条命令和十五秒。
 
-从安装到第一次摄入的完整步骤在[入门必读（3）：认识 Karpathy LLM Wiki](/zh/blog/posts/introducing-llm-wiki)，源码在 [GitHub](https://github.com/green-dalii/obsidian-llm-wiki)。
+从安装到第一次摄入的完整步骤在[入门必读（3）：认识 Karpathy LLM Wiki](/zh/blog/posts/introducing-llm-wiki)，源码在 [GitHub](https://github.com/GD4AI/obsidian-llm-wiki)。

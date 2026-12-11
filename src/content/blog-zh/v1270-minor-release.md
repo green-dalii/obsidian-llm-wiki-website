@@ -25,7 +25,7 @@ v1.27.0 发布了。插件已经装着的，在 **Obsidian → Settings → Comm
 - **SSO**。标准「用工作账号登录」流程。在 Settings → Provider → Bedrock 点 **Sign in with AWS SSO**，把浏览器里显示的验证码粘过去，就完事了。剩下的插件在后台处理。
 - **IAM**。静态访问密钥，给没有 SSO 的环境用——CI runner、定时批处理。和所有其他凭据一样存在 Obsidian SecretStorage 里。
 
-原来的 **API key** 模式行为没变。你本来就在用 API key 的话，继续用就好。选哪种模式，Settings 里那一行就只问这一种真正需要的字段。完整走法见 [插件 README 的 Bedrock 章节](https://github.com/green-dalii/obsidian-llm-wiki#aws-bedrock--three-auth-modes-v1270-425)。
+原来的 **API key** 模式行为没变。你本来就在用 API key 的话，继续用就好。选哪种模式，Settings 里那一行就只问这一种真正需要的字段。完整走法见 [插件 README 的 Bedrock 章节](https://github.com/GD4AI/obsidian-llm-wiki#aws-bedrock--three-auth-modes-v1270-425)。
 
 SSO 流程目前仅桌面端可用。移动端在路上；如果你的工作流依赖它，请开个 Issue 把场景说清楚。
 
@@ -53,4 +53,4 @@ v1.27.0 把这个默认关掉了。如果源笔记提到了一个解析不到的
 - **已经装着？** **Obsidian → Settings → Community plugins → Update**。点一下。
 - **新用户？** **Obsidian → Settings → Community plugins → Browse → 搜「Karpathy LLM Wiki」 → Enable**，或者用首页的 [Add to Obsidian](/) 按钮。
 
-完整发布说明（含工程细节）见 [v1.27.0 release 页面](https://github.com/green-dalii/obsidian-llm-wiki/releases/tag/1.27.0)，维护者自己的总结在 [Discussion #555](https://github.com/green-dalii/obsidian-llm-wiki/discussions/555)。
+完整发布说明（含工程细节）见 [v1.27.0 release 页面](https://github.com/GD4AI/obsidian-llm-wiki/releases/tag/1.27.0)，维护者自己的总结在 [Discussion #555](https://github.com/GD4AI/obsidian-llm-wiki/discussions/555)。

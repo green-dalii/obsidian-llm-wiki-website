@@ -49,6 +49,6 @@ Andrej Karpathy 在 2026 年 4 月 4 日[把这个想法写了出来](https://gi
 
 ## 许可、源码，以及你的笔记去哪了
 
-Apache-2.0，源码在 [GitHub](https://github.com/green-dalii/obsidian-llm-wiki)。笔记留在 vault 里。摄入或提问的时候，文字会发给你配置的那家服务商，除此之外不发往别处。
+Apache-2.0，源码在 [GitHub](https://github.com/GD4AI/obsidian-llm-wiki)。笔记留在 vault 里。摄入或提问的时候，文字会发给你配置的那家服务商，除此之外不发往别处。
 
 > **2026 年 7 月更新。** 许可证从 MIT 换成 Apache-2.0 + DCO。你 vault 里的插件没有任何变化。[改了什么，为什么改](/zh/blog/posts/license-apache-2/)。

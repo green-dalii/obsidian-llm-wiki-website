@@ -188,4 +188,4 @@ auto_maintenance:
 
 小库大部分不用动。100 页以下那一档只动两处：监听延迟压到 1 秒，巡检放到 8 小时，其余全是默认值。
 
-问题真的堆起来了，[Smart Fix All](/zh/blog/posts/smart-fix-all) 一次点击按因果顺序修完，并给出动了什么的报告。源码在 [GitHub](https://github.com/green-dalii/obsidian-llm-wiki)。
+问题真的堆起来了，[Smart Fix All](/zh/blog/posts/smart-fix-all) 一次点击按因果顺序修完，并给出动了什么的报告。源码在 [GitHub](https://github.com/GD4AI/obsidian-llm-wiki)。

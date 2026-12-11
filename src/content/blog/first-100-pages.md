@@ -38,4 +38,4 @@ The Ingestion Report lists entities extracted, pages created, links established.
 
 ## Before you scale up
 
-Start cheap and move up only if pages come out thin. When Lint reports missing aliases, run Complete Aliases. `wiki/log.md` records every operation; that is where to look when a page came out wrong. Source is on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).
+Start cheap and move up only if pages come out thin. When Lint reports missing aliases, run Complete Aliases. `wiki/log.md` records every operation; that is where to look when a page came out wrong. Source is on [GitHub](https://github.com/GD4AI/obsidian-llm-wiki).

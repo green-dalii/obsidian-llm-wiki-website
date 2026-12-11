@@ -33,7 +33,7 @@ series: "announcement"
 
 往后，新贡献默认 Apache 2.0。机制是 commit 信息里的一行 `Signed-off-by:`——一句话声明你写了这些代码，或有权提交它。Linux 内核用的就是这套 DCO。全文在新的 CONTRIBUTING.md 段落里；一句话：`git commit` 加 `-s`，这行会自动加上。
 
-如果你反对这项变更（任何理由都行），请在 [Discussion #237](https://github.com/green-dalii/obsidian-llm-wiki/discussions/237) 留评论。具体顾虑我很乐意谈。变更已经在 main 上落地了，但记录开着，你的意见重要。
+如果你反对这项变更（任何理由都行），请在 [Discussion #237](https://github.com/GD4AI/obsidian-llm-wiki/discussions/237) 留评论。具体顾虑我很乐意谈。变更已经在 main 上落地了，但记录开着，你的意见重要。
 
 ## NOTICE 文件背后的人
 
@@ -42,7 +42,7 @@ Apache 2.0 附带的 NOTICE 是个小而具体的东西：列出为这个仓库�
 代码贡献者（按 commit 历史顺序，不是权威顺序）：
 
 - **Greener-Dalii**——维护者。架构、摄入流水线、检索级联、AI-SDK 迁移、多文件摄入、欢迎页、枢纽页（hub）生命周期框架、Sponsor 区块。
-- **@DocTpoint**——hub-retirement 结晶信号（[PR #215](https://github.com/green-dalii/obsidian-llm-wiki/pull/215)），175 LOC + 12 单元测试 + 136 LOC 集成测试。也推动了枢纽页生命周期框架，塑造了 v1.23 的冷启动分类。
+- **@DocTpoint**——hub-retirement 结晶信号（[PR #215](https://github.com/GD4AI/obsidian-llm-wiki/pull/215)），175 LOC + 12 单元测试 + 136 LOC 集成测试。也推动了枢纽页生命周期框架，塑造了 v1.23 的冷启动分类。
 - **@Indexed-Apogrypha**——source-slug fingerprint 修复，以及几次高质量的 Issue 复现，专门针对服务商版本回归这类问题。
 - **@dmarchevsky**——多个 PR 的 review 反馈。
 - **@FrancoTampieri**——意大利语本地化，v1.22 的第 10 种语言。README 里现在记着的「贡献者驱动」先例，是他开的。
@@ -69,10 +69,10 @@ Apache 2.0 附带的 NOTICE 是个小而具体的东西：列出为这个仓库�
 - **如果你是用户**，你什么都不用做。插件和之前完全一样。
 - **如果你贡献过代码**，你的贡献保留 MIT。你后续的 commit 应加 `Signed-off-by:` 行——`git commit -s` 自动加。
 - **如果你维护 MIT fork**，你的 fork 保留 MIT。这项变更不强制你这边做任何重新许可。
-- **如果你有问题或顾虑**，开放讨论在 [Discussion #237](https://github.com/green-dalii/obsidian-llm-wiki/discussions/237)。
+- **如果你有问题或顾虑**，开放讨论在 [Discussion #237](https://github.com/GD4AI/obsidian-llm-wiki/discussions/237)。
 
 ---
 
-源：[LICENSE](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/LICENSE) · [NOTICE](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/NOTICE) · [CONTRIBUTING.md](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/CONTRIBUTING.md) · [Discussion #237](https://github.com/green-dalii/obsidian-llm-wiki/discussions/237)
+源：[LICENSE](https://github.com/GD4AI/obsidian-llm-wiki/blob/main/LICENSE) · [NOTICE](https://github.com/GD4AI/obsidian-llm-wiki/blob/main/NOTICE) · [CONTRIBUTING.md](https://github.com/GD4AI/obsidian-llm-wiki/blob/main/CONTRIBUTING.md) · [Discussion #237](https://github.com/GD4AI/obsidian-llm-wiki/discussions/237)
 
-安装：[Obsidian 社区插件](https://obsidian.md/plugins?id=karpathywiki) · [v1.23.1 发布说明](https://github.com/green-dalii/obsidian-llm-wiki/releases/tag/1.23.1)
+安装：[Obsidian 社区插件](https://obsidian.md/plugins?id=karpathywiki) · [v1.23.1 发布说明](https://github.com/GD4AI/obsidian-llm-wiki/releases/tag/1.23.1)

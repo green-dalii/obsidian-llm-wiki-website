@@ -173,4 +173,4 @@ Smart Fix All（v1.7.11）处理结构问题：重复页面、死链、孤立页
 
 这些内容最初是怎么被提取出来的，是下一篇的事：[深入解析（5）：五个 YAML 文件决定提取什么](/zh/blog/posts/schema-layer-deep-dive/)。一个贴合你领域的 Schema，能在矛盾出现之前挡掉一部分。
 
-源码在 [GitHub](https://github.com/green-dalii/obsidian-llm-wiki)。
+源码在 [GitHub](https://github.com/GD4AI/obsidian-llm-wiki)。

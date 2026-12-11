@@ -35,4 +35,4 @@ v1.2.0 把代码拆成九个专注模块，`main.ts` 缩到 305 行，少了 90%
 
 wiki 从此是可以问的。
 
-代码在 [GitHub](https://github.com/green-dalii/obsidian-llm-wiki)。
+代码在 [GitHub](https://github.com/GD4AI/obsidian-llm-wiki)。

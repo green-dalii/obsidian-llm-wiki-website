@@ -74,4 +74,4 @@ While that was being fixed, a second thing was found and fixed with it. Some set
 - **Already installed?** **Obsidian → Settings → Community plugins → Update**. One click.
 - **New?** **Obsidian → Settings → Community plugins → Browse → search "Karpathy LLM Wiki" → Enable**, or use the [Add to Obsidian](/) button on the home page.
 
-Release notes for both versions live on the [v1.29.0](https://github.com/green-dalii/obsidian-llm-wiki/releases/tag/1.29.0) and [v1.28.0](https://github.com/green-dalii/obsidian-llm-wiki/releases/tag/1.28.0) pages. The retrieval rewrite has its own piece: [Inside the System (7): Inside the Query Pipeline](/blog/posts/query-engine-pipeline/).
+Release notes for both versions live on the [v1.29.0](https://github.com/GD4AI/obsidian-llm-wiki/releases/tag/1.29.0) and [v1.28.0](https://github.com/GD4AI/obsidian-llm-wiki/releases/tag/1.28.0) pages. The retrieval rewrite has its own piece: [Inside the System (7): Inside the Query Pipeline](/blog/posts/query-engine-pipeline/).

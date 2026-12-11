@@ -19,7 +19,7 @@ The decision we made during the v1.23.0 design cycle was to collapse three retri
 2. **Hub identification.** “Which pages do many other pages link to? Those are the central nodes.” (Closes Issue #117.)
 3. **Link distinctiveness scoring.** “Are these `[[link]]`s in the `## Related` section actually saying different things, or are they pointing at the same neighborhood through different paths?” (Closes Issue #157 / #175.)
 
-The discussion thread that decided this is [Discussion #235](https://github.com/green-dalii/obsidian-llm-wiki/discussions/235) — four days of public reasoning between three engineers, with @DocTpoint introducing Monte Carlo PPR as the proposal that made top-k retrieval possible at a constant cost per query.
+The discussion thread that decided this is [Discussion #235](https://github.com/GD4AI/obsidian-llm-wiki/discussions/235) — four days of public reasoning between three engineers, with @DocTpoint introducing Monte Carlo PPR as the proposal that made top-k retrieval possible at a constant cost per query.
 
 The collapse turned out to be clean. One `personalizedPageRank(graph, seed, options)` function. ~80 lines of core code. ~50 lines for hub detection. ~30 lines for the section extractor that replaced an LLM call per query. Every consumer above reads off the same primitive.
 
@@ -53,7 +53,7 @@ For a 2,000-page vault with ~12,000 edges, that’s 100,000 edge operations per 
 
 ## Why We Sample Instead Of Solve
 
-[Fogaras et al., 2005 — *Towards Scaling Fully Personalized PageRank*](https://www-cs.stanford.edu/tdang/papers/fogaras05ppr.pdf) is the paper that introduced the idea we adopted. The key insight, as @DocTpoint summarized in [#235](https://github.com/green-dalii/obsidian-llm-wiki/discussions/235):
+[Fogaras et al., 2005 — *Towards Scaling Fully Personalized PageRank*](https://www-cs.stanford.edu/tdang/papers/fogaras05ppr.pdf) is the paper that introduced the idea we adopted. The key insight, as @DocTpoint summarized in [#235](https://github.com/GD4AI/obsidian-llm-wiki/discussions/235):
 
 > For top-k retrieval we don’t need the stationary distribution. We need to know which pages the walker visits most. *Sample* the walk rather than solve it.
 
@@ -75,7 +75,7 @@ This is **Monte Carlo Personalized PageRank**, and it has the property that made
 
 A 200-page vault costs the same per query as a 2,000-page vault, because we never iterate over the graph; we walk into it. Per-query floating-point operations are dominated by `K × L` RNG samples and array lookups on the seed’s outgoing edges, regardless of how many nodes exist that we never touch.
 
-For our final tuned parameters — `K = 3,000` walks, `L = 20` steps, `damping = 0.05` — the per-query cost is ~500,000 floating-point operations in our [REAL_VAULT_EVAL.md](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/src/__tests__/fixtures/wikis/sample-50page/REAL_VAULT_EVAL.md). That number does not change as the vault grows, until it grows to the point where the walker can’t reach the seed’s neighborhood in 20 steps.
+For our final tuned parameters — `K = 3,000` walks, `L = 20` steps, `damping = 0.05` — the per-query cost is ~500,000 floating-point operations in our [REAL_VAULT_EVAL.md](https://github.com/GD4AI/obsidian-llm-wiki/blob/main/src/__tests__/fixtures/wikis/sample-50page/REAL_VAULT_EVAL.md). That number does not change as the vault grows, until it grows to the point where the walker can’t reach the seed’s neighborhood in 20 steps.
 
 There are three properties that come with the algorithm that are not true of power iteration. These matter:
 
@@ -87,7 +87,7 @@ The v1.23.0 tuning cycle converged on `L = 20` as the sweet spot for vaults in t
 
 ## The 100 Lines That Do It
 
-Here is the entire v1.23 core PPR function, extracted from [`src/core/monte-carlo-ppr.ts`](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/src/core/monte-carlo-ppr.ts) (the file has comments; this strip-down is what the function does):
+Here is the entire v1.23 core PPR function, extracted from [`src/core/monte-carlo-ppr.ts`](https://github.com/GD4AI/obsidian-llm-wiki/blob/main/src/core/monte-carlo-ppr.ts) (the file has comments; this strip-down is what the function does):
 
 ```typescript
 export function personalizedPageRank(
@@ -179,7 +179,7 @@ The takeaway for tuning the next version: don’t just throw compute at the algo
 
 ### 1. Hub Detection (Issue #117)
 
-[`src/core/hub-detection.ts`](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/src/core/hub-detection.ts) wraps PPR. The signature is `detectHubs(graph, options?): Hub[]`.
+[`src/core/hub-detection.ts`](https://github.com/GD4AI/obsidian-llm-wiki/blob/main/src/core/hub-detection.ts) wraps PPR. The signature is `detectHubs(graph, options?): Hub[]`.
 
 The algorithm is the “why not just use in-degree” case from the design discussion. Pure in-degree answers “what’s been linked a lot in the past?” — static. PPR from a query seed answers “what’s most relevant to this query right now?” — dynamic. The two are different signals, and the hub that matters for *this* query is the one with both.
 
@@ -197,7 +197,7 @@ What was deliberately *not* shipped: clustering-coefficient-based hub *retiremen
 
 This is the consumer that surprises people. “Distinctiveness” asks: *are these `[[link]]`s in a hub page’s `## Related` section actually saying different things?*
 
-[`src/core/hub-link-distinctiveness.ts`](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/src/core/hub-link-distinctiveness.ts) does this by checking, *for each pair* of related targets, how reachable each one is from the other through the graph. Two targets that mutually reach each other through short walks are redundant — they’re providing overlapping information about the hub. Two targets that don’t are providing distinct aspects.
+[`src/core/hub-link-distinctiveness.ts`](https://github.com/GD4AI/obsidian-llm-wiki/blob/main/src/core/hub-link-distinctiveness.ts) does this by checking, *for each pair* of related targets, how reachable each one is from the other through the graph. Two targets that mutually reach each other through short walks are redundant — they’re providing overlapping information about the hub. Two targets that don’t are providing distinct aspects.
 
 ```typescript
 for (const t of relatedTargets) {
@@ -219,7 +219,7 @@ The output is a per-target `distinctivenessScore` in [0, 1] and a hub-level reco
 
 ### 3. Query-Time Retrieval (Discussion #235 Q3)
 
-This is the consumer the user feels. The `ppr-cascade` module ([`src/core/ppr-cascade.ts`](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/src/core/ppr-cascade.ts)) is a three-arm cascade:
+This is the consumer the user feels. The `ppr-cascade` module ([`src/core/ppr-cascade.ts`](https://github.com/GD4AI/obsidian-llm-wiki/blob/main/src/core/ppr-cascade.ts)) is a three-arm cascade:
 
 ```mermaid
 graph TB
@@ -280,9 +280,9 @@ Three practical things, drawn from the tuning and the cascade design:
 
 If you want to read the full internals of how this module fits with the rest of v1.23 — the AI-SDK v6 migration, the streaming rendering that makes Anthropic/OpenAI/Google/Ollama/LM Studio all paint incrementally, the multi-file ingest picker — read the [Modular Architecture](/blog/modular-architecture) and [Announcement: v1.23 — Link Graphs as a Search Index](/blog/v123-graph-engine-ai-sdk) posts.
 
-If you want to follow the design discussion where the algorithm was chosen in public, [Discussion #235](https://github.com/green-dalii/obsidian-llm-wiki/discussions/235) is the thread. @DocTpoint and @GioiaZheng’s messages are the ones that shaped the architecture.
+If you want to follow the design discussion where the algorithm was chosen in public, [Discussion #235](https://github.com/GD4AI/obsidian-llm-wiki/discussions/235) is the thread. @DocTpoint and @GioiaZheng’s messages are the ones that shaped the architecture.
 
-If you want to tune your own knobs — only recommended for power users contributing to the project — the methodology file is at [`src/__tests__/fixtures/wikis/sample-50page/REAL_VAULT_EVAL.md`](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/src/__tests__/fixtures/wikis/sample-50page/REAL_VAULT_EVAL.md), and eval scripts live at `/tmp/ppr-eval/` (not committed). The synthetic CC0 50-page fixture is committed in the same directory and is safe to use for replica evaluations.
+If you want to tune your own knobs — only recommended for power users contributing to the project — the methodology file is at [`src/__tests__/fixtures/wikis/sample-50page/REAL_VAULT_EVAL.md`](https://github.com/GD4AI/obsidian-llm-wiki/blob/main/src/__tests__/fixtures/wikis/sample-50page/REAL_VAULT_EVAL.md), and eval scripts live at `/tmp/ppr-eval/` (not committed). The synthetic CC0 50-page fixture is committed in the same directory and is safe to use for replica evaluations.
 
 ---
 
@@ -292,5 +292,5 @@ If you want to tune your own knobs — only recommended for power users contribu
 - Haveliwala, T. (2002). *Topic-Sensitive PageRank: A Context-Sensitive Ranking Algorithm for Web Search.* [stanford.edu/~taherh/papers/topic-sensitive-pagerank.pdf](https://cs.stanford.edu/~taherh/papers/topic-sensitive-pagerank.pdf)
 - Fogaras, D., Rácz, H., Csalogány, K. & Sarlós, T. (2005). *Towards Scaling Fully Personalized PageRank: Methods, Algorithms, and Lower Bounds.* [stanford.edu/tdang/papers/fogaras05ppr.pdf](https://www-cs.stanford.edu/tdang/papers/fogaras05ppr.pdf)
 - Karpathy, A. (2026). *LLM Wiki.* [gist.github.com/karpathy/442a6bf555914893e9891c11519de94f](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)
-- Discussion #235: *v1.23.0 Graph Engine* — [github.com/green-dalii/obsidian-llm-wiki/discussions/235](https://github.com/green-dalii/obsidian-llm-wiki/discussions/235)
-- Module sources: [monte-carlo-ppr.ts](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/src/core/monte-carlo-ppr.ts), [hub-detection.ts](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/src/core/hub-detection.ts), [hub-link-distinctiveness.ts](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/src/core/hub-link-distinctiveness.ts), [ppr-cascade.ts](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/src/core/ppr-cascade.ts)
+- Discussion #235: *v1.23.0 Graph Engine* — [github.com/GD4AI/obsidian-llm-wiki/discussions/235](https://github.com/GD4AI/obsidian-llm-wiki/discussions/235)
+- Module sources: [monte-carlo-ppr.ts](https://github.com/GD4AI/obsidian-llm-wiki/blob/main/src/core/monte-carlo-ppr.ts), [hub-detection.ts](https://github.com/GD4AI/obsidian-llm-wiki/blob/main/src/core/hub-detection.ts), [hub-link-distinctiveness.ts](https://github.com/GD4AI/obsidian-llm-wiki/blob/main/src/core/hub-link-distinctiveness.ts), [ppr-cascade.ts](https://github.com/GD4AI/obsidian-llm-wiki/blob/main/src/core/ppr-cascade.ts)

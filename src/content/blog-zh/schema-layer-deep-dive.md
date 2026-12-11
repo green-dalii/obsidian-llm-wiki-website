@@ -401,4 +401,4 @@ Schema 调试模式显示每条提取命中了哪些规则、某个属性为什�
 
 这不是单向门。可以从什么都不写开始，默认值不够了加一个 `entities.yaml`，需要冒出来了再加 `aliases.yaml` 和 `templates.yaml`。每个文件都是可选的，每个都建在默认值之上。
 
-从一个空 vault 到一个能用的 Wiki，含 Schema 在内的完整流程，在[入门指南（四）：创建你的前 100 个 Wiki 页面](/zh/blog/posts/first-100-pages)。源码在 [GitHub](https://github.com/green-dalii/obsidian-llm-wiki)。
+从一个空 vault 到一个能用的 Wiki，含 Schema 在内的完整流程，在[入门指南（四）：创建你的前 100 个 Wiki 页面](/zh/blog/posts/first-100-pages)。源码在 [GitHub](https://github.com/GD4AI/obsidian-llm-wiki)。

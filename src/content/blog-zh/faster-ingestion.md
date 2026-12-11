@@ -38,4 +38,4 @@ v1.12.0 把页面清单从提取 prompt 里移走。接替它的东西跑在提�
 
 一万页的 wiki 处理每个文件的速度，现在和 500 页时一样。规模不再是每次摄入都要重新付一遍的成本。
 
-这次改动要的就是这个：不管 vault 多大，每次摄入都是同一件事。代码在 [GitHub](https://github.com/green-dalii/obsidian-llm-wiki)。
+这次改动要的就是这个：不管 vault 多大，每次摄入都是同一件事。代码在 [GitHub](https://github.com/GD4AI/obsidian-llm-wiki)。

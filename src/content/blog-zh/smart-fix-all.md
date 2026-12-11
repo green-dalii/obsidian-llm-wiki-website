@@ -34,4 +34,4 @@ Smart Fix All 把修复放进一趟里跑完。这一趟不长，功夫全在顺
 
 一千页以上的 wiki，点一次就能清完，跑完还会给你一份报告，说明改了什么。
 
-代码在 [GitHub](https://github.com/green-dalii/obsidian-llm-wiki)。
+代码在 [GitHub](https://github.com/GD4AI/obsidian-llm-wiki)。

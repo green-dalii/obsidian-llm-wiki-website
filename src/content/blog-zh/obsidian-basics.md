@@ -86,4 +86,4 @@ Graph View（`Cmd+G`）把每条笔记画成节点，每条 `[[链接]]` 画成�
 
 Karpathy LLM Wiki 是其中一个。它把你的笔记读一遍，在上面写出一部 wiki，[入门必读（2）：五百条笔记之后，链接就停了](/zh/blog/posts/why-llm-wiki-for-obsidian-users)讲的就是为什么到五百条会需要它。
 
-源码在 [GitHub](https://github.com/green-dalii/obsidian-llm-wiki)。
+源码在 [GitHub](https://github.com/GD4AI/obsidian-llm-wiki)。

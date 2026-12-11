@@ -15,9 +15,9 @@ interface Props {
   isBlog?: boolean;
   /** 'website' (default) or 'article' for blog posts — drives og:type + BlogPosting schema */
   pageType?: 'website' | 'article';
-  /** Article metadata for blog posts (ISO datePublished + tags) */
-  articleMeta?: { datePublished: string; tags?: string[] };
-  /** Explicit hreflang alternates (paths). When omitted, all locale homepages are emitted. */
+  /** Article metadata for blog posts (ISO datePublished/dateModified + tags) */
+  articleMeta?: { datePublished: string; dateModified?: string; tags?: string[] };
+  /** Explicit hreflang alternates (paths). When omitted, mirrors the current route across all locales. */
   hreflangAlternates?: { code: string; path: string }[];
   /** Breadcrumb trail (paths). When omitted, no BreadcrumbList is emitted (e.g. homepages). */
   breadcrumbs?: { name: string; path: string }[];
@@ -46,6 +46,10 @@ const {
 } = Astro.props;
 
 const siteUrl = Astro.site!;
+const PLUGIN_REPO_URL = 'https://github.com/GD4AI/obsidian-llm-wiki';
+const PLUGIN_MARKET_URL = 'https://community.obsidian.md/plugins/karpathywiki';
+const X_HANDLE = '@myGreenerDalii';
+const X_URL = 'https://x.com/myGreenerDalii';
 
 // Canonical is derived from the REAL page path, not from the locale.
 // (Previously every sub-page mistakenly self-canonicalised to its locale homepage.)
@@ -54,35 +58,87 @@ const ogImage = new URL('og-image.webp', siteUrl).href;
 const resolvedOgImageAlt = ogImageAlt || 'Karpathy LLM Wiki — AI-powered self-organizing knowledge for Obsidian';
 
 const ALL_LOCALES = ['en', 'zh', 'ja', 'ko', 'de', 'es', 'fr', 'pt', 'it', 'ru', 'zh-tw'] as const;
-const localePrefix = (code: string) => code === 'en' ? '' : `${code}/`;
+const HREFLANG_MAP: Record<string, string> = { 'zh-tw': 'zh-TW' };
+const toHreflang = (code: string) => HREFLANG_MAP[code.toLowerCase()] ?? code;
+const localePrefix = (code: string) => (code === 'en' ? '' : `${code}/`);
+const htmlLang = toHreflang(locale);
+const localeHomeUrl = new URL('/' + localePrefix(locale), siteUrl).href;
 
-// hreflang: explicit alternates for blog pages, full locale set for homepages.
-const hreflangSource = hreflangAlternates ?? ALL_LOCALES.map(code => ({ code, path: '/' + localePrefix(code) }));
-const hreflangEntries = hreflangSource.map(h => ({ code: h.code, href: new URL(h.path, siteUrl).href }));
+// Strip any leading non-default locale prefix (longest-first so zh-tw precedes zh)
+// so mirrored sub-pages such as /{locale}/about/ emit sibling alternates matching sitemap-0.xml.
+const nonDefaultLocales = ALL_LOCALES.filter(c => c !== 'en').sort((a, b) => b.length - a.length);
+const localePrefixRe = new RegExp(`^/(?:${nonDefaultLocales.join('|')})(?=/|$)`);
+const strippedPath = Astro.url.pathname.replace(localePrefixRe, '').replace(/^\/+/, '');
+
+const hreflangSource = hreflangAlternates ?? ALL_LOCALES.map(code => ({
+  code: toHreflang(code),
+  path: '/' + localePrefix(code) + strippedPath,
+}));
+const hreflangEntries = hreflangSource.map(h => ({
+  code: toHreflang(h.code),
+  href: new URL(h.path, siteUrl).href,
+}));
 const xDefaultHref = (hreflangEntries.find(h => h.code === 'en') ?? hreflangEntries[0])?.href ?? siteUrl.href;
 
-const PERSON = { "@type": "Person", "name": "Greener-Dalii", "url": "https://github.com/green-dalii" };
+const stripHtml = (text: string) => text.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+const tMap = translations as Record<string, typeof translations.en>;
+const tl = tMap[locale] || tMap.en;
+const blogHelpPath = locale === 'zh' || locale === 'zh-tw' ? '/zh/blog/' : '/blog/';
+const resolvedDateModified = articleMeta?.dateModified ?? articleMeta?.datePublished;
+
+const orgRef = { "@id": siteUrl.href + "#organization" };
+const PERSON = {
+  "@type": "Person",
+  "name": "Greener-Dalii",
+  "url": "https://github.com/green-dalii",
+  "sameAs": [X_URL, "https://greenerai.top"]
+};
+const CO_MAINTAINER = {
+  "@type": "Person",
+  "name": "DocTpoint",
+  "url": "https://github.com/DocTpoint"
+};
 const ORGANIZATION = {
   "@type": "Organization",
   "@id": siteUrl.href + "#organization",
   "name": "Karpathy LLM Wiki",
   "url": siteUrl.href,
-  "logo": ogImage,
+  "logo": {
+    "@type": "ImageObject",
+    "url": ogImage,
+    "width": 1200,
+    "height": 630
+  },
   "sameAs": [
-    "https://github.com/green-dalii/obsidian-llm-wiki",
-    "https://x.com/GreenerDalii"
+    PLUGIN_REPO_URL,
+    PLUGIN_MARKET_URL,
+    X_URL
   ],
-  "author": PERSON
+  "founder": PERSON,
+  "member": [PERSON, CO_MAINTAINER]
 };
+
+const localizedFeatureList = [
+  `${tl.features.organizeTitle}: ${tl.features.organizeDesc}`,
+  `${tl.features.bidirectionalTitle}: ${tl.features.bidirectionalDesc}`,
+  `${tl.features.conversationalTitle}: ${tl.features.conversationalDesc}`,
+  `${tl.features.autoMaintenanceTitle}: ${tl.features.autoMaintenanceDesc}`,
+  `${tl.features.smartFixTitle}: ${tl.features.smartFixDesc}`,
+  `${tl.features.citationsTitle}: ${tl.features.citationsDesc}`,
+  `${tl.features.multiFileTitle}: ${tl.features.multiFileDesc}`,
+  `${tl.features.finalizedTitle}: ${tl.features.finalizedDesc}`,
+  `${tl.features.pdfIngestTitle}: ${tl.features.pdfIngestDesc}`,
+].map(stripHtml);
 
 const graph: Record<string, unknown>[] = [
   {
     "@type": "WebSite",
-    "@id": siteUrl.href + "#website",
+    "@id": localeHomeUrl + "#website",
     "name": "Karpathy LLM Wiki",
-    "url": siteUrl.href,
+    "url": localeHomeUrl,
     "description": description,
-    "publisher": ORGANIZATION,
+    "inLanguage": htmlLang,
+    "publisher": orgRef,
     "author": PERSON
   },
   ORGANIZATION,
@@ -90,29 +146,22 @@ const graph: Record<string, unknown>[] = [
     "@type": "SoftwareApplication",
     "@id": siteUrl.href + "#software",
     "name": "Karpathy LLM Wiki",
+    "url": localeHomeUrl,
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Cross-platform",
+    "inLanguage": ["en", "zh", "zh-TW", "ja", "ko", "de", "es", "fr", "pt", "it", "ru", "nl", "pl", "th"],
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "license": PRODUCT.licenseUrl,
     "softwareVersion": PLUGIN_VERSION,
     "author": PERSON,
-    "publisher": ORGANIZATION,
-    "codeRepository": "https://github.com/green-dalii/obsidian-llm-wiki",
-    "downloadUrl": "https://community.obsidian.md/plugins/karpathywiki",
-    "featureList": [
-      "AI-powered entity and concept extraction from notes",
-      "Bidirectional wiki-links between knowledge pages",
-      "Conversational query with streaming Markdown and traceable citations",
-      "Smart Fix All — one-click causality-ordered batch fix",
-      "Cross-language duplicate detection and intelligent merge",
-      "Fourteen interface and wiki-output languages, chosen independently",
-      "Opens Obsidian's native graph filtered to the wiki and coloured by tag",
-      "Runs on desktop and mobile",
-      "Parallel page generation with configurable concurrency",
-      "Auto-maintenance with file watcher and periodic lint",
-      "Reviewed-page protection — finalized pages are never overwritten",
-      "Contradiction detection across conflicting sources"
-    ]
+    "publisher": orgRef,
+    "codeRepository": PLUGIN_REPO_URL,
+    "downloadUrl": PLUGIN_MARKET_URL,
+    "installUrl": PLUGIN_MARKET_URL,
+    "releaseNotes": `${PLUGIN_REPO_URL}/releases`,
+    "softwareHelp": { "@type": "CreativeWork", "url": new URL(blogHelpPath, siteUrl).href },
+    "screenshot": ogImage,
+    "featureList": localizedFeatureList
   }
 ];
 
@@ -135,54 +184,44 @@ if (pageType === 'article' && articleMeta) {
     "headline": title,
     "description": description,
     "datePublished": articleMeta.datePublished,
-    "dateModified": articleMeta.dateModified,
+    "dateModified": resolvedDateModified,
     "author": PERSON,
-    "publisher": ORGANIZATION,
+    "publisher": orgRef,
     "mainEntityOfPage": { "@type": "WebPage", "@id": canonical },
     "image": ogImage,
-    "inLanguage": locale,
+    "inLanguage": htmlLang,
     ...(articleMeta.tags && articleMeta.tags.length ? { "keywords": articleMeta.tags.join(', ') } : {})
   });
 }
 
 if (hasFaq) {
-  const tMap = translations as Record<string, any>;
-  const faqItems = ((tMap[locale] || tMap.en).faq.items) as { q: string; a: string }[];
+  const faqItems = tl.faq.items as { q: string; a: string }[];
   graph.push({
     "@type": "FAQPage",
+    "inLanguage": htmlLang,
     "mainEntity": faqItems.map(it => ({
       "@type": "Question",
-      "name": it.q,
-      "acceptedAnswer": { "@type": "Answer", "text": it.a }
+      "name": stripHtml(it.q),
+      "acceptedAnswer": { "@type": "Answer", "text": stripHtml(it.a) }
     }))
   });
 }
 
-// HowTo schema: surfaces the 3 install steps in Google search results
-// (rich result carousel) and helps AI engines extract actionable steps.
+// HowTo schema: gives AI engines structured, plain-text install steps in each locale.
 if (hasHowTo) {
-  const tMap = translations as Record<string, any>;
-  const ti = (tMap[locale] || tMap.en).install as {
-    label: string;
-    title: string;
-    step1Title: string;
-    step1Desc: string;
-    step2Title: string;
-    step2Desc: string;
-    step3Title: string;
-    step3Desc: string;
-  };
+  const ti = tl.install;
   graph.push({
     "@type": "HowTo",
     "@id": canonical + "#howto",
-    "name": ti.title,
-    "description": `How to install and start using Karpathy LLM Wiki in Obsidian — three steps from install to your first wiki query.`,
+    "name": stripHtml(ti.title),
+    "description": stripHtml(ti.subtitle),
+    "inLanguage": htmlLang,
     "totalTime": "PT3M",
     "tool": { "@type": "HowToTool", "name": "Obsidian" },
     "step": [
-      { "@type": "HowToStep", "position": 1, "name": ti.step1Title, "text": ti.step1Desc },
-      { "@type": "HowToStep", "position": 2, "name": ti.step2Title, "text": ti.step2Desc },
-      { "@type": "HowToStep", "position": 3, "name": ti.step3Title, "text": ti.step3Desc },
+      { "@type": "HowToStep", "position": 1, "name": stripHtml(ti.step1Title), "text": stripHtml(ti.step1Desc) },
+      { "@type": "HowToStep", "position": 2, "name": stripHtml(ti.step2Title), "text": stripHtml(ti.step2Desc) },
+      { "@type": "HowToStep", "position": 3, "name": stripHtml(ti.step3Title), "text": stripHtml(ti.step3Desc) },
     ]
   });
 }
@@ -191,7 +230,7 @@ const jsonLd = { "@context": "https://schema.org", "@graph": graph };
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={htmlLang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -273,7 +312,7 @@ const jsonLd = { "@context": "https://schema.org", "@graph": graph };
     {pageType === 'article' && articleMeta && (
       <>
         <meta property="article:published_time" content={articleMeta.datePublished} />
-        <meta property="article:modified_time" content={articleMeta.dateModified} />
+        <meta property="article:modified_time" content={resolvedDateModified} />
         <meta property="article:author" content="Greener-Dalii" />
         {(articleMeta.tags || []).map(tag => (
           <meta property="article:tag" content={tag} />
@@ -283,8 +322,8 @@ const jsonLd = { "@context": "https://schema.org", "@graph": graph };
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@GreenerDalii" />
-    <meta name="twitter:creator" content="@GreenerDalii" />
+    <meta name="twitter:site" content={X_HANDLE} />
+    <meta name="twitter:creator" content={X_HANDLE} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />

@@ -401,4 +401,4 @@ Skip it under 100 pages, when every source is about one topic with a similar str
 
 None of that is a one-way door. Start with nothing, add `entities.yaml` when the defaults run out, and add `aliases.yaml` and `templates.yaml` as the needs show up. Every file is optional and every file builds on the defaults.
 
-The workflow from an empty vault to a working wiki, schema and all, is [Getting Started (Four): Your First 100 Wiki Pages](/blog/posts/first-100-pages). Source on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).
+The workflow from an empty vault to a working wiki, schema and all, is [Getting Started (Four): Your First 100 Wiki Pages](/blog/posts/first-100-pages). Source on [GitHub](https://github.com/GD4AI/obsidian-llm-wiki).

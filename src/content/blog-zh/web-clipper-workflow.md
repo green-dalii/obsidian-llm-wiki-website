@@ -98,4 +98,4 @@ Transformer Architecture 实体页连到 Self-Attention 和 Multi-Head Attention
 
 从剪藏到知识，大约六分钟。把一个文件从文件夹挪进图谱，真正要你上手的不到一分钟。整套管线就这么跑起来：剪到任意文件夹、每周摄入一次、然后顺着链接在图谱里走。
 
-论文走的是同一条链路，就是[下一篇](/zh/blog/posts/research-papers-workflow)。源码和 issue 在 [GitHub](https://github.com/green-dalii/obsidian-llm-wiki)。
+论文走的是同一条链路，就是[下一篇](/zh/blog/posts/research-papers-workflow)。源码和 issue 在 [GitHub](https://github.com/GD4AI/obsidian-llm-wiki)。

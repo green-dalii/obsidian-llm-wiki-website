@@ -117,4 +117,4 @@ Query the wiki about a topic, get a synthesis, save it, then drag the new page o
 
 The canvas holds the organisation the model cannot express. The model holds the connections the canvas would miss.
 
-Next is [Workflow Guide (Six): Zotero/PDF Integration](/blog/posts/zotero-pdf-integration), the chain from Zotero to Obsidian to the wiki for academic literature. The plugin is on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).
+Next is [Workflow Guide (Six): Zotero/PDF Integration](/blog/posts/zotero-pdf-integration), the chain from Zotero to Obsidian to the wiki for academic literature. The plugin is on [GitHub](https://github.com/GD4AI/obsidian-llm-wiki).

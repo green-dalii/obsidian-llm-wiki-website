@@ -49,6 +49,6 @@ And it costs money on the provider side. The first pass over a large vault is th
 
 ## Licence, source, and where your notes go
 
-Apache-2.0, source on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki). Your notes stay in the vault. During an ingest or a query, the text goes to the model provider you configured, and nowhere else.
+Apache-2.0, source on [GitHub](https://github.com/GD4AI/obsidian-llm-wiki). Your notes stay in the vault. During an ingest or a query, the text goes to the model provider you configured, and nowhere else.
 
 > **Update (July 2026).** The licence moved from MIT to Apache-2.0 + DCO. The plugin in your vault did not change. [What actually changed, and why](/blog/posts/license-apache-2/).

@@ -74,4 +74,4 @@ v1.28.0 加的东西默认都是关的，你得自己打开才生效。唯一默
 - **已经装着？** **Obsidian → Settings → Community plugins → Update**。点一下。
 - **新用户？** **Obsidian → Settings → Community plugins → Browse → 搜「Karpathy LLM Wiki」 → Enable**，或者用首页的 [Add to Obsidian](/) 按钮。
 
-两个版本的发布说明分别在 [v1.29.0](https://github.com/green-dalii/obsidian-llm-wiki/releases/tag/1.29.0) 和 [v1.28.0](https://github.com/green-dalii/obsidian-llm-wiki/releases/tag/1.28.0) 页面。检索这次重写有单独的深入文章：[深入解析（7）：Query 流水线内部](/zh/blog/posts/query-engine-pipeline/)。
+两个版本的发布说明分别在 [v1.29.0](https://github.com/GD4AI/obsidian-llm-wiki/releases/tag/1.29.0) 和 [v1.28.0](https://github.com/GD4AI/obsidian-llm-wiki/releases/tag/1.28.0) 页面。检索这次重写有单独的深入文章：[深入解析（7）：Query 流水线内部](/zh/blog/posts/query-engine-pipeline/)。

@@ -92,4 +92,4 @@ The cost is names. Run Smart Fix All now and then to merge the pages that grew f
 
 10 seconds at the end of a session that moved your thinking is the whole habit, and the graph is denser for it.
 
-The plugin is on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).
+The plugin is on [GitHub](https://github.com/GD4AI/obsidian-llm-wiki).

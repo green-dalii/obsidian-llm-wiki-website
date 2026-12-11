@@ -27,7 +27,7 @@ Query Wiki 走图：问「我写过哪些心脏病相关的东西？」它从 Ca
 
 ## 架构是怎么定下来的
 
-这是 Query Wiki 自 v1.0 以来最重大的一次变化，我们没有私下拍板。[Discussion #235](https://github.com/green-dalii/obsidian-llm-wiki/discussions/235) 在公开场合跑了四天，两位社区成员的贡献塑造了架构，塑造的方式我一个人想不到。
+这是 Query Wiki 自 v1.0 以来最重大的一次变化，我们没有私下拍板。[Discussion #235](https://github.com/GD4AI/obsidian-llm-wiki/discussions/235) 在公开场合跑了四天，两位社区成员的贡献塑造了架构，塑造的方式我一个人想不到。
 
 讨论的起点是一个很利落的说法：页面之间的每一个 `[[wiki-link]]`，**本身就是一次嵌入**。LLM 在摄入阶段断言「这两页相关」。一张图就是那些嵌入——只不过这次推理是由一个非常擅长这件事的上游模型预先完成的。所以问题从来不是「图 vs 嵌入」，而是「我们是按需重做这次推理，还是走我们已有的图？」
 
@@ -41,7 +41,7 @@ Query Wiki 走图：问「我写过哪些心脏病相关的东西？」它从 Ca
 
 五种功能最后收成一个底层机制——枢纽页检测、链接区分度、查询检索、死链枢纽检查、以及原来的「Tier C」图遍历——全部落在同一个蒙特卡洛 PPR 机制上。讨论串里估算核心约 80 LOC，加上 ~50 LOC 的枢纽页检测和 ~30 LOC 的 section 提取器（替换每次查询的 LLM 调用）。
 
-如果你想读完整对话，[Discussion #235](https://github.com/green-dalii/obsidian-llm-wiki/discussions/235) 有每一条论证，包括我们否决的方案。
+如果你想读完整对话，[Discussion #235](https://github.com/GD4AI/obsidian-llm-wiki/discussions/235) 有每一条论证，包括我们否决的方案。
 
 ## 服务商一改模型名就崩，到此为止
 
@@ -59,7 +59,7 @@ v1.23 之前，插件自带 1,625 行手工编写的 LLM 客户端。Issue **#13
 
 - **v1.23.1 PATCH 已经交付**（你现在用的就是这个版本）。不带功能改动的补丁，处理 Obsidian 审核机器人环境的对齐问题。
 - **v1.23.2 PATCH 正在进行。** 社区成员 jameses-cyber 指出的两个真实 UX 缺口：增加一个开关来静音后台定期 lint 的进度通知，以及一个开关来决定 Query 最终响应是把视图滚回顶部还是留在底部。两个都有复现记录，都已批准，一起发。
-- **v1.24.0 MINOR 在设计阶段。** PDF 源码摄入和源码版本感知——都在 [Discussions](https://github.com/green-dalii/obsidian-llm-wiki/discussions) 有公开讨论帖在敲定 API。枢纽页淘汰的 lint 串联也计划在这一版。
+- **v1.24.0 MINOR 在设计阶段。** PDF 源码摄入和源码版本感知——都在 [Discussions](https://github.com/GD4AI/obsidian-llm-wiki/discussions) 有公开讨论帖在敲定 API。枢纽页淘汰的 lint 串联也计划在这一版。
 
 ## 快速开始
 
@@ -73,8 +73,8 @@ v1.23 之前，插件自带 1,625 行手工编写的 LLM 客户端。Issue **#13
 
 我们选图的三个实际原因：大多数用户实际在用的服务商（DeepSeek、GLM、MiniMax、Ollama、LM Studio、Anthropic）完全不暴露嵌入接口；一个 2,000 页的嵌入索引，每个 vault 约占 12 MB 存储，要版本化、模型变了还要迁移；信号本来就在 vault 里。嵌入留给那些图谱确实看不见的情况——刚加上还没从任何地方链过、跨语种查询、词汇漂移。更小、更可选，不是默认。
 
-方法论：调优数据：910 页、5,862 条有向边、99.9% 的页面在一个连通分量里，作为匿名化度分布贡献。参数：3,000 次随机游走/查询、游走长度 20、阻尼因子 0.05。总成本约 50 万次浮点运算/查询，跑在 web worker 里。参考嵌入模型：[bge-m3](https://huggingface.co/BAAI/bge-m3)。架构讨论：[Discussion #235](https://github.com/green-dalii/obsidian-llm-wiki/discussions/235)。
+方法论：调优数据：910 页、5,862 条有向边、99.9% 的页面在一个连通分量里，作为匿名化度分布贡献。参数：3,000 次随机游走/查询、游走长度 20、阻尼因子 0.05。总成本约 50 万次浮点运算/查询，跑在 web worker 里。参考嵌入模型：[bge-m3](https://huggingface.co/BAAI/bge-m3)。架构讨论：[Discussion #235](https://github.com/GD4AI/obsidian-llm-wiki/discussions/235)。
 
 ---
 
-安装：[Obsidian 社区插件](https://obsidian.md/plugins?id=karpathywiki) · [v1.23.1 发布说明](https://github.com/green-dalii/obsidian-llm-wiki/releases/tag/1.23.1) · [Apache 2.0 许可证变更](https://github.com/green-dalii/obsidian-llm-wiki/discussions/237)
+安装：[Obsidian 社区插件](https://obsidian.md/plugins?id=karpathywiki) · [v1.23.1 发布说明](https://github.com/GD4AI/obsidian-llm-wiki/releases/tag/1.23.1) · [Apache 2.0 许可证变更](https://github.com/GD4AI/obsidian-llm-wiki/discussions/237)

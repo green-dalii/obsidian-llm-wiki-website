@@ -40,4 +40,4 @@ series: "getting-started"
 
 先用便宜的模型起步，页面太薄再往上换。Lint 报出缺少别名时，跑一次 Complete Aliases。`wiki/log.md` 记着每一次操作，某一页写歪了，先从那里查。
 
-源码在 [GitHub](https://github.com/green-dalii/obsidian-llm-wiki)。
+源码在 [GitHub](https://github.com/GD4AI/obsidian-llm-wiki)。

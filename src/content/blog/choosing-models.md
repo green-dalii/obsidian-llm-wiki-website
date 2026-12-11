@@ -39,4 +39,4 @@ Raising the timeout instead gets you slower 429s.
 
 Ollama and LM Studio answer queries well. Their context windows run from 8K to 128K, enough to read several pages and reply, not enough to process a long source note in one pass. Query locally if you want. Ingest with a hosted model.
 
-The provider list and the settings they need are in the repo: [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).
+The provider list and the settings they need are in the repo: [GitHub](https://github.com/GD4AI/obsidian-llm-wiki).

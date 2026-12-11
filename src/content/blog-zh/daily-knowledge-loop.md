@@ -95,4 +95,4 @@ related: ["web-clipper-workflow", "auto-maintenance", "query-to-wiki-feedback", 
 
 两周之后，页面数就超过大多数人一整套笔记的数量。真正重要的东西比这个数字小：周五的你还找得到周一读到的那个论点。
 
-这套循环的捕获那一半，[Web Clipper 那篇](/zh/blog/posts/web-clipper-workflow)讲得更细。源码和 issue 在 [GitHub](https://github.com/green-dalii/obsidian-llm-wiki)。
+这套循环的捕获那一半，[Web Clipper 那篇](/zh/blog/posts/web-clipper-workflow)讲得更细。源码和 issue 在 [GitHub](https://github.com/GD4AI/obsidian-llm-wiki)。
