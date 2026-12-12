@@ -84,4 +84,4 @@ It is the only view that shows the whole vault's shape at once. Dense clusters a
 
 Community plugins turn Obsidian into a platform: Kanban boards, calendars, daily notes with prompts, spaced repetition. There are more than 2,000, and they install in two clicks from inside the app.
 
-Karpathy LLM Wiki is one of them. It reads your notes and writes a wiki on top of them, which is why [Getting Started (2): At Five Hundred Notes, the Links Stop](/blog/posts/why-llm-wiki-for-obsidian-users) exists. Source is on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).
+Karpathy LLM Wiki is one of them. It reads your notes and writes a wiki on top of them, which is why [Getting Started (2): At Five Hundred Notes, the Links Stop](/blog/posts/why-llm-wiki-for-obsidian-users) exists. Source is on [GitHub](https://github.com/GD4AI/obsidian-llm-wiki).

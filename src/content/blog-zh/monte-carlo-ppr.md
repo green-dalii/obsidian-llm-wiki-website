@@ -19,7 +19,7 @@ v1.23.0 设计时我们做的决定，是把三个跟检索有关的问题收到
 2. **枢纽（Hub）识别**——「哪些页面被很多其他页面链接？它们就是中心节点。」（关闭 Issue #117）
 3. **链接区分度评分**——「Hub 页面 `## Related` 区里的这些 `[[link]]`，是真的在说不同的事，还是只是从不同路径指向同一片邻近区？」（关闭 Issue #157 / #175）
 
-这个决定的源头是 [Discussion #235](https://github.com/green-dalii/obsidian-llm-wiki/discussions/235)：三位工程师在公开讨论里推了四天，@DocTpoint 提出蒙特卡洛 PPR，让「top-k 检索每次查询成本恒定」真的成立。
+这个决定的源头是 [Discussion #235](https://github.com/GD4AI/obsidian-llm-wiki/discussions/235)：三位工程师在公开讨论里推了四天，@DocTpoint 提出蒙特卡洛 PPR，让「top-k 检索每次查询成本恒定」真的成立。
 
 收敛的结果很干净。一个 `personalizedPageRank(graph, seed, options)` 函数。核心代码约 80 行。Hub 识别约 50 行。替代每次查询 LLM 调用的 section 提取器约 30 行。上面每个调用方都从同一个基元读信号。
 
@@ -53,7 +53,7 @@ $$\mathbf{r}^{(t+1)} = (1 - d) M \mathbf{r}^{(t)} + d \mathbf{p}$$
 
 ## 为什么我们“采样”而不是“求解”
 
-[Fogaras 等人, 2005，*Towards Scaling Fully Personalized PageRank*](https://www-cs.stanford.edu/tdang/papers/fogaras05ppr.pdf) 这篇论文引入的思路，正是我们采用的。@DocTpoint 在 [#235](https://github.com/green-dalii/obsidian-llm-wiki/discussions/235) 里总结得很干脆：
+[Fogaras 等人, 2005，*Towards Scaling Fully Personalized PageRank*](https://www-cs.stanford.edu/tdang/papers/fogaras05ppr.pdf) 这篇论文引入的思路，正是我们采用的。@DocTpoint 在 [#235](https://github.com/GD4AI/obsidian-llm-wiki/discussions/235) 里总结得很干脆：
 
 > 对于 top-k 检索，我们不需要平稳分布。我们需要知道哪些页面被游走访问得最多。*采样* 游走，而不是求解。
 
@@ -75,7 +75,7 @@ $$\mathbf{r}^{(t+1)} = (1 - d) M \mathbf{r}^{(t)} + d \mathbf{p}$$
 
 200 页的库和 2,000 页的库，每次查询成本一样，因为我们从不遍历整张图，只是走进去。每次查询的浮点运算，主要花在 `K × L` 次 RNG 采样和 seed 出边的数组查找上，跟有多少我们永远踏不进去的节点无关。
 
-在我们最终调好的参数下——`K = 3,000` 条游走，`L = 20` 步，`damping = 0.05`——每查询成本约为 500,000 次浮点运算（见 [REAL_VAULT_EVAL.md](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/src/__tests__/fixtures/wikis/sample-50page/REAL_VAULT_EVAL.md)）。这个数字不会随库变大，直到库大到 walker 在 20 步内走不到 seed 附近为止。
+在我们最终调好的参数下——`K = 3,000` 条游走，`L = 20` 步，`damping = 0.05`——每查询成本约为 500,000 次浮点运算（见 [REAL_VAULT_EVAL.md](https://github.com/GD4AI/obsidian-llm-wiki/blob/main/src/__tests__/fixtures/wikis/sample-50page/REAL_VAULT_EVAL.md)）。这个数字不会随库变大，直到库大到 walker 在 20 步内走不到 seed 附近为止。
 
 随算法附带三个在幂迭代下都不成立的性质。这些很重要：
 
@@ -87,7 +87,7 @@ v1.23.0 调优下来，`L = 20` 在 100–2,000 页的库上是最好的点。`L
 
 ## 一百行做到这件事
 
-下面是 v1.23 的 PPR 核心函数，取自 [`src/core/monte-carlo-ppr.ts`](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/src/core/monte-carlo-ppr.ts)（这一版去掉了注释，只留函数做了什么）：
+下面是 v1.23 的 PPR 核心函数，取自 [`src/core/monte-carlo-ppr.ts`](https://github.com/GD4AI/obsidian-llm-wiki/blob/main/src/core/monte-carlo-ppr.ts)（这一版去掉了注释，只留函数做了什么）：
 
 ```typescript
 export function personalizedPageRank(
@@ -179,7 +179,7 @@ damping 是收益最大的一个旋钮：从 `0.15` 降到 `0.05`（T1），一�
 
 ### 1. Hub 识别（Issue #117）
 
-[`src/core/hub-detection.ts`](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/src/core/hub-detection.ts) 把 PPR 包了一层。签名是 `detectHubs(graph, options?): Hub[]`。
+[`src/core/hub-detection.ts`](https://github.com/GD4AI/obsidian-llm-wiki/blob/main/src/core/hub-detection.ts) 把 PPR 包了一层。签名是 `detectHubs(graph, options?): Hub[]`。
 
 这个算法来自设计讨论里的一个问题：「为什么不只用入度（in-degree）？」纯入度回答的是「过去被链接得最多的页面」，静态。从查询 seed 出发的 PPR 回答的是「*当下* 跟这条查询最相关的页面」，动态。两个不同的信号。而对 *这条* 查询，真正算 Hub 的，是两个信号都指向的那个。
 
@@ -197,7 +197,7 @@ const composite = pprScores
 
 这个调用方最让人意外。「区分度」问的是：Hub 页面 `## Related` 区里的这些 `[[link]]`，*真的* 在说不同的事吗？
 
-[`src/core/hub-link-distinctiveness.ts`](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/src/core/hub-link-distinctiveness.ts) 靠检查 *每一对* 相关目标之间能不能通过图互相走到，来回答这个问题。两个目标短游走就能互达，说明冗余——它们给 Hub 提供的信息是重叠的。互不可达的两个目标，提供的则是不同的侧面。
+[`src/core/hub-link-distinctiveness.ts`](https://github.com/GD4AI/obsidian-llm-wiki/blob/main/src/core/hub-link-distinctiveness.ts) 靠检查 *每一对* 相关目标之间能不能通过图互相走到，来回答这个问题。两个目标短游走就能互达，说明冗余——它们给 Hub 提供的信息是重叠的。互不可达的两个目标，提供的则是不同的侧面。
 
 ```typescript
 for (const t of relatedTargets) {
@@ -219,7 +219,7 @@ const distinctiveness = 1 - redundancy / max(redundancy);
 
 ### 3. 查询时检索（Discussion #235 Q3）
 
-这是用户真正感觉得到的那个调用方。`ppr-cascade` 模块（[`src/core/ppr-cascade.ts`](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/src/core/ppr-cascade.ts)）是一条三档级联（cascade）：
+这是用户真正感觉得到的那个调用方。`ppr-cascade` 模块（[`src/core/ppr-cascade.ts`](https://github.com/GD4AI/obsidian-llm-wiki/blob/main/src/core/ppr-cascade.ts)）是一条三档级联（cascade）：
 
 ```mermaid
 graph TB
@@ -280,9 +280,9 @@ v1.23 的架构决定：图能看见的时候，PPR 是 *默认* 排序器；图
 
 如果你想读 v1.23 整体架构——AI-SDK v6 迁移、让 Anthropic/OpenAI/Google/Ollama/LM Studio 全部增量渲染的流式输出、多文件摄入选择器——请读 [Modular Architecture](/zh/blog/posts/modular-architecture) 和 [Announcement: v1.23 — Link Graphs as a Search Index](/zh/blog/posts/v123-graph-engine-ai-sdk)。
 
-如果你想看公开讨论里是怎么选出这个算法的，[Discussion #235](https://github.com/green-dalii/obsidian-llm-wiki/discussions/235) 是这条讨论串。@DocTpoint 和 @GioiaZheng 的发言，最终塑造了现在的架构。
+如果你想看公开讨论里是怎么选出这个算法的，[Discussion #235](https://github.com/GD4AI/obsidian-llm-wiki/discussions/235) 是这条讨论串。@DocTpoint 和 @GioiaZheng 的发言，最终塑造了现在的架构。
 
-如果你想自己调参——只推荐给参与项目的资深用户——评测方法文件在 [`src/__tests__/fixtures/wikis/sample-50page/REAL_VAULT_EVAL.md`](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/src/__tests__/fixtures/wikis/sample-50page/REAL_VAULT_EVAL.md)，评测脚本在 `/tmp/ppr-eval/`（未提交）。同目录下合成的 CC0 50 页 fixture 是已提交的，可以放心用于复现评测。
+如果你想自己调参——只推荐给参与项目的资深用户——评测方法文件在 [`src/__tests__/fixtures/wikis/sample-50page/REAL_VAULT_EVAL.md`](https://github.com/GD4AI/obsidian-llm-wiki/blob/main/src/__tests__/fixtures/wikis/sample-50page/REAL_VAULT_EVAL.md)，评测脚本在 `/tmp/ppr-eval/`（未提交）。同目录下合成的 CC0 50 页 fixture 是已提交的，可以放心用于复现评测。
 
 ---
 
@@ -292,5 +292,5 @@ v1.23 的架构决定：图能看见的时候，PPR 是 *默认* 排序器；图
 - Haveliwala, T. (2002). *Topic-Sensitive PageRank: A Context-Sensitive Ranking Algorithm for Web Search.* [stanford.edu/~taherh/papers/topic-sensitive-pagerank.pdf](https://cs.stanford.edu/~taherh/papers/topic-sensitive-pagerank.pdf)
 - Fogaras, D., Rácz, H., Csalogány, K. & Sarlós, T. (2005). *Towards Scaling Fully Personalized PageRank: Methods, Algorithms, and Lower Bounds.* [stanford.edu/tdang/papers/fogaras05ppr.pdf](https://www-cs.stanford.edu/tdang/papers/fogaras05ppr.pdf)
 - Karpathy, A. (2026). *LLM Wiki.* [gist.github.com/karpathy/442a6bf555914893e9891c11519de94f](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)
-- Discussion #235: *v1.23.0 Graph Engine* — [github.com/green-dalii/obsidian-llm-wiki/discussions/235](https://github.com/green-dalii/obsidian-llm-wiki/discussions/235)
-- 模块源码：[monte-carlo-ppr.ts](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/src/core/monte-carlo-ppr.ts)、[hub-detection.ts](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/src/core/hub-detection.ts)、[hub-link-distinctiveness.ts](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/src/core/hub-link-distinctiveness.ts)、[ppr-cascade.ts](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/src/core/ppr-cascade.ts)
+- Discussion #235: *v1.23.0 Graph Engine* — [github.com/GD4AI/obsidian-llm-wiki/discussions/235](https://github.com/GD4AI/obsidian-llm-wiki/discussions/235)
+- 模块源码：[monte-carlo-ppr.ts](https://github.com/GD4AI/obsidian-llm-wiki/blob/main/src/core/monte-carlo-ppr.ts)、[hub-detection.ts](https://github.com/GD4AI/obsidian-llm-wiki/blob/main/src/core/hub-detection.ts)、[hub-link-distinctiveness.ts](https://github.com/GD4AI/obsidian-llm-wiki/blob/main/src/core/hub-link-distinctiveness.ts)、[ppr-cascade.ts](https://github.com/GD4AI/obsidian-llm-wiki/blob/main/src/core/ppr-cascade.ts)

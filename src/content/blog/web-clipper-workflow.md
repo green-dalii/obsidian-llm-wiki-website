@@ -98,4 +98,4 @@ The last check is the source summary, which every ingested note gets in `wiki/so
 
 About six minutes from clip to knowledge. A file in a folder becomes a node in the graph in under a minute of your attention.
 
-Papers go through the same loop, which is the [next guide](/blog/posts/research-papers-workflow). Source and issue tracker are on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).
+Papers go through the same loop, which is the [next guide](/blog/posts/research-papers-workflow). Source and issue tracker are on [GitHub](https://github.com/GD4AI/obsidian-llm-wiki).

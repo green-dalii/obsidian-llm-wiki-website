@@ -148,4 +148,4 @@ Author names disambiguate badly. "Tri Dao", "Tri T. Dao" and "T. Dao" can become
 
 A large library takes weeks. Exporting and ingesting 100 papers is not a one-day job. Three to five a day, checking each extraction as you go, produces better connections than a bulk run.
 
-None of this changes how you read papers. It changes where the reading ends up, and [the research papers workflow](/blog/posts/research-papers-workflow) picks up from the first ingest. Source and issue tracker are on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).
+None of this changes how you read papers. It changes where the reading ends up, and [the research papers workflow](/blog/posts/research-papers-workflow) picks up from the first ingest. Source and issue tracker are on [GitHub](https://github.com/GD4AI/obsidian-llm-wiki).

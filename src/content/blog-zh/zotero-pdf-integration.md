@@ -148,4 +148,4 @@ PDF 本身不会被读取。提取跑在导出的文本上，标注稀疏，Wiki
 
 大库要花几周。导出并摄入 100 篇论文不是一天的事。每天三到五篇，边处理边检查提取结果，比一次性批量跑出来的连接更有意义。
 
-这些都不改变你怎么读论文，改变的是读完之后东西落在哪。[研究论文工作流](/zh/blog/posts/research-papers-workflow)接着第一次摄入往下走。源码和 issue 在 [GitHub](https://github.com/green-dalii/obsidian-llm-wiki)。
+这些都不改变你怎么读论文，改变的是读完之后东西落在哪。[研究论文工作流](/zh/blog/posts/research-papers-workflow)接着第一次摄入往下走。源码和 issue 在 [GitHub](https://github.com/GD4AI/obsidian-llm-wiki)。

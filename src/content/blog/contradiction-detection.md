@@ -174,4 +174,4 @@ Both are lint checks. Both produce a report you can act on, both run from the co
 
 Where the content came from in the first place is the next post, [Inside the System (5): Five YAML Files That Shape What Gets Extracted](/blog/posts/schema-layer-deep-dive/). A schema tuned to your field prevents some of these conflicts before they happen.
 
-Source on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).
+Source on [GitHub](https://github.com/GD4AI/obsidian-llm-wiki).

@@ -93,4 +93,4 @@ Month six: 800+ pages. The wiki covers the subjects you actually follow, and que
 
 Two weeks in, the page count passes most people's entire note collection. What matters is smaller than that: on Friday, you can still find Monday's argument.
 
-The capture half of this loop has its own guide: [Web Clipper to wiki](/blog/posts/web-clipper-workflow). Source and issue tracker are on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).
+The capture half of this loop has its own guide: [Web Clipper to wiki](/blog/posts/web-clipper-workflow). Source and issue tracker are on [GitHub](https://github.com/GD4AI/obsidian-llm-wiki).

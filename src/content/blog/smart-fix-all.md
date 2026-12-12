@@ -34,4 +34,4 @@ Duplicate verification runs in batches of 100, in parallel. A batch that fails d
 
 A wiki of more than a thousand pages comes back clean in one click, with a report of what changed.
 
-The code is on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).
+The code is on [GitHub](https://github.com/GD4AI/obsidian-llm-wiki).

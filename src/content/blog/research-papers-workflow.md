@@ -173,4 +173,4 @@ The Graph View shows one connected cluster, not three separate ones: the Flash A
 
 Querying "What are the different approaches to efficient attention mentioned in my papers?" returns a synthesis covering sparse attention (from the survey), Flash Attention's tiling (from the Flash paper), and the original Transformer attention as the baseline (from the Transformer paper). The answer draws from all three sources because they are all linked in your Wiki.
 
-That is the whole workflow: one note per paper, one ingest, a look at what it extracted, and a query once the fifth paper is in. [Workflow Guide (Five): Canvas + LLM Wiki](/blog/posts/canvas-llm-wiki) lays the pages you have built out on an Obsidian Canvas. Source is on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).
+That is the whole workflow: one note per paper, one ingest, a look at what it extracted, and a query once the fifth paper is in. [Workflow Guide (Five): Canvas + LLM Wiki](/blog/posts/canvas-llm-wiki) lays the pages you have built out on an Obsidian Canvas. Source is on [GitHub](https://github.com/GD4AI/obsidian-llm-wiki).

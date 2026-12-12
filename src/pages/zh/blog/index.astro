@@ -36,7 +36,7 @@ const allTags = [...new Set(posts.flatMap(p => p.data.tags || []))].sort();
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="post-list">
         {posts.map((post, i) => (
           <a href={`/zh/blog/posts/${post.id}/`} data-tags={JSON.stringify(post.data.tags || [])} class="post-card flex">
-            <article class="card card-hover reveal p-5 sm:p-6 w-full flex flex-col" data-delay={i * 2}>
+            <article class="card card-hover reveal p-5 sm:p-6 w-full flex flex-col" data-delay={i % 3}>
               <time class="text-[11px] font-mono text-obsidian-dim block mb-2">{post.data.date.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
               <h2 class="text-base font-semibold text-obsidian-heading mb-1.5">{post.data.title}</h2>
               <p class="text-sm text-obsidian-muted leading-relaxed mb-3 line-clamp-3 flex-1">{post.data.description}</p>

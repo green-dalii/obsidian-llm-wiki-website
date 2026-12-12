@@ -114,7 +114,6 @@ export function useGraphPhysics(
   const mouseRef = useRef<MouseState>({ x: -9999, y: -9999, active: false, clickPulse: 0 });
   const frameRef = useRef(0);
   const cbRef = useRef<RenderCallback>(renderCallback);
-  // eslint-disable-next-line react-hooks/refs -- latest value ref for animation loop
   cbRef.current = renderCallback;
 
   useEffect(() => {

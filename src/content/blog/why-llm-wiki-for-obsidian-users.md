@@ -69,4 +69,4 @@ Your half does not get smaller. The model still needs good source material, and 
 
 The effect on output is the part that compounds. You write more than you would have, because the friction of filing is gone, and notes that would have stayed fragments become pages. The distance from a raw thought to a wiki page is one command and fifteen seconds.
 
-The full walkthrough from installation to first ingestion is in [Getting Started (3): Introducing Karpathy LLM Wiki](/blog/posts/introducing-llm-wiki). Source is on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).
+The full walkthrough from installation to first ingestion is in [Getting Started (3): Introducing Karpathy LLM Wiki](/blog/posts/introducing-llm-wiki). Source is on [GitHub](https://github.com/GD4AI/obsidian-llm-wiki).

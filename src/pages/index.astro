@@ -18,27 +18,71 @@ const keywords = 'Karpathy LLM Wiki, Obsidian AI plugin, Obsidian wiki plugin, A
 ---
 
 <BaseLayout title={title} description={description} keywords={keywords} locale="en" ogLocale="en_US" hasFaq hasHowTo>
-  <Fragment slot="head">
-    <script is:inline>
-      // Auto-redirect to localized page based on browser language
-      (function () {
-        if (window.location.pathname !== '/') return;
-        try { if (sessionStorage.getItem('lang-routed')) return; } catch (e) {}
+  <!-- Zero-CLS language suggestion banner (replaces automatic navigator.language redirect so crawlers and bilingual readers stay on the canonical English page). -->
+  <div
+    id="lang-suggest-banner"
+    role="region"
+    aria-label="Language suggestion"
+    class="hidden fixed bottom-5 right-5 z-50 max-w-xs rounded-lg border border-line-strong bg-surface/95 backdrop-blur-md px-4 py-2.5 shadow-2 items-center gap-3 text-xs text-ink"
+  >
+    <span id="lang-suggest-text" class="leading-snug"></span>
+    <a
+      id="lang-suggest-link"
+      href="/"
+      class="shrink-0 rounded-md bg-accent-solid px-2.5 py-1 font-medium text-accent-ink hover:brightness-110 transition-[filter]"
+    ></a>
+    <button
+      id="lang-suggest-close"
+      type="button"
+      aria-label="Dismiss language suggestion"
+      class="shrink-0 p-1 text-ink-3 hover:text-ink transition-colors"
+    >
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
 
-        var lang = (navigator.language || '').toLowerCase();
-        var map = { zh: '/zh/', ja: '/ja/', ko: '/ko/', de: '/de/', es: '/es/', fr: '/fr/', pt: '/pt/', it: '/it/', ru: '/ru/' };
-        // zh-tw / zh-hk / zh-mo -> Traditional Chinese variant page
-        var isTraditional = /^zh-(tw|hk|hk|mo)\b/i.test(lang);
-        var code = lang.split('-')[0];
-        var target = isTraditional ? '/zh-tw/' : map[code];
+  <script is:inline>
+    (function () {
+      if (window.location.pathname !== '/') return;
+      try { if (sessionStorage.getItem('lang-banner-dismissed')) return; } catch (e) {}
 
-        if (target && code !== 'en') {
-          try { sessionStorage.setItem('lang-routed', '1'); } catch (e) {}
-          window.location.replace(target);
-        }
-      })();
-    </script>
-  </Fragment>
+      var lang = (navigator.language || '').toLowerCase();
+      var options = {
+        zh: { path: '/zh/', prompt: '有简体中文版', action: '切换' },
+        'zh-tw': { path: '/zh-tw/', prompt: '有繁體中文版', action: '切換' },
+        ja: { path: '/ja/', prompt: '日本語版があります', action: '切り替える' },
+        ko: { path: '/ko/', prompt: '한국어 페이지가 있습니다', action: '이동' },
+        de: { path: '/de/', prompt: 'Auf Deutsch verfügbar', action: 'Wechseln' },
+        es: { path: '/es/', prompt: 'Disponible en español', action: 'Cambiar' },
+        fr: { path: '/fr/', prompt: 'Disponible en français', action: 'Basculer' },
+        pt: { path: '/pt/', prompt: 'Disponível em português', action: 'Mudar' },
+        it: { path: '/it/', prompt: 'Disponibile in italiano', action: 'Cambia' },
+        ru: { path: '/ru/', prompt: 'Доступна русская версия', action: 'Перейти' },
+      };
+      var isTraditional = /^zh-(hant|tw|hk|mo)\b/i.test(lang);
+      var code = lang.split('-')[0];
+      var match = isTraditional ? options['zh-tw'] : options[code];
+      if (!match || code === 'en') return;
+
+      var banner = document.getElementById('lang-suggest-banner');
+      var text = document.getElementById('lang-suggest-text');
+      var link = document.getElementById('lang-suggest-link');
+      var close = document.getElementById('lang-suggest-close');
+      if (!banner || !text || !link || !close) return;
+
+      text.textContent = match.prompt;
+      link.textContent = match.action;
+      link.setAttribute('href', match.path);
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+
+      close.addEventListener('click', function () {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+        try { sessionStorage.setItem('lang-banner-dismissed', '1'); } catch (e) {}
+      });
+    })();
+  </script>
 
   <Hero locale="en" />
   <Comparison locale="en" />

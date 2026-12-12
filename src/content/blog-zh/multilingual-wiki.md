@@ -29,4 +29,4 @@ v1.6.5 加了「Wiki 输出语言」，模型用哪种语言写页面由它决�
 
 输出语言先独立，界面语言后独立。v1.8.0 把界面做到八种，现在是十四种。
 
-代码在 [GitHub](https://github.com/green-dalii/obsidian-llm-wiki)。
+代码在 [GitHub](https://github.com/GD4AI/obsidian-llm-wiki)。

@@ -31,4 +31,4 @@ Eight turned into fourteen. What dates is the number. The work per locale is the
 
 After v1.8.0 the attention moved to performance and reliability. The largest item there was the extraction prompt rearchitecture in v1.12.0.
 
-The code is on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).
+The code is on [GitHub](https://github.com/GD4AI/obsidian-llm-wiki).

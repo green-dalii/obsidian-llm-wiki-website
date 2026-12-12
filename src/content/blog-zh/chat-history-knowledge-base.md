@@ -92,4 +92,4 @@ ChatGPT 倾向结构清晰、要点分明。Claude 擅长长篇幅推理，会�
 
 一次真正推着你往前走的对话结束之后，花 10 秒剪一下。知识网络就是这么一层层变密的。
 
-插件在 [GitHub](https://github.com/green-dalii/obsidian-llm-wiki)。
+插件在 [GitHub](https://github.com/GD4AI/obsidian-llm-wiki)。

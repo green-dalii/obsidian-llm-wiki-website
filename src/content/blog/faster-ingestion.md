@@ -38,4 +38,4 @@ v1.12.0 removed the list from the extraction prompt. The replacement runs after 
 
 A 10,000-page wiki now processes each file at the speed of a 500-page one. Size stopped being a cost you paid again on every ingest.
 
-That was the point. The plugin should not get worse the more you write. The code is on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).
+That was the point. The plugin should not get worse the more you write. The code is on [GitHub](https://github.com/GD4AI/obsidian-llm-wiki).

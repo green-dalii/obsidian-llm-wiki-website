@@ -31,4 +31,4 @@ series: "maintenance"
 
 v1.8.0 之后，重点转向性能和可靠性，最大的一件是 v1.12.0 那次提取提示词重构。
 
-代码在 [GitHub](https://github.com/green-dalii/obsidian-llm-wiki)。
+代码在 [GitHub](https://github.com/GD4AI/obsidian-llm-wiki)。

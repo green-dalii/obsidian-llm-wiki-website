@@ -184,4 +184,4 @@ Graph View 上是一个连通的簇，不是三个互不相连的簇。Flash Att
 
 整条流程就是这样：一条笔记一篇论文，摄入一次，看一眼它提取了什么，等第五篇进来再开始提问。
 
-文章里搭起来的这些页面，下一篇会教你怎么摊到 Obsidian Canvas 上：[实践指南（5）：在 Canvas 上画一张知识地图](/zh/blog/posts/canvas-llm-wiki)。源码在 [GitHub](https://github.com/green-dalii/obsidian-llm-wiki)。
+文章里搭起来的这些页面，下一篇会教你怎么摊到 Obsidian Canvas 上：[实践指南（5）：在 Canvas 上画一张知识地图](/zh/blog/posts/canvas-llm-wiki)。源码在 [GitHub](https://github.com/GD4AI/obsidian-llm-wiki)。

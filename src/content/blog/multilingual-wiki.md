@@ -29,4 +29,4 @@ That keeps prompt quality consistent, since English prompts are the most reliabl
 
 Output language came first. The interface itself followed in v1.8.0 at eight languages, and it is fourteen now.
 
-The code is on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).
+The code is on [GitHub](https://github.com/GD4AI/obsidian-llm-wiki).

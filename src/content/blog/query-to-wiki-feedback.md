@@ -81,4 +81,4 @@ No single source says that. Press Save to Wiki and the plugin creates "MoE vs Qu
 
 Three months later you are on a deployment project and ask which trade-offs matter for reducing inference costs. The answer is better because that page is now in front of the model. 15 seconds, three months ago.
 
-Next is [the daily knowledge loop](/blog/posts/daily-knowledge-loop), a full day from morning reading to evening review. The plugin is on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).
+Next is [the daily knowledge loop](/blog/posts/daily-knowledge-loop), a full day from morning reading to evening review. The plugin is on [GitHub](https://github.com/GD4AI/obsidian-llm-wiki).

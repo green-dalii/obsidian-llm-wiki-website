@@ -35,4 +35,4 @@ The conversational query panel never quite fitted the rest of the plugin, becaus
 
 The wiki became something you could ask.
 
-The code is on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).
+The code is on [GitHub](https://github.com/GD4AI/obsidian-llm-wiki).

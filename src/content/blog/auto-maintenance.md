@@ -186,4 +186,4 @@ auto_maintenance:
 
 A large vault needs the watcher delay raised so a batch operation does not re-ingest mid-batch. Trim Periodic Lint to the four checks that matter, and leave `run_on_startup` off so the first scan is not competing with Obsidian's own startup load.
 
-When issues do pile up anyway, [Smart Fix All](/blog/posts/smart-fix-all) resolves them in one click, in causal order, with a report of what it touched. Source on [GitHub](https://github.com/green-dalii/obsidian-llm-wiki).
+When issues do pile up anyway, [Smart Fix All](/blog/posts/smart-fix-all) resolves them in one click, in causal order, with a report of what it touched. Source on [GitHub](https://github.com/GD4AI/obsidian-llm-wiki).

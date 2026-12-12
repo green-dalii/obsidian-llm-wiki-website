@@ -25,7 +25,7 @@ If your organization uses AWS Bedrock, you no longer have to keep an API key in 
 - **SSO.** The standard "log in with your work account" flow. Click **Sign in with AWS SSO**, paste the verification URL the browser gives you, and you're in. The plugin handles the rest in the background.
 - **IAM.** Static access keys for environments without SSO — CI runners, scheduled batch jobs. Stored in Obsidian's SecretStorage like every other credential.
 
-The original **API key** mode is unchanged. If you already pay for Bedrock this way, keep using it. Whichever mode you pick, the provider row in Settings only asks for the inputs that mode actually needs. The full walkthrough is in the [Bedrock section of the plugin README](https://github.com/green-dalii/obsidian-llm-wiki#aws-bedrock--three-auth-modes-v1270-425).
+The original **API key** mode is unchanged. If you already pay for Bedrock this way, keep using it. Whichever mode you pick, the provider row in Settings only asks for the inputs that mode actually needs. The full walkthrough is in the [Bedrock section of the plugin README](https://github.com/GD4AI/obsidian-llm-wiki#aws-bedrock--three-auth-modes-v1270-425).
 
 The SSO flow is desktop-only right now. Mobile support is on the way; if it matters to your workflow, please open an Issue and tell us your scenario.
 
@@ -53,4 +53,4 @@ Now it does. Every page in the wiki carries the same evidence trail back to the 
 - **Already installed?** **Obsidian → Settings → Community plugins → Update**. One click.
 - **New?** **Obsidian → Settings → Community plugins → Browse → search "Karpathy LLM Wiki" → Enable**, or use the [Add to Obsidian](/) button on the home page.
 
-Full release notes with engineering detail live on the [v1.27.0 release page](https://github.com/green-dalii/obsidian-llm-wiki/releases/tag/1.27.0), with the maintainer's own framing on [Discussion #555](https://github.com/green-dalii/obsidian-llm-wiki/discussions/555).
+Full release notes with engineering detail live on the [v1.27.0 release page](https://github.com/GD4AI/obsidian-llm-wiki/releases/tag/1.27.0), with the maintainer's own framing on [Discussion #555](https://github.com/GD4AI/obsidian-llm-wiki/discussions/555).

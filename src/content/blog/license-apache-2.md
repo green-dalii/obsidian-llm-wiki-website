@@ -33,13 +33,13 @@ Past contributions stay under the MIT terms you submitted them under. The legal 
 
 Going forward, new contributions will be Apache 2.0 by default. The mechanism is a `Signed-off-by:` line in your commit message — a one-line statement that you wrote the code or have the right to submit it. This is the same DCO mechanism the Linux kernel uses. The full text is in the new CONTRIBUTING.md section; the summary is: add `-s` to `git commit`, and you'll get the line automatically.
 
-If you object to this change for any reason, please leave a comment on [Discussion #237](https://github.com/green-dalii/obsidian-llm-wiki/discussions/237). I'm happy to discuss individual concerns. The change is live on `main`, but the record is open and your input matters.
+If you object to this change for any reason, please leave a comment on [Discussion #237](https://github.com/GD4AI/obsidian-llm-wiki/discussions/237). I'm happy to discuss individual concerns. The change is live on `main`, but the record is open and your input matters.
 
 ## The people behind the NOTICE file
 
 - **Greener-Dalii** — maintainer. Architecture, ingest pipeline, retrieval cascade, AI-SDK migration, Multi-File Ingest, Welcome note, hub lifecycle framework, the Sponsor section.
 
-- **@DocTpoint** — hub-retirement crystallization signal ([PR #215](https://github.com/green-dalii/obsidian-llm-wiki/pull/215)), 175 LOC + 12 unit tests + 136 LOC integration tests. Also drove the hub-lifecycle framing that shaped v1.23's cold-start taxonomy.
+- **@DocTpoint** — hub-retirement crystallization signal ([PR #215](https://github.com/GD4AI/obsidian-llm-wiki/pull/215)), 175 LOC + 12 unit tests + 136 LOC integration tests. Also drove the hub-lifecycle framing that shaped v1.23's cold-start taxonomy.
 
 - **@Indexed-Apogrypha** — source-slug fingerprint fix and several high-quality Issue reproductions for the provider-version regression class.
 
@@ -70,10 +70,10 @@ What this is, and what it isn't. This is the legal framework catching up to wher
 - **If you're a user**, you don't need to do anything. The plugin keeps working exactly as it did.
 - **If you've contributed code in the past**, your contributions remain under MIT. New commits from you should add a `Signed-off-by:` line — `git commit -s` does this automatically.
 - **If you maintain an MIT fork**, your fork stays MIT. Nothing in this change forces any relicensing on your end. If you want to switch your fork to Apache 2.0 in solidarity, that's your call, but there's no obligation.
-- **If you have questions or concerns**, the open thread is [Discussion #237](https://github.com/green-dalii/obsidian-llm-wiki/discussions/237).
+- **If you have questions or concerns**, the open thread is [Discussion #237](https://github.com/GD4AI/obsidian-llm-wiki/discussions/237).
 
 ---
 
-- Source: [LICENSE](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/LICENSE) · [NOTICE](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/NOTICE) · [CONTRIBUTING.md](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/CONTRIBUTING.md) · [Discussion #237](https://github.com/green-dalii/obsidian-llm-wiki/discussions/237)
+- Source: [LICENSE](https://github.com/GD4AI/obsidian-llm-wiki/blob/main/LICENSE) · [NOTICE](https://github.com/GD4AI/obsidian-llm-wiki/blob/main/NOTICE) · [CONTRIBUTING.md](https://github.com/GD4AI/obsidian-llm-wiki/blob/main/CONTRIBUTING.md) · [Discussion #237](https://github.com/GD4AI/obsidian-llm-wiki/discussions/237)
 
-- Install: [Obsidian Community Plugin](https://obsidian.md/plugins?id=karpathywiki) · [v1.23.1 release notes](https://github.com/green-dalii/obsidian-llm-wiki/releases/tag/1.23.1)
+- Install: [Obsidian Community Plugin](https://obsidian.md/plugins?id=karpathywiki) · [v1.23.1 release notes](https://github.com/GD4AI/obsidian-llm-wiki/releases/tag/1.23.1)

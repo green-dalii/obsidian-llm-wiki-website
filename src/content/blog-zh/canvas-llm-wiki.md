@@ -117,4 +117,4 @@ Graph View 显示十一个节点和它们之间的边。准确，也太挤。
 
 画布装的是模型说不出来的组织方式。模型装的是画布会漏掉的连接。
 
-下一篇是[动手实践（六）：打通 Zotero 到 Wiki](/zh/blog/posts/zotero-pdf-integration)，从 Zotero 到 Obsidian 再到 LLM Wiki 的完整链路。插件在 [GitHub](https://github.com/green-dalii/obsidian-llm-wiki)。
+下一篇是[动手实践（六）：打通 Zotero 到 Wiki](/zh/blog/posts/zotero-pdf-integration)，从 Zotero 到 Obsidian 再到 LLM Wiki 的完整链路。插件在 [GitHub](https://github.com/GD4AI/obsidian-llm-wiki)。

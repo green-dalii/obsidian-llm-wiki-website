@@ -81,4 +81,4 @@ Wiki 里已经有的也不需要。问「什么是 Transformer 架构」，模�
 
 三个月后你在做一个部署项目，问降低推理成本要考虑哪些权衡。答案比上次好，因为那一页正摆在模型面前。15 秒，三个月前。
 
-下一篇是[日常知识循环](/zh/blog/posts/daily-knowledge-loop)，从早上的阅读到晚上的回顾，一整天。插件在 [GitHub](https://github.com/green-dalii/obsidian-llm-wiki)。
+下一篇是[日常知识循环](/zh/blog/posts/daily-knowledge-loop)，从早上的阅读到晚上的回顾，一整天。插件在 [GitHub](https://github.com/GD4AI/obsidian-llm-wiki)。

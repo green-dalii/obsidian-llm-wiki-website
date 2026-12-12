@@ -1,6 +1,6 @@
 # Karpathy LLM Wiki — Landing Page
 
-Marketing website for the [Karpathy LLM Wiki plugin](https://github.com/green-dalii/obsidian-llm-wiki) — an Obsidian plugin that implements Andrej Karpathy's LLM Wiki concept: AI reads your notes and weaves them into a structured, bidirectional-linked wiki.
+Marketing website for the [Karpathy LLM Wiki plugin](https://github.com/GD4AI/obsidian-llm-wiki) — an Obsidian plugin that implements Andrej Karpathy's LLM Wiki concept: AI reads your notes and weaves them into a structured, bidirectional-linked wiki.
 
 **Live site**: https://llmwiki.greenerai.top/
 
@@ -202,4 +202,4 @@ that makes the entries non-monotonic.
 
 Apache-2.0. The full text is in [LICENSE](LICENSE). The plugin this site documents is the
 same project under the same licence; its contributor record is in the plugin repository's
-[NOTICE](https://github.com/green-dalii/obsidian-llm-wiki/blob/main/NOTICE).
+[NOTICE](https://github.com/GD4AI/obsidian-llm-wiki/blob/main/NOTICE).

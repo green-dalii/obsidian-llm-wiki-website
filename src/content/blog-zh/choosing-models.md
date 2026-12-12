@@ -37,4 +37,4 @@ Claude Sonnet 4.6 是平衡点。Claude Opus 4.7 更贵也更强，我把它留�
 
 Ollama、LM Studio 回答问题够用。它们的上下文窗口在 8K 到 128K 之间，读几页再回答足够，一次处理一条长笔记就不够。提问放本地可以，摄入交给云端。
 
-服务商清单和各自的配置在仓库里：[GitHub](https://github.com/green-dalii/obsidian-llm-wiki)。
+服务商清单和各自的配置在仓库里：[GitHub](https://github.com/GD4AI/obsidian-llm-wiki)。
